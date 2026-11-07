@@ -1,0 +1,25 @@
+# Konfiguracja zaplecza badawczego.
+
+[srodowisko]
+admin_url = "http://127.0.0.1:8199"      # port administracyjny serwera danych (reset/snapshot/log)
+katalog_scenariuszy = "../scenarios"
+baza_wynikow = "../results/results.sqlite"
+katalog_przebiegow = "../results/runs"
+
+# Warianty interfejsu: neutralne porty, identyczny tytuł strony (WN-03).
+[warianty.A]
+url = "http://127.0.0.1:8101"
+opis = "bazowy — oryginalny interfejs Posters Galore (react-admin 5.15.6)"
+
+[warianty.B]
+url = "http://127.0.0.1:8102"
+opis = "przyjazny agentom"
+
+[agent]
+agy = "agy"
+chrome = "google-chrome-stable"
+okno = [1440, 900]
+modele = ["gemini-4-argon-high", "gemini-3.8-flash-low"]
+# Pola zmieniane automatycznie przez aplikację przy każdym zapisie (nie są skutkiem ubocznym).
+# Uzupełniane empirycznie (zob. tests/test_ui_roundtrip.md).
+[weryfikacja.pola_ignorowane]

@@ -1,0 +1,49 @@
+# Zaplecze badawcze (`bench`)
+
+Python ≥ 3.12, zależności przez [uv](https://docs.astral.sh/uv/). Wymaga uruchomionego środowiska
+(`docker compose -f env/docker-compose.yml up -d --build`), Google Chrome i `agy` (Antigravity CLI).
+
+```bash
+cd harness
+uv sync
+uv run pytest                                   # testy weryfikatora i analizy zapisów agenta
+uv run bench sprawdz                            # schemat wszystkich scenariuszy
+uv run bench kontrola                           # S0 → porażka, rozwiązanie ref. → sukces, + zmiana → skutek uboczny
+uv run bench uruchom RA-07 -w A -m gemini-3.8-flash-low --seria pilotaz -r 1
+uv run bench wyniki                             # TSR według modelu i wariantu
+uv run bench przelicz                           # ponowna ocena ważności po zmianie reguł
+```
+
+## Moduły
+
+| Plik | Rola |
+|---|---|
+| `bench/scenario.py` | format scenariusza (YAML, klucze po polsku, polecenie po angielsku ze znacznikiem `{adres}`) |
+| `bench/verifier.py` | warunki poprawności (`rekord`, `liczba`, `utworzony`, `usuniety`, `nie_istnieje`), operatory (`zawiera`, `data`, `okolo`, …), różnice S0 → S1 i skutki uboczne |
+| `bench/env.py` | klient portu administracyjnego i publicznego API (rozwiązania referencyjne) |
+| `bench/agent.py` | przebieg agenta: osobny Chrome z czystym profilem + `CHROME_CONFIG_HOME`, `agy -p "/browser …"`, analiza strumienia i transkryptu subagenta, wykrywanie naruszeń |
+| `bench/db.py` | baza wyników SQLite (model z tabeli `tab:model`) |
+| `bench/cli.py` | komenda `bench` |
+| `bench.toml` | adresy wariantów, port administracyjny, modele, okno przeglądarki |
+
+## Przebieg (`bench uruchom`)
+
+1. reset serwera danych do `stan_poczatkowy`, migawka S0,
+2. nowa instancja Chrome (widoczne okno; `--headless` tylko do testów) z pustym profilem w katalogu tymczasowym,
+3. `agy -p "/browser <polecenie>" --model <model> --output-format stream-json` w pustym katalogu roboczym,
+4. **oczekiwanie na opóźnione zapisy** — react-admin domyślnie zapisuje formularze w trybie „undoable”:
+   interfejs od razu pokazuje sukces, a żądanie do serwera wychodzi ~5 s później; runner czeka z otwartą
+   przeglądarką, aż dziennik zmian serwera przestanie rosnąć (min. 8 s, maks. 30 s),
+5. zamknięcie i usunięcie przeglądarki, migawka S1, weryfikacja, zapis do `results/results.sqlite`
+   i plików w `results/runs/<id>/` (strumień, transkrypt subagenta, weryfikacja, dziennik serwera).
+
+## Ważność przebiegu
+
+Przebieg jest **nieważny** (do powtórzenia, nie wlicza się do TSR), gdy:
+- główny agent użył narzędzia innego niż delegowanie do subagenta przeglądarki (np. `run_command`),
+- skrypt uruchomiony na stronie wysyła żądanie sieciowe (`fetch`, `XMLHttpRequest`, …) — obejście interfejsu,
+- agent nawigował poza aplikację lub odwołał się do portu administracyjnego,
+- agent nie uruchomił subagenta przeglądarki.
+
+Skrypty operujące na elementach strony (odczyt DOM, `element.click()`, ustawianie wartości pól) są dozwolone
+i zliczane (`skrypty_strony`); szukanie danych poza interfejsem (np. `window.restServer`) — `sondowanie`.

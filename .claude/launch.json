@@ -4,14 +4,44 @@
     {
       "name": "data-server",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "env/data-server", "start"],
+      "runtimeArgs": [
+        "--prefix",
+        "env/data-server",
+        "start"
+      ],
       "port": 8199
     },
     {
       "name": "posters-galore-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "env/apps/posters-galore", "run", "dev", "--", "--port", "8101", "--strictPort"],
+      "runtimeArgs": [
+        "--prefix",
+        "env/apps/posters-galore",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "8101",
+        "--strictPort"
+      ],
       "port": 8101
+    },
+    {
+      "name": "posters-dev-on-docker",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "BENCH_API_TARGET=http://127.0.0.1:8101",
+        "npm",
+        "--prefix",
+        "env/apps/posters-galore",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "8103",
+        "--strictPort"
+      ],
+      "port": 8103
     }
   ]
 }

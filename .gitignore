@@ -5,3 +5,4 @@ results/runs/
 __pycache__/
 .venv/
 *.pyc
+results/

@@ -790,7 +790,9 @@ Ostatnia hipoteza jest szczególnie zgodna z pierwotnym założeniem projektu: a
 > - **Serwer danych:** Node + `fakerest` (`env/data-server`) — ta sama biblioteka co w oryginale, więc zachowanie API identyczne; port publiczny `/api` (za proxy aplikacji) i port administracyjny 8199 (`/reset`, `/snapshot`, `/log`).
 > - **Stan początkowy:** `env/seeds/dane-01.json`, deterministyczny (ziarno 251601, zamrożone „dziś” = 2026-11-01T12:00Z); aplikacja używa tego samego „dziś” przez `VITE_BENCH_NOW`.
 > - **Warianty:** obrazy Docker `app-8101` (A) i `app-8102` (B), wybór wariantu na etapie budowania (`VITE_UI_VARIANT`).
-> - **Runner, weryfikator, analiza:** Python (do zrobienia w WP3).
+> - **Runner, weryfikator, baza wyników:** Python (`harness/`, komenda `bench`, zob. `harness/README.md`); scenariusze w `scenarios/posters/RA-*.yaml` (klucze po polsku, polecenie po angielsku, znacznik `{adres}`). Każdy scenariusz musi przejść `bench kontrola`. Wyniki: `results/` (poza repozytorium do czasu pomiaru właściwego).
+> - **Ważne zachowanie aplikacji:** react-admin zapisuje formularze z opóźnieniem ~5 s (tryb „undoable”) — runner czeka na zapisy przed zamknięciem przeglądarki.
+> - **Decyzje z 7.11.2026:** termin złożenia koniec stycznia 2027, ale pracujemy możliwie szybko; **polecenia dla agenta po angielsku**; modele **`gemini-4-argon-high`** (mocny) i **`gemini-3.8-flash-low`** (słabszy, H5); w pomiarze przeglądarka w **widocznym oknie**.
 
 Etap 1:
 

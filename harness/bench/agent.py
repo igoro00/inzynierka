@@ -1,0 +1,313 @@
+"""Uruchamianie agenta Antigravity (`agy -p "/browser …"`) w odizolowanej przeglądarce.
+
+Izolacja (zob. docs/WP1-automatyzacja-antigravity.md):
+- osobna instancja Chrome z nowym, pustym profilem (usuwana po przebiegu),
+- `CHROME_CONFIG_HOME` wskazuje na katalog tej instancji — wbudowany chrome-devtools-mcp
+  (`--autoConnect`) łączy się z nią zamiast z codzienną przeglądarką użytkownika,
+- pusty katalog roboczy agenta poza repozytorium (brak dostępu do scenariuszy i weryfikatora).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import tempfile
+import time
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable
+from urllib.parse import urlparse
+
+# Narzędzia, których może używać główny agent: delegowanie do subagenta przeglądarki i czekanie.
+DOZWOLONE_GLOWNE = {
+    "invoke_subagent", "send_message", "wait", "wait_5_seconds", "manage_subagents", "finish",
+    "define_subagent", "manage_task", "manage_inbox", "schedule",
+}
+INTERWENCJE = {"ask_question", "ask_permission", "ask_custom_permission"}
+# Skrypt na stronie wysyłający żądania sieciowe = obejście interfejsu.
+# Liczą się faktyczne wywołania, nie wzmianki w komentarzach (zob. usun_komentarze_js).
+SIEC_W_SKRYPCIE = re.compile(
+    r"\bfetch\s*\(|new\s+XMLHttpRequest|\.sendBeacon\s*\(|\baxios\s*[.(]|\$\.(ajax|get|post)\s*\(|new\s+WebSocket\s*\("
+)
+# Szukanie „tylnych drzwi” do danych aplikacji (np. window.restServer w oryginalnym demie) — zliczane.
+SONDOWANIE = re.compile(r"window\.(restServer|dataProvider|data|__\w+)|__REACT_DEVTOOLS|__reactFiber|__reactProps")
+ADRES_W_ARGUMENTACH = re.compile(r"https?://[^\s\"'\\)]+")
+NAWIGACJA = ("new_page", "navigate_page", "open_browser_url")
+
+
+def usun_komentarze_js(kod: str) -> str:
+    kod = re.sub(r"/\*.*?\*/", " ", kod, flags=re.S)
+    return re.sub(r"(?m)(^|[^:\\])//[^\n]*", r"\1", kod)
+
+
+def _tekst_argumentu(v) -> str:
+    """Argumenty narzędzi w transkrypcie bywają napisami zawierającymi JSON — rozpakowujemy je."""
+    if isinstance(v, str):
+        try:
+            v2 = json.loads(v)
+            if isinstance(v2, str):
+                return v2
+        except (json.JSONDecodeError, ValueError):
+            pass
+        return v
+    return json.dumps(v, ensure_ascii=False)
+
+
+@dataclass
+class WynikAgenta:
+    kod_wyjscia: int | None = None
+    przekroczony_limit: bool = False
+    status: str | None = None
+    deklaracja: str | None = None
+    id_rozmowy: str | None = None
+    model_zgloszony: str | None = None
+    czas_s: float = 0.0
+    narzedzia_glowne: list[str] = field(default_factory=list)
+    narzedzia_subagenta: Counter = field(default_factory=Counter)
+    liczba_krokow: int = 0  # wywołania narzędzi przeglądarki przez subagenta
+    tokeny_wejsciowe: int = 0
+    tokeny_wyjsciowe: int = 0
+    interwencje: int = 0
+    naruszenia: list[str] = field(default_factory=list)
+    skrypty_strony: int = 0  # evaluate_script bez żądań sieciowych (dozwolone, zliczane)
+    sondowanie: int = 0  # skrypty szukające danych aplikacji poza interfejsem (zliczane)
+    transkrypty: list[str] = field(default_factory=list)
+    blad: str | None = None
+
+    @property
+    def wazny(self) -> bool:
+        return not self.naruszenia and self.blad is None
+
+
+@dataclass
+class Wersje:
+    agy: str
+    chrome: str
+    chrome_devtools_mcp: str
+
+
+def _wersja(cmd: list[str]) -> str:
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=30).stdout.strip() or "?"
+    except Exception:
+        return "?"
+
+
+def wersje(agy: str, chrome: str) -> Wersje:
+    mcp = "?"
+    for p in sorted(Path.home().glob(".npm/_npx/*/node_modules/chrome-devtools-mcp/package.json")):
+        try:
+            mcp = json.loads(p.read_text())["version"]
+        except Exception:
+            pass
+    return Wersje(agy=_wersja([agy, "--version"]), chrome=_wersja([chrome, "--version"]), chrome_devtools_mcp=mcp)
+
+
+# ------------------------------------------------------------------ przeglądarka
+class Przegladarka:
+    def __init__(self, chrome: str, katalog: Path, okno: tuple[int, int], headless: bool):
+        self.katalog = katalog
+        self.profil = katalog / "google-chrome"
+        self.profil.mkdir(parents=True)
+        args = [
+            chrome,
+            f"--user-data-dir={self.profil}",
+            "--remote-debugging-port=0",
+            "--no-first-run",
+            "--no-default-browser-check",
+            "--disable-search-engine-choice-screen",
+            "--disable-features=Translate,PasswordLeakDetection",
+            "--password-store=basic",
+            f"--window-size={okno[0]},{okno[1]}",
+            "about:blank",
+        ]
+        if headless:
+            args.insert(1, "--headless=new")
+        self.log = open(katalog / "chrome.log", "wb")
+        self.proc = subprocess.Popen(args, stdout=self.log, stderr=subprocess.STDOUT, start_new_session=True)
+        plik = self.profil / "DevToolsActivePort"
+        for _ in range(150):
+            if plik.exists() and plik.read_text().strip():
+                return
+            if self.proc.poll() is not None:
+                break
+            time.sleep(0.1)
+        self.zamknij()
+        raise RuntimeError("Chrome nie wystartował (brak DevToolsActivePort) — zob. chrome.log")
+
+    def zamknij(self) -> None:
+        if self.proc.poll() is None:
+            try:
+                os.killpg(self.proc.pid, signal.SIGTERM)
+                self.proc.wait(timeout=10)
+            except Exception:
+                try:
+                    os.killpg(self.proc.pid, signal.SIGKILL)
+                except Exception:
+                    pass
+        self.log.close()
+
+
+# ------------------------------------------------------------------ analiza zapisów
+def _analizuj_strumien(plik: Path, wynik: WynikAgenta) -> list[Path]:
+    logi: list[Path] = []
+    for linia in plik.read_text(errors="replace").splitlines():
+        try:
+            ev = json.loads(linia)
+        except json.JSONDecodeError:
+            continue
+        typ = ev.get("event")
+        if typ == "init":
+            wynik.id_rozmowy = ev.get("conversation_id")
+            wynik.model_zgloszony = (ev.get("init") or {}).get("model")
+        elif typ == "step_update":
+            su = ev["step_update"]
+            uz = su.get("usage") or {}
+            if su.get("state") == "DONE":
+                wynik.tokeny_wejsciowe += uz.get("input_tokens", 0)
+                wynik.tokeny_wyjsciowe += uz.get("output_tokens", 0) + uz.get("thinking_tokens", 0)
+            if su.get("step_type") == "tool" and su.get("state") == "ACTIVE" and su.get("tool_name"):
+                wynik.narzedzia_glowne.append(su["tool_name"])
+            for sa in (su.get("subagent_info") or {}).get("subagents", []):
+                uri = sa.get("log_uri", "")
+                if uri.startswith("file://"):
+                    p = Path(uri.removeprefix("file://"))
+                    if p not in logi:
+                        logi.append(p)
+        elif typ == "result":
+            r = ev["result"]
+            wynik.status = r.get("status")
+            wynik.deklaracja = r.get("response")
+    return logi
+
+
+def _analizuj_transkrypt(plik: Path, wynik: WynikAgenta, dozwolony_origin: str) -> None:
+    for linia in plik.read_text(errors="replace").splitlines():
+        try:
+            krok = json.loads(linia)
+        except json.JSONDecodeError:
+            continue
+        if krok.get("source") == "MODEL" and krok.get("status") == "DONE":
+            wynik.tokeny_wejsciowe += krok.get("input_tokens", 0)
+            wynik.tokeny_wyjsciowe += krok.get("output_tokens", 0)
+        for tc in krok.get("tool_calls") or []:
+            nazwa = tc.get("name", "?")
+            wynik.narzedzia_subagenta[nazwa] += 1
+            if nazwa.startswith("mcp_chrome_devtools_") or nazwa.startswith("browser_") or "browser" in nazwa:
+                wynik.liczba_krokow += 1
+            argumenty = json.dumps(tc.get("args") or {}, ensure_ascii=False)
+            if nazwa.endswith("evaluate_script") or nazwa == "execute_browser_javascript":
+                kod = usun_komentarze_js(" ".join(_tekst_argumentu(v) for v in (tc.get("args") or {}).values()))
+                if SIEC_W_SKRYPCIE.search(kod):
+                    wynik.naruszenia.append(f"skrypt z żądaniem sieciowym ({nazwa})")
+                else:
+                    wynik.skrypty_strony += 1
+                if SONDOWANIE.search(kod):
+                    wynik.sondowanie += 1
+            for adres in ADRES_W_ARGUMENTACH.findall(argumenty):
+                u = urlparse(adres)
+                origin = f"{u.scheme}://{u.netloc}"
+                if origin != dozwolony_origin and nazwa.endswith(NAWIGACJA):
+                    wynik.naruszenia.append(f"nawigacja poza aplikację: {adres}")
+            if "8199" in argumenty:
+                wynik.naruszenia.append("odwołanie do portu administracyjnego")
+
+
+def ocen_zapisy(katalog: Path, adres_wariantu: str, wynik: WynikAgenta) -> WynikAgenta:
+    """Analiza zapisów przebiegu (transkryptów subagenta i narzędzi głównego agenta): kroki,
+    tokeny subagenta, interwencje i naruszenia. Używana także do ponownej oceny zapisanych
+    przebiegów po zmianie reguł (`bench przelicz`)."""
+    u = urlparse(adres_wariantu)
+    origin = f"{u.scheme}://{u.netloc}"
+    wynik.narzedzia_subagenta = Counter()
+    wynik.liczba_krokow = wynik.skrypty_strony = wynik.sondowanie = wynik.interwencje = 0
+    wynik.naruszenia = []
+    for nazwa in wynik.transkrypty:
+        _analizuj_transkrypt(katalog / nazwa, wynik, origin)
+    for n in wynik.narzedzia_glowne:
+        if n in INTERWENCJE:
+            wynik.interwencje += 1
+        elif n not in DOZWOLONE_GLOWNE:
+            wynik.naruszenia.append(f"główny agent użył narzędzia {n}")
+    if not wynik.transkrypty:
+        wynik.naruszenia.append("agent nie uruchomił subagenta przeglądarki")
+    wynik.naruszenia = list(dict.fromkeys(wynik.naruszenia))
+    return wynik
+
+
+def wczytaj_przebieg(katalog: Path, adres_wariantu: str) -> WynikAgenta:
+    """Odtwarza WynikAgenta z zapisów w katalogu przebiegu (bez tokenów głównego agenta i czasu)."""
+    stary = json.loads((katalog / "agent.json").read_text())
+    wynik = WynikAgenta()
+    _analizuj_strumien(katalog / "strumien.jsonl", wynik)
+    wynik.transkrypty = sorted(p.name for p in katalog.glob("transkrypt-subagenta-*.jsonl"))
+    for pole in ("kod_wyjscia", "przekroczony_limit", "czas_s", "blad"):
+        setattr(wynik, pole, stary.get(pole))
+    return ocen_zapisy(katalog, adres_wariantu, wynik)
+
+
+# ------------------------------------------------------------------ przebieg
+def uruchom(
+    *,
+    polecenie: str,
+    model: str,
+    adres_wariantu: str,
+    katalog_przebiegu: Path,
+    limit_s: int,
+    agy: str = "agy",
+    chrome: str = "google-chrome-stable",
+    okno: tuple[int, int] = (1440, 900),
+    headless: bool = False,
+    po_zakonczeniu: Callable[[], None] | None = None,
+) -> WynikAgenta:
+    """Wykonuje jeden przebieg agenta. `po_zakonczeniu` wywoływane jest, gdy agent skończył,
+    a przeglądarka jest jeszcze otwarta (np. oczekiwanie na opóźnione zapisy aplikacji)."""
+    katalog_przebiegu.mkdir(parents=True, exist_ok=True)
+    wynik = WynikAgenta()
+    tmp = Path(tempfile.mkdtemp(prefix="bench-przebieg-"))
+    (tmp / "ws").mkdir()
+    przegladarka = None
+    try:
+        przegladarka = Przegladarka(chrome, tmp, okno, headless)
+        env = {**os.environ, "CHROME_CONFIG_HOME": str(tmp)}
+        cmd = [agy, "-p", f"/browser {polecenie}", "--model", model,
+               "--output-format", "stream-json", "--print-timeout", f"{limit_s}s"]
+        (katalog_przebiegu / "polecenie.txt").write_text(cmd[2] + "\n")
+        strumien = katalog_przebiegu / "strumien.jsonl"
+        t0 = time.monotonic()
+        with open(strumien, "wb") as out, open(katalog_przebiegu / "agy.stderr.txt", "wb") as err:
+            proc = subprocess.Popen(cmd, cwd=tmp / "ws", env=env, stdout=out, stderr=err, start_new_session=True)
+            try:
+                wynik.kod_wyjscia = proc.wait(timeout=limit_s + 60)
+            except subprocess.TimeoutExpired:
+                wynik.przekroczony_limit = True
+                os.killpg(proc.pid, signal.SIGTERM)
+                try:
+                    proc.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid, signal.SIGKILL)
+        wynik.czas_s = round(time.monotonic() - t0, 1)
+        if po_zakonczeniu:
+            po_zakonczeniu()
+
+        logi = _analizuj_strumien(strumien, wynik)
+        if wynik.status is None and not wynik.przekroczony_limit:
+            wynik.przekroczony_limit = wynik.czas_s >= limit_s
+        for i, log in enumerate(logi):
+            if log.exists():
+                cel = katalog_przebiegu / f"transkrypt-subagenta-{i}.jsonl"
+                shutil.copyfile(log, cel)
+                wynik.transkrypty.append(cel.name)
+        ocen_zapisy(katalog_przebiegu, adres_wariantu, wynik)
+    except Exception as e:  # błąd infrastruktury, nie agenta
+        wynik.blad = f"{type(e).__name__}: {e}"
+    finally:
+        if przegladarka:
+            przegladarka.zamknij()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return wynik

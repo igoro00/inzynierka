@@ -1,0 +1,23 @@
+id: RA-01
+nazwa: Zmiana adresu e-mail klienta
+aplikacja: posters-galore
+poziom: 1
+stan_poczatkowy: dane-01
+czynniki: [pole-tekstowe, etykiety-pol, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Change the email address of the customer Carl Bartell to
+  carl.bartell@example.com.
+warunki:
+  - zasob: customers
+    filtr: { first_name: Carl, last_name: Bartell }
+    oczekiwane: { email: carl.bartell@example.com }
+dozwolone_zmiany:
+  - zasob: customers
+    filtr: { first_name: Carl, last_name: Bartell }
+    pola: [email]
+rozwiazanie_referencyjne:
+  - aktualizuj:
+      zasob: customers
+      filtr: { first_name: Carl, last_name: Bartell }
+      pola: { email: carl.bartell@example.com }

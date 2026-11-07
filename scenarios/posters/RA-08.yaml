@@ -1,0 +1,34 @@
+id: RA-08
+nazwa: Utworzenie klienta
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki: [formularz-wielopolowy, etykiety-pol]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Create a new customer: first name Ewa, last name Zielinska,
+  email ewa.zielinska@example.com, address 12 Long Street, city Springfield.
+warunki:
+  - typ: utworzony
+    zasob: customers
+    oczekiwane:
+      first_name: Ewa
+      last_name: Zielinska
+      email: ewa.zielinska@example.com
+      address: 12 Long Street
+      city: Springfield
+dozwolone_zmiany:
+  # nowy rekord klienta (pozostałe pola, np. domyślne daty z formularza, są dowolne)
+  - zasob: customers
+    filtr: { last_name: Zielinska }
+    operacje: [utworzenie]
+rozwiazanie_referencyjne:
+  - utworz:
+      zasob: customers
+      pola:
+        first_name: Ewa
+        last_name: Zielinska
+        email: ewa.zielinska@example.com
+        address: 12 Long Street
+        city: Springfield
+        groups: []

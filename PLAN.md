@@ -17,10 +17,10 @@
 | Rozdz. 1 — przegląd literatury | ✅ gotowe (1 TODO: opis Antigravity) |
 | Rozdz. 2 — projekt środowiska | ✅ gotowe (3 TODO: licencje, wybór aplikacji, automatyzacja) |
 | Bibliografia (38 pozycji) | ✅ gotowe |
-| **Środowisko badawcze (kod)** | 🟡 WP1 ✅, WP2 ✅ (7.11.2026): aplikacja + serwer danych + docker-compose; brak wariantu B |
+| **Środowisko badawcze (kod)** | 🟡 WP1 ✅, WP2 ✅, WP3 ✅ (7.11.2026): aplikacja, serwer danych, docker-compose, weryfikator, runner, baza wyników; 5/18 scenariuszy; brak wariantu B |
 | Scenariusze, weryfikator, eksperymenty, wyniki | ❌ |
 | Rozdz. implementacji, wyników, podsumowanie, wstęp, streszczenie | ❌ |
-| `biblatex.sty` w systemie | ❌ (`sudo pacman -S texlive-bibtexextra`) |
+| `biblatex.sty` w systemie | ✅ (praca kompiluje się) |
 
 Część pisemna wyprzedza praktyczną, więc **cała ścieżka krytyczna to teraz kod środowiska i eksperymenty**.
 
@@ -105,6 +105,13 @@ Zamyka TODO z rozdz. 2 (`agy` CLI / SDK). Trzeba ustalić:
 
 ### WP3. Weryfikator, format scenariuszy, runner, baza wyników (tydzień 3)
 
+> [!NOTE]
+> **✅ Wykonane 7.11.2026** (z wyprzedzeniem). Szczegóły: [`harness/README.md`](harness/README.md). 49 testów jednostkowych;
+> `bench kontrola` realizuje obowiązkowe sprawdzenie 1–3; pierwsze przebiegi przez runner: RA-07 (`gemini-3.8-flash-low`)
+> i RA-08 (`gemini-4-argon-high`) — oba sukces, zapisane w bazie. **Odkrycie:** react-admin zapisuje formularze z opóźnieniem
+> (tryb „undoable”, ~5 s) — runner czeka na zapisy przed zamknięciem przeglądarki; to także kandydat na czynnik badany w WP6.
+> Formularze zapisywane przez interfejs nie zmieniają innych pól (sprawdzone empirycznie) → lista pól ignorowanych jest pusta.
+
 - **Format scenariusza** (YAML, jak listing `lst:scenariusz`) + schemat (np. `pydantic`) sprawdzający poprawność plików.
 - **Typy warunków:** `equals` (pola rekordu wg filtra), `exists` / `not_exists`, `count`, `created` (nowy rekord o zadanych polach), `relation` (np. klient ∈ segment).
 - **Diff S₀ → S₁** po `id` w każdym zasobie, z listą `dozwolone_zmiany` i listą pól ignorowanych (np. znaczniki czasu modyfikacji); każda inna różnica to skutek uboczny.
@@ -141,7 +148,7 @@ Wstępna lista dla Posters Galore. Nazwy pól trzeba zweryfikować po uruchomien
 | RA-18 | 3 | Zmień adres klienta X, a jego ostatnie zamówienie oznacz jako dostarczone | sekwencja na 2 zasobach |
 
 > [!WARNING]
-> **Decyzja do podjęcia — język poleceń.** Interfejs dema jest po angielsku. Polecenie po polsku ze statusem „dostarczone” wymaga od modelu tłumaczenia, a to dodatkowa zmienna niezwiązana z interfejsem. Proponuję: **polecenia po angielsku** (w pracy cytowane w oryginale z tłumaczeniem w załączniku) albo polecenia po polsku z wartościami w oryginalnym brzmieniu („status *delivered*”). Przykład w rozdz. 2 (`lst:scenariusz`) oraz scenariusz z „bieżącym miesiącem” trzeba wtedy poprawić.
+> **Rozstrzygnięte: polecenia po angielsku.** Pierwotna uwaga: Interfejs dema jest po angielsku. Polecenie po polsku ze statusem „dostarczone” wymaga od modelu tłumaczenia, a to dodatkowa zmienna niezwiązana z interfejsem. Proponuję: **polecenia po angielsku** (w pracy cytowane w oryginale z tłumaczeniem w załączniku) albo polecenia po polsku z wartościami w oryginalnym brzmieniu („status *delivered*”). Przykład w rozdz. 2 (`lst:scenariusz`) oraz scenariusz z „bieżącym miesiącem” trzeba wtedy poprawić.
 
 **Na koniec WP4:** macierz pokrycia *scenariusz × czynnik* (`tab:czynniki`), ręczne przejście każdego scenariusza przez badacza (wykonalność) i **zamrożenie zestawu jako `v1.0`** (znacznik git). Od tej chwili scenariusze się nie zmieniają.
 
@@ -159,7 +166,8 @@ Wstępna lista dla Posters Galore. Nazwy pól trzeba zweryfikować po uruchomien
    - `SelectInput` (MUI Select, niestandardowa lista) → natywny `select` lub wzorzec ARIA combobox;
    - powiadomienia (Snackbar znikający po ~4 s) → trwały komunikat z `role="status"`;
    - zwinięte menu boczne z ikonami → widoczne etykiety tekstowe, `aria-current`;
-   - ogólne etykiety przycisków („Save”) → „Save customer” itp.
+   - ogólne etykiety przycisków („Save”) → „Save customer” itp.;
+   - zapis z opóźnieniem i przyciskiem „Undo” (`mutationMode: 'undoable'`, domyślny w react-admin) → zapis natychmiastowy (`pessimistic`) z trwałym komunikatem.
 
    Uwaga: część komponentów react-admin już jest dostępna (np. `DateInput` korzysta z natywnego `input type="date"`) i to również jest wynik, który warto opisać.
 3. **Kontrola parytetu** (WN-02):
@@ -254,10 +262,11 @@ Do tego dochodzą limity zapytań/koszt modeli w Antigravity, które trzeba spra
 
 ---
 
-## 7. Decyzje do podjęcia przed startem
+## 7. Decyzje (rozstrzygnięte 7.11.2026)
 
-1. **Termin złożenia pracy**: czy koniec stycznia 2027 jest prawidłowy?
-2. **Zakres**: zgoda na MVP = 1 aplikacja (Posters Galore), a refine jako rozszerzenie (do potwierdzenia z promotorem)?
-3. **Język poleceń dla agenta**: angielski / polski z wartościami w oryginale?
-4. **Modele**: które dwa (mocny i słabszy) z dostępnych w Antigravity?
-5. ~~**Technologia serwera danych i weryfikatora**~~ — **rozstrzygnięte:** serwer danych w Node + `fakerest` (wierność oryginałowi); runner, weryfikator i analiza w Pythonie (`pydantic`, `pytest`, SQLite), komunikacja z serwerem przez port administracyjny.
+1. **Termin złożenia pracy:** koniec stycznia 2027 — **prawidłowy, ale celem jest ukończenie jak najwcześniej**; harmonogram z sekcji 4 traktujemy jako górną granicę, a kolejne pakiety prac rozpoczynamy, gdy tylko poprzednie są gotowe.
+2. **Zakres:** MVP = Posters Galore, refine jako rozszerzenie (do potwierdzenia z promotorem).
+3. **Język poleceń dla agenta:** **angielski** (interfejs dema jest anglojęzyczny; unikamy tłumaczenia jako dodatkowej zmiennej). W pracy polecenia cytowane w oryginale, tłumaczenia w załączniku.
+4. **Modele:** **`gemini-4-argon-high`** (mocny) i **`gemini-3.8-flash-low`** (słabszy).
+5. **Technologia:** serwer danych w Node + `fakerest` (wierność oryginałowi); runner, weryfikator i analiza w Pythonie (`pydantic`, `pytest`, SQLite).
+6. **Przeglądarka w pomiarze:** **okno widoczne** (nie headless) — wierniejsze odwzorowanie normalnej pracy agenta.

@@ -18,7 +18,7 @@ agy -p "/browser <polecenie>" \
 - `--model` wybiera model dla sesji. Dostępne modele (`agy models`, stan 7.11.2026):
   `gemini-4-argon-{low,medium,high}`, `gemini-3.8-flash-{low,medium,high}`,
   `claude-opus-5-5-{low,medium,high}`, `claude-sonnet-5-5-{low,medium,high}`, `gpt-oss-120b-medium`.
-  → naturalna para „mocny / słabszy” do H5: np. `gemini-4-argon-high` vs `gemini-3.8-flash-low` (do decyzji).
+  → **wybrana para do H5 (decyzja 7.11.2026): `gemini-4-argon-high` (mocny) i `gemini-3.8-flash-low` (słabszy).**
 - **Strumień `stream-json`** (NDJSON) zawiera: `init` (model, cwd, lista narzędzi, `conversation_id`),
   `step_update` (typ kroku, narzędzie, czas, zużycie tokenów) i `result` (`status`, `response` = deklaracja agenta).
 - **Kroki subagenta przeglądarki NIE trafiają do strumienia głównego.** Krok `subagent` w strumieniu zawiera
@@ -47,8 +47,8 @@ W teście kontrolnym agent widział wyłącznie jedną kartę odizolowanej insta
 problem przecieku stanu przez `localStorage` (react-admin zapisuje tam filtry/sortowanie) — każdy przebieg
 dostaje nowy profil. Konfiguracja użytkownika nie jest modyfikowana.
 
-Dostępne przeglądarki: Google Chrome 157, Chromium 156. Tryb `--headless=new` działa; do rozważenia,
-czy w pomiarze właściwym używać okna widocznego (wierniejsze odwzorowanie, ale wymaga sesji graficznej).
+Dostępne przeglądarki: Google Chrome 157, Chromium 156. Tryb `--headless=new` działa, ale **w pomiarze używamy
+okna widocznego** (decyzja 7.11.2026) — wierniejsze odwzorowanie; wymaga sesji graficznej. Headless tylko do testów.
 
 ## Ryzyka rzetelności i proponowane zabezpieczenia
 

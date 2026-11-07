@@ -1,0 +1,24 @@
+id: RA-10
+nazwa: Dodanie klienta do segmentu
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki: [wybor-wielokrotny, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Add the customer Trenton Bauch to the "Collector" segment, keeping
+  the segments he already belongs to.
+warunki:
+  - zasob: customers
+    filtr: { first_name: Trenton, last_name: Bauch }
+    oczekiwane:
+      groups: [reviewer, collector]
+dozwolone_zmiany:
+  - zasob: customers
+    filtr: { first_name: Trenton, last_name: Bauch }
+    pola: [groups]
+rozwiazanie_referencyjne:
+  - aktualizuj:
+      zasob: customers
+      filtr: { first_name: Trenton, last_name: Bauch }
+      pola: { groups: [reviewer, collector] }

@@ -1,0 +1,22 @@
+id: RA-06
+nazwa: Usunięcie recenzji
+aplikacja: posters-galore
+poziom: 1
+stan_poczatkowy: dane-01
+czynniki: [przycisk-z-ikona, okno-potwierdzenia, panel-boczny]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Delete the review that the customer Sam Dare wrote about the
+  poster "Braid Beard".
+warunki:
+  - typ: usuniety
+    zasob: reviews
+    filtr: { customer_id: 619, product_id: 17 }
+dozwolone_zmiany:
+  - zasob: reviews
+    filtr: { customer_id: 619, product_id: 17 }
+    operacje: [usuniecie]
+rozwiazanie_referencyjne:
+  - usun:
+      zasob: reviews
+      filtr: { customer_id: 619, product_id: 17 }
