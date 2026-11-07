@@ -1,0 +1,19 @@
+{
+  "name": "bench-data-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Serwer danych dla Posters Galore: publiczne API ra-data-simple-rest (fakerest) + port administracyjny (reset/snapshot/log)",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "seed": "node src/generate-seed.ts ../seeds/dane-01.json 251601 2026-11-01T12:00:00.000Z",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@faker-js/faker": "10.6.0",
+    "data-generator-retail": "5.15.6",
+    "fakerest": "4.2.1"
+  }
+}

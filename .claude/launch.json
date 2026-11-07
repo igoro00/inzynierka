@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "data-server",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "env/data-server", "start"],
+      "port": 8199
+    },
+    {
+      "name": "posters-galore-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "env/apps/posters-galore", "run", "dev", "--", "--port", "8101", "--strictPort"],
+      "port": 8101
+    }
+  ]
+}

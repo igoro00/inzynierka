@@ -1,0 +1,81 @@
+# WP1 — rozpoznanie automatyzacji Antigravity (`/browser`)
+
+**Data:** 7.11.2026 · **Wersja:** `agy` 1.4.0 (CLI), chrome-devtools-mcp 1.12.0 (wbudowany)
+
+## Wynik: pełna automatyzacja jest możliwa
+
+`/browser` daje się uruchomić nieinteraktywnie z poziomu CLI:
+
+```bash
+agy -p "/browser <polecenie>" \
+    --model gemini-3.8-flash-low \
+    --output-format stream-json \
+    --print-timeout 600s
+```
+
+- W trybie `-p` CLI rozwija polecenie `/browser` (log: `Print mode: expanded slash command "browser"`).
+  Główny agent wywołuje `invoke_subagent` z `TypeName: "browser"` — właściwą pracę wykonuje **subagent przeglądarki**.
+- `--model` wybiera model dla sesji. Dostępne modele (`agy models`, stan 7.11.2026):
+  `gemini-4-argon-{low,medium,high}`, `gemini-3.8-flash-{low,medium,high}`,
+  `claude-opus-5-5-{low,medium,high}`, `claude-sonnet-5-5-{low,medium,high}`, `gpt-oss-120b-medium`.
+  → naturalna para „mocny / słabszy” do H5: np. `gemini-4-argon-high` vs `gemini-3.8-flash-low` (do decyzji).
+- **Strumień `stream-json`** (NDJSON) zawiera: `init` (model, cwd, lista narzędzi, `conversation_id`),
+  `step_update` (typ kroku, narzędzie, czas, zużycie tokenów) i `result` (`status`, `response` = deklaracja agenta).
+- **Kroki subagenta przeglądarki NIE trafiają do strumienia głównego.** Krok `subagent` w strumieniu zawiera
+  `log_uri` → `~/.gemini/antigravity-cli/brain/<id-subagenta>/.system_generated/logs/transcript.jsonl`.
+  Tam są wszystkie wywołania narzędzi (`mcp_chrome_devtools_*`), tokeny i znaczniki czasu → liczba kroków,
+  czas, analiza błędów.
+
+## Krytyczne: izolacja przeglądarki
+
+**Domyślnie subagent podłącza się do codziennej przeglądarki użytkownika.** Wbudowany serwer
+chrome-devtools-mcp startuje z `--autoConnect`, czyta plik `~/.config/google-chrome/DevToolsActivePort`
+i łączy się z portem w nim zapisanym. W pierwszym teście agent zobaczył otwarte karty prywatnego Brave
+(który nasłuchuje na 127.0.0.1:9222) i otworzył w nim nową kartę.
+
+**Rozwiązanie (sprawdzone):** chrome-devtools-mcp (Puppeteer) wyznacza katalog profilu Chrome jako
+`$CHROME_CONFIG_HOME/google-chrome`. Runner dla każdego przebiegu:
+
+1. tworzy katalog `RUN=$(mktemp -d)`,
+2. uruchamia osobną instancję Chrome z czystym profilem:
+   `google-chrome-stable --user-data-dir=$RUN/google-chrome --remote-debugging-port=0 --no-first-run --no-default-browser-check about:blank`
+   (Chrome sam zapisuje `DevToolsActivePort` w tym katalogu),
+3. uruchamia `CHROME_CONFIG_HOME=$RUN agy -p ...` w pustym katalogu roboczym `$RUN/ws`,
+4. po przebiegu zamyka Chrome i usuwa profil.
+
+W teście kontrolnym agent widział wyłącznie jedną kartę odizolowanej instancji. Przy okazji rozwiązuje to
+problem przecieku stanu przez `localStorage` (react-admin zapisuje tam filtry/sortowanie) — każdy przebieg
+dostaje nowy profil. Konfiguracja użytkownika nie jest modyfikowana.
+
+Dostępne przeglądarki: Google Chrome 157, Chromium 156. Tryb `--headless=new` działa; do rozważenia,
+czy w pomiarze właściwym używać okna widocznego (wierniejsze odwzorowanie, ale wymaga sesji graficznej).
+
+## Ryzyka rzetelności i proponowane zabezpieczenia
+
+| Problem | Obserwacja | Zabezpieczenie |
+|---|---|---|
+| Główny agent ma `run_command`, `view_file`, `read_url_content`, `search_web` itd. | lista narzędzi w zdarzeniu `init` | pusty katalog roboczy, `--sandbox`; flaga **nieważności** przebiegu, jeśli główny agent użył narzędzia innego niż `invoke_subagent`/`send_message`/`wait` |
+| Subagent ma `evaluate_script` (dowolny JavaScript na stronie) | w teście sam z siebie użył go 5× do odczytu DOM | **decyzja metodologiczna:** odczyt DOM przez JS jest częścią „normalnego” działania agenta (zostawiamy i raportujemy), ale `fetch`/`XMLHttpRequest` do API z poziomu skryptu = obejście interfejsu → przebieg nieważny (wykrywane w transkrypcie) |
+| Subagent ma `list_network_requests` / `get_network_request` | agent może odczytać odpowiedzi API | dopuszczalne (tylko odczyt), raportowane |
+| Słabszy model myli się już przy trywialnym zadaniu | `gemini-3.8-flash-low` przy pierwszym teście mylnie stwierdził brak nagłówka | dobra wiadomość dla H5 — jest przestrzeń na różnice |
+
+## Test integracyjny (7.11.2026)
+
+Zadanie: *„Open the admin panel at http://127.0.0.1:8101 (…sign in with demo/demo). Change the email address of
+the customer Fausto Schuster to fausto.schuster@example.com and save the change.”*, model `gemini-3.8-flash-medium`,
+odizolowany Chrome w trybie headless, środowisko z `docker-compose`.
+
+- czas: 75 s; agent zadeklarował sukces;
+- serwer (`/log`): dokładnie jedno żądanie `PUT /customers/0` z nowym adresem — bez skutków ubocznych;
+- narzędzia subagenta: `click` ×5, `take_snapshot` ×2, `fill` ×2, `fill_form`, `press_key`, `wait_for`,
+  `navigate_page`, `list_pages`, **`evaluate_script` ×1** — agent ustawił wartość pola formularza skryptem
+  (setter `HTMLInputElement.value` + zdarzenia `input`/`change`), prawdopodobnie gdy zwykłe `fill` nie zadziałało
+  z kontrolowanym polem React. To ciekawy materiał do analizy błędów (WP5): obejście trudności z komponentem.
+  Proponowana reguła klasyfikacji: skrypt operujący na elementach strony = dozwolony, ale zliczany;
+  skrypt wysyłający żądania sieciowe (`fetch`, `XMLHttpRequest`) = przebieg nieważny.
+
+## Otwarte kwestie
+
+- Koszt / limity zapytań przy ~216 przebiegach (sprawdzić na pilotażu; `useAiCredits: false` w ustawieniach).
+- Czy `--sandbox` nie blokuje subagenta przeglądarki (do sprawdzenia przy pierwszym przebiegu runnera).
+- Zapis wersji: `agy --version`, wersja chrome-devtools-mcp, wersja Chrome → do tabeli przebiegów.

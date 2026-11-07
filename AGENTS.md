@@ -781,6 +781,17 @@ Ostatnia hipoteza jest szczególnie zgodna z pierwotnym założeniem projektu: a
 
 ## 23. Proponowany przebieg badania
 
+> Szczegółowy plan wykonawczy (podział na MVP i rozszerzenie, pakiety prac WP0–WP10, wstępna lista scenariuszy `RA-01`..`RA-18`, harmonogram i analiza ryzyk) znajduje się w pliku [`PLAN.md`](./PLAN.md).
+
+> **Stan i decyzje implementacyjne (7.11.2026):**
+> - **Automatyzacja Antigravity:** pełna, przez CLI `agy -p "/browser <polecenie>" --model <model> --output-format stream-json`. Przeglądarkę obsługuje subagent `browser` (chrome-devtools-mcp); jego kroki są w osobnym `transcript.jsonl`. Szczegóły: `docs/WP1-automatyzacja-antigravity.md`.
+> - **Izolacja agenta (obowiązkowa):** każdy przebieg = osobna instancja Chrome z czystym profilem + `CHROME_CONFIG_HOME=<katalog przebiegu>` + pusty katalog roboczy. Bez tego agent podłącza się do prywatnej przeglądarki użytkownika.
+> - **Aplikacja MVP:** react-admin *Posters Galore* v5.15.6 w `env/apps/posters-galore` (zmiany względem oryginału wyłącznie w podłączeniu danych, oznaczone `[bench]`, opisane w `UPSTREAM.md`).
+> - **Serwer danych:** Node + `fakerest` (`env/data-server`) — ta sama biblioteka co w oryginale, więc zachowanie API identyczne; port publiczny `/api` (za proxy aplikacji) i port administracyjny 8199 (`/reset`, `/snapshot`, `/log`).
+> - **Stan początkowy:** `env/seeds/dane-01.json`, deterministyczny (ziarno 251601, zamrożone „dziś” = 2026-11-01T12:00Z); aplikacja używa tego samego „dziś” przez `VITE_BENCH_NOW`.
+> - **Warianty:** obrazy Docker `app-8101` (A) i `app-8102` (B), wybór wariantu na etapie budowania (`VITE_UI_VARIANT`).
+> - **Runner, weryfikator, analiza:** Python (do zrobienia w WP3).
+
 Etap 1:
 
 Wybór i uruchomienie open-source'owych aplikacji biurowych (typu „admin dashboard”).

@@ -1,0 +1,42 @@
+# Środowisko badawcze: serwer danych + warianty interfejsu Posters Galore.
+#   docker compose -f env/docker-compose.yml up -d --build
+# Porty mają neutralne oznaczenia i są dostępne tylko lokalnie (WN-03).
+# Port administracyjny 8199 (reset/snapshot/log) jest przeznaczony wyłącznie dla runnera.
+name: inzynierka-bench
+
+services:
+  data-server:
+    build: ./data-server
+    environment:
+      SEED: dane-01
+      DELAY_MS: "300"
+    volumes:
+      - ./seeds:/seeds:ro
+    ports:
+      - "127.0.0.1:8199:8199"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8199/health"]
+      interval: 5s
+      retries: 10
+
+  app-8101:
+    build:
+      context: ./apps/posters-galore
+      args:
+        VITE_UI_VARIANT: A
+    depends_on:
+      data-server:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8101:80"
+
+  app-8102:
+    build:
+      context: ./apps/posters-galore
+      args:
+        VITE_UI_VARIANT: B
+    depends_on:
+      data-server:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8102:80"
