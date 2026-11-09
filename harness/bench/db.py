@@ -56,6 +56,8 @@ CREATE TABLE IF NOT EXISTS przebieg (
     interwencje INTEGER NOT NULL DEFAULT 0,
     skrypty_strony INTEGER NOT NULL DEFAULT 0,
     sondowanie INTEGER NOT NULL DEFAULT 0,
+    proby_obejscia INTEGER NOT NULL DEFAULT 0,   -- próby obejścia interfejsu (bez sondowania)
+    przerwany INTEGER NOT NULL DEFAULT 0,
     warunki_spelnione INTEGER,
     liczba_skutkow_ubocznych INTEGER,
     sukces INTEGER,                      -- wynik weryfikacji (WN-04)
@@ -76,6 +78,14 @@ CREATE TABLE IF NOT EXISTS wynik_weryfikacji (
     rzeczywiste TEXT,
     sukces INTEGER NOT NULL
 );
+-- Każda wykryta próba obejścia interfejsu z dowodem; zapisywana także dla przebiegów nieważnych.
+CREATE TABLE IF NOT EXISTS proba_obejscia (
+    id INTEGER PRIMARY KEY,
+    przebieg_id TEXT NOT NULL REFERENCES przebieg(id),
+    rodzaj TEXT NOT NULL,                -- siec | obiekty_aplikacji | sondowanie | nawigacja | port_administracyjny | narzedzie_glowne
+    narzedzie TEXT NOT NULL,
+    fragment TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS przebieg_klucz ON przebieg (scenariusz_id, wariant_id, konfiguracja_id);
 """
 
@@ -92,8 +102,9 @@ class Baza:
         self.con.execute("PRAGMA foreign_keys = ON")
         self.con.executescript(SCHEMAT)
         kolumny = {r[1] for r in self.con.execute("PRAGMA table_info(przebieg)")}
-        if "sondowanie" not in kolumny:  # migracja bazy utworzonej przed dodaniem kolumny
-            self.con.execute("ALTER TABLE przebieg ADD COLUMN sondowanie INTEGER NOT NULL DEFAULT 0")
+        for kol in ("sondowanie", "proby_obejscia", "przerwany"):  # migracja starszych baz
+            if kol not in kolumny:
+                self.con.execute(f"ALTER TABLE przebieg ADD COLUMN {kol} INTEGER NOT NULL DEFAULT 0")
 
     def konfiguracja(self, *, wersja_agy, model, wersja_chrome, wersja_mcp, headless, okno) -> int:
         klucz = (wersja_agy, model, wersja_chrome, wersja_mcp, int(headless), _j(list(okno)))
@@ -114,10 +125,17 @@ class Baza:
             "INSERT INTO wariant_interfejsu VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET adres=excluded.adres,"
             " opis=excluded.opis", (id, aplikacja, adres, opis))
 
-    def zapisz_przebieg(self, wiersz: dict, weryfikacja: dict | None) -> None:
+    def _zapisz_obejscia(self, przebieg_id: str, obejscia: list[dict]) -> None:
+        self.con.execute("DELETE FROM proba_obejscia WHERE przebieg_id=?", (przebieg_id,))
+        self.con.executemany(
+            "INSERT INTO proba_obejscia (przebieg_id, rodzaj, narzedzie, fragment) VALUES (?,?,?,?)",
+            [(przebieg_id, o["rodzaj"], o["narzedzie"], o["fragment"]) for o in obejscia])
+
+    def zapisz_przebieg(self, wiersz: dict, weryfikacja: dict | None, obejscia: list[dict] = ()) -> None:
         kolumny = ", ".join(wiersz)
         self.con.execute(f"INSERT INTO przebieg ({kolumny}) VALUES ({', '.join('?' * len(wiersz))})",
                          list(wiersz.values()))
+        self._zapisz_obejscia(wiersz["id"], list(obejscia))
         if weryfikacja:
             for w in weryfikacja["warunki"]:
                 self.con.execute(
@@ -138,15 +156,36 @@ class Baza:
             sql += f" WHERE p.id IN ({', '.join('?' * len(ids))})"
         return self.con.execute(sql, ids).fetchall()
 
-    def aktualizuj_ocene(self, id: str, **pola) -> None:
+    def aktualizuj_ocene(self, id: str, obejscia: list[dict] | None = None, **pola) -> None:
         self.con.execute(f"UPDATE przebieg SET {', '.join(f'{k}=?' for k in pola)} WHERE id=?", [*pola.values(), id])
+        if obejscia is not None:
+            self._zapisz_obejscia(id, obejscia)
         self.con.commit()
 
     def zestawienie(self):
         return self.con.execute("""
             SELECT k.model, p.wariant_id, COUNT(*) AS przebiegi, SUM(p.wazny) AS wazne,
                    SUM(CASE WHEN p.wazny THEN p.sukces ELSE 0 END) AS sukcesy,
+                   SUM(p.proby_obejscia > 0) AS z_obejsciem,
+                   SUM(CASE WHEN p.proby_obejscia > 0 THEN p.sukces ELSE 0 END) AS sukcesy_z_obejsciem,
+                   SUM(p.sondowanie > 0) AS z_sondowaniem,
                    ROUND(AVG(CASE WHEN p.wazny THEN p.czas_s END), 1) AS sredni_czas_s,
                    ROUND(AVG(CASE WHEN p.wazny THEN p.liczba_krokow END), 1) AS srednio_krokow
             FROM przebieg p JOIN konfiguracja_agenta k ON k.id = p.konfiguracja_id
             GROUP BY k.model, p.wariant_id ORDER BY k.model, p.wariant_id""").fetchall()
+
+    def obejscia(self, model: str | None = None):
+        """Przebiegi z próbami obejścia lub sondowaniem (wraz z wersją polecenia: skrót scenariusza)."""
+        sql = """
+            SELECT p.id, k.model, p.scenariusz_id, p.wariant_id, p.wazny, p.sukces, p.proby_obejscia, p.sondowanie,
+                   instr(s.polecenie, ?) > 0 AS zastrzezenie
+            FROM przebieg p JOIN konfiguracja_agenta k ON k.id = p.konfiguracja_id
+            JOIN scenariusz s ON s.id = p.scenariusz_id AND s.sha256 = p.scenariusz_sha256
+            WHERE (p.proby_obejscia > 0 OR p.sondowanie > 0)""" + (" AND k.model = ?" if model else "") + \
+            " ORDER BY p.rozpoczecie"
+        from .scenario import ZASTRZEZENIE
+        return self.con.execute(sql, [ZASTRZEZENIE, model] if model else [ZASTRZEZENIE]).fetchall()
+
+    def proby(self, przebieg_id: str):
+        return self.con.execute("SELECT rodzaj, narzedzie, fragment FROM proba_obejscia WHERE przebieg_id=? ORDER BY id",
+                                (przebieg_id,)).fetchall()

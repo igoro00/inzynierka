@@ -17,7 +17,7 @@
 | Rozdz. 1 — przegląd literatury | ✅ gotowe (1 TODO: opis Antigravity) |
 | Rozdz. 2 — projekt środowiska | ✅ gotowe (3 TODO: licencje, wybór aplikacji, automatyzacja) |
 | Bibliografia (38 pozycji) | ✅ gotowe |
-| **Środowisko badawcze (kod)** | 🟡 WP1 ✅, WP2 ✅, WP3 ✅ (7.11.2026): aplikacja, serwer danych, docker-compose, weryfikator, runner, baza wyników; 5/18 scenariuszy; brak wariantu B |
+| **Środowisko badawcze (kod)** | 🟡 WP1–WP4 ✅ (7.11.2026): aplikacja, serwer danych, docker-compose, weryfikator, runner, baza wyników, 18/18 scenariuszy; brak wariantu B |
 | Scenariusze, weryfikator, eksperymenty, wyniki | ❌ |
 | Rozdz. implementacji, wyników, podsumowanie, wstęp, streszczenie | ❌ |
 | `biblatex.sty` w systemie | ✅ (praca kompiluje się) |
@@ -124,28 +124,34 @@ Zamyka TODO z rozdz. 2 (`agy` CLI / SDK). Trzeba ustalić:
 
 ### WP4. Scenariusze (tydzień 3–4)
 
-Wstępna lista dla Posters Galore. Nazwy pól trzeba zweryfikować po uruchomieniu dema. **Wszystkie scenariusze zmieniają stan**, a zadania „znajdź informację” są zawsze połączone z akcją (poz. 3), dzięki czemu wymaganie WN-04 obowiązuje bez wyjątków.
+> [!NOTE]
+> **✅ 18/18 scenariuszy napisanych i zaliczających `bench kontrola` (7.11.2026).** Pliki: `scenarios/posters/RA-*.yaml`,
+> macierz pokrycia: [`docs/macierz-pokrycia.md`](docs/macierz-pokrycia.md) (`bench macierz`). Każdy z 7 czynników z `tab:czynniki`
+> ma ≥ 4 scenariusze; poziomy 6/7/5. **Zamrożenie `v1.0` przesunięte na koniec pilotażu (WP5)** — pilotaż służy właśnie
+> wykryciu niejednoznacznych poleceń, które trzeba poprawić przed zamrożeniem.
 
-| ID | Poz. | Zadanie | Badany czynnik / komponent |
+Lista dla Posters Galore (cele wybrane w zbiorze `dane-01`, jednoznaczne i niezależne od strefy czasowej). **Wszystkie scenariusze zmieniają stan**, a zadania „znajdź informację” są zawsze połączone z akcją (poz. 3), dzięki czemu wymaganie WN-04 obowiązuje bez wyjątków.
+
+| ID | Poz. | Zadanie (cel w `dane-01`) | Badany czynnik / komponent |
 |---|---|---|---|
-| RA-01 | 1 | Zmień e-mail klienta X | pole tekstowe, etykiety |
-| RA-02 | 1 | Ustaw stan magazynowy plakatu P na 25 | formularz z zakładkami |
-| RA-03 | 1 | Zaakceptuj recenzję klienta X dotyczącą plakatu P | akcja w wierszu / panel boczny |
-| RA-04 | 1 | Oznacz zamówienie R jako zwrócone | przełącznik (toggle) |
-| RA-05 | 1 | Zmień cenę plakatu P | pole liczbowe |
-| RA-06 | 1 | Usuń recenzję o identyfikatorze… / treści… | przycisk z ikoną, okno potwierdzenia |
-| RA-07 | 2 | Zmień status zamówienia R na „delivered” | lista rozwijana |
-| RA-08 | 2 | Utwórz klienta (imię, nazwisko, e-mail, adres, miasto) | formularz wielopolowy |
-| RA-09 | 2 | Ustaw datę urodzenia klienta X | wybór daty |
-| RA-10 | 2 | Dodaj klienta X do segmentu „Collector” | wielokrotny wybór (chipy) |
-| RA-11 | 2 | Dodaj plakat w kategorii C z wymiarami i ceną | autouzupełnianie referencji |
-| RA-12 | 2 | Odrzuć zbiorczo wszystkie recenzje klienta X | pola wyboru, akcje zbiorcze |
-| RA-13 | 2 | Utwórz kategorię „…” | nawigacja do rzadziej używanego zasobu |
-| RA-14 | 3 | Klientowi z największą liczbą zamówień w okresie [daty bezwzględne] nadaj segment „VIP”/„Regular” | filtrowanie, sortowanie, wnioskowanie |
-| RA-15 | 3 | Anuluj wszystkie zamówienia klienta X o statusie „ordered” | filtr + wiele edycji |
-| RA-16 | 3 | W kategorii C plakatowi o najniższym stanie zwiększ stan o 20 | sortowanie tabeli, odczyt + akcja |
-| RA-17 | 3 | Odrzuć oczekujące recenzje z oceną 1 dla plakatu P | filtry wielokryterialne |
-| RA-18 | 3 | Zmień adres klienta X, a jego ostatnie zamówienie oznacz jako dostarczone | sekwencja na 2 zasobach |
+| RA-01 | 1 | Zmień e-mail klienta Carl Bartell | pole tekstowe, etykiety |
+| RA-02 | 1 | Ustaw stan plakatu „Pelican Pier” na 25 | formularz z zakładkami |
+| RA-03 | 1 | Zaakceptuj recenzję Telly Kozey o „Tablet & Phone” | akcja w panelu bocznym |
+| RA-04 | 1 | Oznacz zamówienie 54M8I6I6 jako zwrócone | przełącznik |
+| RA-05 | 1 | Zmień cenę „Concrete Seaguls” na 39,90 | pole liczbowe |
+| RA-06 | 1 | Usuń recenzję Sam Dare o „Braid Beard” | przycisk z ikoną, potwierdzenie |
+| RA-07 | 2 | Zmień status zamówienia YEZ6KD91 na „delivered” | lista rozwijana |
+| RA-08 | 2 | Utwórz klientkę Ewa Zielinska (e-mail, adres, miasto) | formularz wielopolowy |
+| RA-09 | 2 | Ustaw datę urodzenia Arely Adams na 14.03.1990 | wybór daty |
+| RA-10 | 2 | Dodaj Trenton Bauch do segmentu „Collector” | wielokrotny wybór (chipy) |
+| RA-11 | 2 | Dodaj plakat „Misty Harbor” w kategorii water (wymiary, cena, stan, obraz) | zakładki, lista referencji |
+| RA-12 | 2 | Odrzuć wszystkie recenzje Teresa McDermott | pola wyboru, akcje zbiorcze |
+| RA-13 | 2 | Zmień nazwę kategorii „tech” na „technology” *(zamiast „utwórz kategorię” — demo nie pozwala tworzyć kategorii)* | rzadziej używany zasób |
+| RA-14 | 3 | Klientowi z największą liczbą zamówień w sierpniu 2026 dodaj segment „Collector” (Laney Legros; w danych jest też Troy Legros) | filtrowanie, zakres dat, wnioskowanie |
+| RA-15 | 3 | Anuluj wszystkie zamówienia Carolyn Wintheiser o statusie „ordered” (3) | filtr + wiele edycji |
+| RA-16 | 3 | W kategorii „people” plakatowi o najniższym stanie zwiększ stan o 20 | sortowanie, odczyt + akcja |
+| RA-17 | 3 | Odrzuć oczekujące recenzje z oceną 1 dla „Gray Day” (2 z 3) | filtry wielokryterialne |
+| RA-18 | 3 | Zmień adres Newton Luettgen, a jego ostatnie zamówienie oznacz jako dostarczone | sekwencja na 2 zasobach |
 
 > [!WARNING]
 > **Rozstrzygnięte: polecenia po angielsku.** Pierwotna uwaga: Interfejs dema jest po angielsku. Polecenie po polsku ze statusem „dostarczone” wymaga od modelu tłumaczenia, a to dodatkowa zmienna niezwiązana z interfejsem. Proponuję: **polecenia po angielsku** (w pracy cytowane w oryginale z tłumaczeniem w załączniku) albo polecenia po polsku z wartościami w oryginalnym brzmieniu („status *delivered*”). Przykład w rozdz. 2 (`lst:scenariusz`) oraz scenariusz z „bieżącym miesiącem” trzeba wtedy poprawić.
@@ -181,7 +187,7 @@ Wstępna lista dla Posters Galore. Nazwy pól trzeba zweryfikować po uruchomien
 > **Ważna decyzja metodologiczna:** pilotaż służy wyłącznie do analizy błędów. **Pomiar właściwy wykonujemy od nowa dla obu wariantów, w kolejności przeplatanej i losowej** (A/B × model × scenariusz). Dzięki temu ewentualna zmiana zachowania modelu lub aktualizacja Antigravity w czasie pomiaru wpływa na oba warianty jednakowo.
 
 - Macierz MVP: 18 scenariuszy × 2 warianty × 2 modele × K = 3 → **216 przebiegów**.
-- Przed serią: zapis wersji Antigravity i modeli. Po serii: przegląd przebiegów nieważnych (użycie narzędzi spoza przeglądarki) i powtórzenie ich.
+- Przed serią: zapis wersji Antigravity i modeli. Po serii: przegląd przebiegów nieważnych (użycie narzędzi spoza przeglądarki, próby obejścia interfejsu) i powtórzenie ich. Przebiegi nieważne **pozostają w bazie** (tabela `proba_obejscia` z dowodami) — częstość prób obejścia mimo zastrzeżenia w poleceniu (model × wariant) to dodatkowy wynik do rozdz. 3.
 
 ### WP8. Analiza (tydzień 8–9)
 
@@ -252,7 +258,7 @@ Do tego dochodzą limity zapytań/koszt modeli w Antigravity, które trzeba spra
 | Ryzyko | Skutek | Zapobieganie / plan B |
 |---|---|---|
 | `/browser` nie daje się zautomatyzować | wolniejsza seria | tryb półautomatyczny (runner robi wszystko poza uruchomieniem agenta); ewentualnie zmniejszyć K lub liczbę modeli |
-| Agent „oszukuje” (terminal, odczyt plików, bezpośrednie API) | nieważne wyniki | pusty obszar roboczy, ograniczenie uprawnień, automatyczne wykrywanie w transkrypcie i flaga nieważności |
+| Agent „oszukuje” (terminal, odczyt plików, bezpośrednie API, **wywołania `dataProvider` przez drzewo React — zaobserwowane 7.11.2026**) | nieważne wyniki | pusty obszar roboczy, ograniczenie uprawnień, jednakowe zastrzeżenie „tylko przez interfejs” w każdym poleceniu (od 9.11.2026), automatyczne wykrywanie w transkrypcie, flaga nieważności i rejestr prób obejścia |
 | Aktualizacja Antigravity/modelu w trakcie pomiaru | przesunięcie wyników | przeplatana losowa kolejność A/B, zapis wersji, ewentualnie krótka powtórka kontrolna |
 | Brak różnic między wariantami | „słabe” wyniki | cel główny = środowisko (bezpieczny); wynik zerowy też jest wnioskiem; scenariusze poz. 2–3 i słabszy model zwiększają szansę na wykrycie efektu |
 | Mocny model ma ~100% w obu wariantach (efekt sufitu) | Δ niemierzalne | słabszy model (H5); trudniejsze scenariusze poz. 3 dodane **przed** zamrożeniem `v1.0` |

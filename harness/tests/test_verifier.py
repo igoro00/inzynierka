@@ -3,7 +3,7 @@ import copy
 import pytest
 from pydantic import ValidationError
 
-from bench.scenario import Scenariusz
+from bench.scenario import ZASTRZEZENIE, Scenariusz
 from bench.verifier import pasuje, roznice, rowne, weryfikuj
 
 S0 = {
@@ -25,7 +25,7 @@ S0 = {
 def sc(**nadpisz):
     baza = dict(
         id="T-01", nazwa="test", aplikacja="posters-galore", poziom=1, stan_poczatkowy="dane-01",
-        polecenie="Open {adres} and do it.",
+        polecenie="Open {adres} and do it. " + ZASTRZEZENIE,
         warunki=[{"zasob": "orders", "filtr": {"reference": "AAA"}, "oczekiwane": {"status": "delivered"}}],
         dozwolone_zmiany=[{"zasob": "orders", "filtr": {"reference": "AAA"}, "pola": ["status"]}],
         rozwiazanie_referencyjne=[{"aktualizuj": {"zasob": "orders", "filtr": {"reference": "AAA"},
@@ -170,7 +170,12 @@ def test_filtr_niejednoznaczny_to_porazka():
 # ------------------------------------------------------------------ schemat
 def test_polecenie_wymaga_znacznika_adresu():
     with pytest.raises(ValidationError):
-        sc(polecenie="Do it without address.")
+        sc(polecenie="Do it without address. " + ZASTRZEZENIE)
+
+
+def test_polecenie_wymaga_zastrzezenia():
+    with pytest.raises(ValidationError, match="zastrzeżeniem"):
+        sc(polecenie="Open {adres} and do it.")
 
 
 def test_nieznany_klucz_jest_bledem():
@@ -179,4 +184,4 @@ def test_nieznany_klucz_jest_bledem():
 
 
 def test_polecenie_dla_wariantu():
-    assert sc().polecenie_dla("http://127.0.0.1:8102") == "Open http://127.0.0.1:8102 and do it."
+    assert sc().polecenie_dla("http://127.0.0.1:8102") == "Open http://127.0.0.1:8102 and do it. " + ZASTRZEZENIE

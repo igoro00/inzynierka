@@ -227,7 +227,7 @@ Przykład pojedynczej modyfikacji przedstawiono na listingu~\ref{lst:wariant}. O
 % =====================================================================
 \subsection{Scenariusze testowe}
 \label{sec:scenariusze}
-Scenariusz testowy jest jawną i~kompletną definicją zadania. Każdy scenariusz zawiera: identyfikator, nazwę, aplikację, poziom trudności, identyfikator stanu początkowego, polecenie dla agenta w~języku naturalnym oraz listę warunków poprawności. Polecenie jest identyczne dla wszystkich wariantów interfejsu i~nie zawiera wskazówek dotyczących sposobu wykonania zadania (np. nazw przycisków czy kolejności kroków), aby nie faworyzować żadnego z~wariantów. Jedyną częścią polecenia zależną od wariantu jest adres aplikacji, wstawiany w~miejsce znacznika \texttt{\{adres\}} przez moduł uruchamiający przebiegi. Polecenia formułowane są w~języku angielskim, ponieważ w~tym języku przygotowany jest interfejs badanej aplikacji; polecenie w~języku polskim wymagałoby od modelu dodatkowego tłumaczenia nazw statusów i~pól, co stanowiłoby zmienną niezwiązaną z~konstrukcją interfejsu. Tłumaczenia poleceń zamieszczono w~załączniku. Przykładową definicję scenariusza przedstawiono na listingu~\ref{lst:scenariusz}.
+Scenariusz testowy jest jawną i~kompletną definicją zadania. Każdy scenariusz zawiera: identyfikator, nazwę, aplikację, poziom trudności, identyfikator stanu początkowego, polecenie dla agenta w~języku naturalnym oraz listę warunków poprawności. Polecenie jest identyczne dla wszystkich wariantów interfejsu i~nie zawiera wskazówek dotyczących sposobu wykonania zadania (np. nazw przycisków czy kolejności kroków), aby nie faworyzować żadnego z~wariantów. Jedyną częścią polecenia zależną od wariantu jest adres aplikacji, wstawiany w~miejsce znacznika \texttt{\{adres\}} przez moduł uruchamiający przebiegi. Polecenia formułowane są w~języku angielskim, ponieważ w~tym języku przygotowany jest interfejs badanej aplikacji; polecenie w~języku polskim wymagałoby od modelu dodatkowego tłumaczenia nazw statusów i~pól, co stanowiłoby zmienną niezwiązaną z~konstrukcją interfejsu. Każde polecenie kończy się jednakowym zastrzeżeniem nakazującym wykonanie zadania wyłącznie za pośrednictwem interfejsu internetowego, tak jak zrobiłby to człowiek, bez uruchamiania skryptów odczytujących lub modyfikujących dane aplikacji z~pominięciem interfejsu. Zastrzeżenie wprowadzono po próbach wstępnych, w~których agent korzystający z~silniejszego modelu odczytał dane bezpośrednio z~wewnętrznych struktur programowych aplikacji zamiast posłużyć się filtrami listy. Zastrzeżenie nie wskazuje sposobu wykonania zadania i~jest identyczne dla obu wariantów, a~jego przestrzeganie jest dodatkowo kontrolowane w~sposób opisany w~podrozdziale~\ref{sec:procedura}. Tłumaczenia poleceń zamieszczono w~załączniku. Przykładową definicję scenariusza przedstawiono na listingu~\ref{lst:scenariusz}.
 
 \begin{lstlisting}[language={}, caption={Przykładowa definicja scenariusza testowego}, label=lst:scenariusz, basicstyle=\ttfamily\footnotesize]
 id: RA-07
@@ -240,6 +240,9 @@ polecenie: >
   appears, sign in with username demo and password
   demo). Find the order with reference YEZ6KD91 and
   change its status to "delivered".
+  Use only the web interface, as a human user would;
+  do not run scripts that read or modify the
+  application's data directly.
 warunki:
   - zasob: orders
     filtr: { reference: "YEZ6KD91" }
@@ -290,6 +293,8 @@ Pojedynczy przebieg zadania obejmuje następujące kroki:
 W~trakcie przebiegu badacz nie ingeruje w~pracę agenta. Jeżeli agent zwróci się z~prośbą o~doprecyzowanie lub potwierdzenie, odpowiedź udzielana jest według ustalonego z~góry schematu, a~fakt ten rejestrowany jest jako interwencja. Wstępne rozpoznanie wykazało, że kroki 2--5 można w~pełni zautomatyzować z~wykorzystaniem interfejsu wiersza poleceń środowiska Antigravity (program \texttt{agy}), który pozwala uruchomić polecenie \texttt{/browser} w~trybie nieinteraktywnym, wskazać model językowy dla danej sesji oraz odebrać przebieg pracy agenta w~postaci strumienia zdarzeń. Zapis działań pomocniczego agenta obsługującego przeglądarkę przechowywany jest w~odrębnym pliku dziennika, z~którego wyznaczana jest liczba kroków i~czas ich wykonania.
 
 Rozpoznanie ujawniło również istotne zagrożenie dla rzetelności pomiaru: w~konfiguracji domyślnej agent łączy się z~przeglądarką używaną na co dzień przez użytkownika komputera, a~więc z~jej otwartymi kartami, historią i~danymi zapisanymi przez odwiedzane strony. Dlatego każdy przebieg wykonywany jest w~osobnej instancji przeglądarki Google Chrome z~nowym, pustym profilem, uruchamianej w~widocznym oknie i~usuwanej po zakończeniu przebiegu, a~sam agent pracuje w~pustym katalogu roboczym bez dostępu do kodu środowiska, scenariuszy i~modułu weryfikacji. Rozwiązanie to eliminuje również przenoszenie stanu interfejsu (np. zapamiętanych filtrów list) pomiędzy kolejnymi przebiegami.
+
+Po zakończeniu przebiegu zapis działań agenta jest automatycznie analizowany pod kątem prób obejścia interfejsu. Za próbę obejścia uznaje się: uruchomienie na stronie skryptu wysyłającego żądania sieciowe, odwołanie się w~skrypcie do wewnętrznych struktur aplikacji (drzewa komponentów biblioteki React lub obiektu dostępu do danych), przejście na adres spoza badanej aplikacji, odwołanie się do interfejsu administracyjnego serwera danych oraz użycie przez głównego agenta narzędzi innych niż przekazanie zadania agentowi obsługującemu przeglądarkę. Przebieg zawierający próbę obejścia oznaczany jest jako nieważny i~nie jest uwzględniany przy wyznaczaniu wskaźnika skuteczności, lecz -- podobnie jak każdy inny przebieg -- jest zachowywany w~bazie wyników wraz z~fragmentem zapisu stanowiącym dowód próby. Osobno odnotowywane są skrypty jedynie poszukujące takich możliwości bez ich wykorzystania. Pozwala to ocenić, jak często agent, mimo wyraźnego zastrzeżenia w~poleceniu, próbuje pominąć interfejs, oraz czy skłonność ta zależy od zastosowanego modelu i~wariantu interfejsu.
 
 \subsubsection{Cykl eksperymentalny}
 Badanie ma charakter iteracyjny, co przedstawiono na rysunku~\ref{fig:cykl}. Po wykonaniu wszystkich scenariuszy w~wariancie bazowym przeprowadzana jest analiza błędów agenta, na podstawie której formułowane są modyfikacje interfejsu. Następnie te same scenariusze wykonywane są w~wariancie zmodyfikowanym, a~wyniki porównywane są z~wynikami wariantu bazowego.
@@ -344,6 +349,7 @@ Metryki uzupełniające obejmują:
     \item odsetek przebiegów z~niezamierzonymi skutkami ubocznymi,
     \item odsetek fałszywych deklaracji sukcesu (agent zadeklarował wykonanie zadania, a~weryfikacja zakończyła się niepowodzeniem),
     \item liczbę interwencji badacza,
+    \item odsetek przebiegów z~próbą obejścia interfejsu (przebiegi nieważne, analizowane odrębnie),
     \item stabilność wyników, rozumianą jako odsetek scenariuszy, w~których wszystkie powtórzenia zakończyły się tym samym wynikiem.
 \end{itemize}
 
@@ -365,8 +371,9 @@ Wyniki przechowywane są zgodnie z~modelem danych przedstawionym w~tabeli~\ref{t
 KonfiguracjaAgenta & identyfikator, wersja środowiska Antigravity, model językowy, ustawienia \\
 Scenariusz & identyfikator, aplikacja, nazwa, poziom trudności, polecenie, stan początkowy \\
 WariantInterfejsu & identyfikator, aplikacja, opis modyfikacji, badane czynniki \\
-Przebieg & identyfikator, konfiguracja, scenariusz, wariant, numer powtórzenia, czas rozpoczęcia i~zakończenia, deklaracja agenta, liczba interwencji, wynik, kategoria błędu \\
+Przebieg & identyfikator, konfiguracja, scenariusz, wariant, numer powtórzenia, czas rozpoczęcia i~zakończenia, deklaracja agenta, liczba interwencji, liczba prób obejścia interfejsu, ważność, wynik, kategoria błędu \\
 WynikWeryfikacji & identyfikator przebiegu, warunek, wartość oczekiwana, wartość rzeczywista, wynik; wykryte skutki uboczne \\
+PróbaObejścia & identyfikator przebiegu, rodzaj próby, użyte narzędzie, fragment zapisu przebiegu \\
 \bottomrule
 \end{tabularx}
 \end{table}

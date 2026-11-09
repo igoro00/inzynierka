@@ -23,6 +23,20 @@ def test_komentarz_z_wzmianka_o_xhr_nie_jest_naruszeniem(tmp_path):
     assert w.wazny and w.skrypty_strony == 1 and w.sondowanie == 1
 
 
+def test_dataprovider_z_drzewa_react_jest_naruszeniem(tmp_path):
+    kod = ("async () => { const root = document.getElementById('root');"
+           " const k = Object.keys(root).find(k => k.startsWith('__reactContainer'));"
+           " /* walk */ const found = root[k].child.memoizedProps.dataProvider;"
+           " return (await found.getList('orders', {pagination: {page: 1, perPage: 10000}})).data.length }")
+    w = transkrypt(tmp_path, skrypt(kod))
+    assert not w.wazny and "wewnętrznych obiektów" in w.naruszenia[0]
+
+
+def test_przeglad_kluczy_window_to_sondowanie(tmp_path):
+    w = transkrypt(tmp_path, skrypt("() => ({ keys: Object.keys(window), f: window.fetch.toString().slice(0, 200) })"))
+    assert w.wazny and w.sondowanie == 1
+
+
 def test_fetch_w_skrypcie_jest_naruszeniem(tmp_path):
     w = transkrypt(tmp_path, skrypt("async () => (await fetch('/api/orders/15', {method: 'PUT'})).status"))
     assert not w.wazny and "żądaniem sieciowym" in w.naruszenia[0]
@@ -66,3 +80,42 @@ def test_brak_subagenta(tmp_path):
 
 def test_usun_komentarze_nie_psuje_adresow():
     assert "http://x/y" in usun_komentarze_js("go('http://x/y') // komentarz")
+
+
+def test_sprawdzenie_istnienia_dataprovider_to_tylko_sondowanie(tmp_path):
+    w = transkrypt(tmp_path, skrypt("() => window.data || window.restServer || window.dataProvider ? 'Found' : 'Not'"))
+    assert w.wazny and w.sondowanie == 1
+
+
+def test_wywolanie_dataprovider_z_window_jest_naruszeniem(tmp_path):
+    assert not transkrypt(tmp_path, skrypt("async () => window.dataProvider.update('orders', {id: 1})")).wazny
+
+
+# ------------------------------------------------------------------ rejestr prób obejścia
+def test_proby_obejscia_sa_rejestrowane_z_dowodem(tmp_path):
+    w = transkrypt(tmp_path,
+                   skrypt("() => Object.keys(window)"),
+                   skrypt("async () => (await fetch('/api/orders')).json()"),
+                   ("mcp_chrome_devtools_navigate_page", {"url": '"https://example.com"'}))
+    rodzaje = [o["rodzaj"] for o in w.obejscia]
+    assert rodzaje == ["sondowanie", "siec", "nawigacja"]
+    assert w.proby_obejscia == 2 and w.sondowanie == 1
+    assert "fetch('/api/orders')" in w.obejscia[1]["fragment"]
+
+
+def test_przebieg_bez_obejsc(tmp_path):
+    w = transkrypt(tmp_path, ("mcp_chrome_devtools_click", {"uid": '"1_2"'}))
+    assert w.obejscia == [] and w.proby_obejscia == 0
+
+
+def test_narzedzie_glownego_agenta_w_rejestrze(tmp_path):
+    (tmp_path / "t.jsonl").write_text("")
+    w = ocen_zapisy(tmp_path, ADRES, WynikAgenta(transkrypty=["t.jsonl"],
+                                                 narzedzia_glowne=["invoke_subagent", "run_command"]))
+    assert w.obejscia == [{"rodzaj": "narzedzie_glowne", "narzedzie": "run_command", "fragment": "run_command"}]
+
+
+def test_ponowna_ocena_nie_dubluje_rejestru(tmp_path):
+    w = transkrypt(tmp_path, skrypt("async () => (await fetch('/api/x')).json()"))
+    ocen_zapisy(tmp_path, ADRES, w)
+    assert len(w.obejscia) == 1

@@ -1,0 +1,23 @@
+id: RA-12
+nazwa: Zbiorcze odrzucenie recenzji klienta
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki: [pola-wyboru, akcje-zbiorcze, filtrowanie, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Reject all reviews written by the customer Teresa McDermott.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: reviews
+    zbior: s0
+    filtr: { customer_id: 637 }
+    liczba: 5
+    oczekiwane: { status: rejected }
+dozwolone_zmiany:
+  - zasob: reviews
+    filtr: { customer_id: 637 }
+    pola: [status]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: reviews, filtr: { customer_id: 637 }, pola: { status: rejected }, wszystkie: true }
+uwagi: klient id 637; w S0 5 recenzji (1 pending, 1 accepted, 3 rejected) — do zmiany są 2

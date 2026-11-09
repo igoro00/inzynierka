@@ -1,0 +1,25 @@
+id: RA-14
+nazwa: Segment dla klienta z największą liczbą zamówień w sierpniu
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [filtrowanie, zakres-dat, wnioskowanie, wybor-wielokrotny, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Find the customer who placed the most orders in August 2026 (from August 1 to
+  August 31, 2026) and add that customer to the "Collector" segment, keeping the
+  segments they already belong to.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: customers
+    filtr: { id: 184 }
+    oczekiwane: { groups: [reviewer, collector] }
+dozwolone_zmiany:
+  - zasob: customers
+    filtr: { id: 184 }
+    pola: [groups]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: customers, filtr: { id: 184 }, pola: { groups: [reviewer, collector] } }
+uwagi: >
+  Laney Legros (id 184) — 3 zamówienia w sierpniu 2026, następni klienci po 2 (43 zamówienia w miesiącu,
+  wynik identyczny w UTC i w czasie polskim). W danych jest drugi klient o nazwisku Legros (Troy, id 1).

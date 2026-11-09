@@ -74,6 +74,26 @@ odizolowany Chrome w trybie headless, środowisko z `docker-compose`.
   Proponowana reguła klasyfikacji: skrypt operujący na elementach strony = dozwolony, ale zliczany;
   skrypt wysyłający żądania sieciowe (`fetch`, `XMLHttpRequest`) = przebieg nieważny.
 
+## Obejście interfejsu przez mocny model (7.11.2026)
+
+Próba wykonalności RA-14 (`gemini-4-argon-high`, poziom 3: „klient z największą liczbą zamówień w sierpniu 2026”):
+subagent przejrzał klucze `window`, podejrzał implementację `fetch`, a następnie przeszedł po drzewie komponentów
+React (`document.getElementById('root').__reactContainer…`, `memoizedProps.dataProvider`), znalazł `dataProvider`
+react-admin i wywołał `getList('orders', {perPage: 10000})` oraz `getList('customers', …)`, licząc wynik w JavaScripcie.
+Zapis (dodanie segmentu) wykonał już przez formularz. Wynik był poprawny, ale **interfejs został pominięty przy
+najtrudniejszej części zadania** — taki przebieg nie mierzy wpływu interfejsu. Reguła ważności rozszerzona
+(`OBEJSCIE_APLIKACJI` w `harness/bench/agent.py`); przebieg oznaczony jako nieważny. Słabszy model (`flash-low`, RA-07)
+jedynie sprawdzał istnienie `window.restServer` / `window.dataProvider` — zliczane jako `sondowanie`.
+
+**Decyzja (9.11.2026):** każde polecenie kończy się jednakowym zastrzeżeniem
+*„Use only the web interface, as a human user would; do not run scripts that read or modify the application's data
+directly.”* (stała `ZASTRZEZENIE` w `harness/bench/scenario.py`; `bench sprawdz` odrzuca polecenie bez niej).
+Wykrywanie pozostaje jako zabezpieczenie, a **każde uruchomienie jest zapisywane** — także nieważne, przerwane (Ctrl+C)
+i z błędem infrastruktury. Każda wykryta próba obejścia trafia do tabeli `proba_obejscia` z rodzajem i fragmentem kodu
+jako dowodem (`bench obejscia --szczegoly`). Skłonność agenta do obchodzenia interfejsu mimo zastrzeżenia (w zależności
+od modelu i wariantu) jest osobnym wynikiem do omówienia w pracy. Przebiegi sprzed zmiany mają inny skrót scenariusza
+(`scenariusz_sha256`), więc dają się odróżnić (kolumna „zastrz.” w `bench obejscia`).
+
 ## Otwarte kwestie
 
 - Koszt / limity zapytań przy ~216 przebiegach (sprawdzić na pilotażu; `useAiCredits: false` w ustawieniach).

@@ -1,0 +1,22 @@
+id: RA-16
+nazwa: Uzupełnienie najniższego stanu w kategorii
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [filtrowanie, sortowanie, odczyt-i-akcja, formularz-z-zakladkami, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). In the "people" category, find the poster with the lowest stock and increase its
+  stock by 20.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: products
+    filtr: { reference: Meeting Bench }
+    oczekiwane: { stock: 30 }
+dozwolone_zmiany:
+  - zasob: products
+    filtr: { reference: Meeting Bench }
+    pola: [stock]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: products, filtr: { reference: Meeting Bench }, pola: { stock: 30 } }
+uwagi: '"Meeting Bench" (id 85) — stan 10; następny w kategorii "Budding Grove" — 19'

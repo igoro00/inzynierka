@@ -7,6 +7,8 @@
   bench uruchom ID -w A -m MODEL [-r N]     jeden przebieg agenta + weryfikacja + zapis do bazy
   bench weryfikuj ID S0.json S1.json        weryfikacja dwóch zapisanych migawek
   bench przelicz [ID_PRZEBIEGU…]            ponowna ocena ważności zapisanych przebiegów
+  bench obejscia [-m MODEL] [--szczegoly]   przebiegi z próbami obejścia interfejsu (wszystkie, także nieważne)
+  bench macierz [--plik P]                  macierz pokrycia scenariusz × czynnik
   bench wyniki                              zestawienie skuteczności (model × wariant)
 """
 
@@ -166,12 +168,17 @@ def cmd_uruchom(cfg: Konfiguracja, a) -> int:
         katalog_przebiegu=katalog, limit_s=a.limit or sc.limit_czasu_s, agy=ag["agy"], chrome=ag["chrome"],
         okno=okno, headless=a.headless, po_zakonczeniu=lambda: _czekaj_na_zapisy(admin),
     )
-    s1 = admin.migawka()
-    dziennik = admin.dziennik()
+    # Każde uruchomienie trafia do bazy — także nieważne, przerwane i z błędem infrastruktury.
+    wer = None
+    try:
+        s1 = admin.migawka()
+        dziennik = admin.dziennik()
+        wer = weryfikuj(sc, s0, s1, cfg.pola_ignorowane)
+        (katalog / "weryfikacja.json").write_text(json.dumps(wer.jako_slownik(), ensure_ascii=False, indent=1, default=str))
+        (katalog / "dziennik-serwera.json").write_text(json.dumps(dziennik, ensure_ascii=False, indent=1))
+    except BladSrodowiska as e:
+        wynik.blad = "; ".join(filter(None, [wynik.blad, f"weryfikacja niemożliwa: {e}"]))
     koniec = datetime.now(timezone.utc)
-    wer = weryfikuj(sc, s0, s1, cfg.pola_ignorowane)
-    (katalog / "weryfikacja.json").write_text(json.dumps(wer.jako_slownik(), ensure_ascii=False, indent=1, default=str))
-    (katalog / "dziennik-serwera.json").write_text(json.dumps(dziennik, ensure_ascii=False, indent=1))
     zapis_agenta = {**vars(wynik), "narzedzia_subagenta": dict(wynik.narzedzia_subagenta), "wazny": wynik.wazny}
     (katalog / "agent.json").write_text(json.dumps(zapis_agenta, ensure_ascii=False, indent=1, default=str))
 
@@ -183,21 +190,31 @@ def cmd_uruchom(cfg: Konfiguracja, a) -> int:
         "deklaracja": wynik.deklaracja, "liczba_krokow": wynik.liczba_krokow,
         "tokeny_wejsciowe": wynik.tokeny_wejsciowe, "tokeny_wyjsciowe": wynik.tokeny_wyjsciowe,
         "interwencje": wynik.interwencje, "skrypty_strony": wynik.skrypty_strony, "sondowanie": wynik.sondowanie,
-        "warunki_spelnione": int(wer.warunki_spelnione), "liczba_skutkow_ubocznych": len(wer.skutki_uboczne),
-        "sukces": int(wer.sukces), "wazny": int(wynik.wazny), "naruszenia": json.dumps(wynik.naruszenia, ensure_ascii=False),
+        "proby_obejscia": wynik.proby_obejscia, "przerwany": int(wynik.przerwany),
+        "warunki_spelnione": None if wer is None else int(wer.warunki_spelnione),
+        "liczba_skutkow_ubocznych": None if wer is None else len(wer.skutki_uboczne),
+        "sukces": None if wer is None else int(wer.sukces), "wazny": int(wynik.wazny),
+        "naruszenia": json.dumps(wynik.naruszenia, ensure_ascii=False),
         "blad": wynik.blad, "notatki": a.notatka, "katalog": str(katalog.relative_to(cfg.przebiegi.parent)),
-    }, wer.jako_slownik())
+    }, None if wer is None else wer.jako_slownik(), wynik.obejscia)
 
-    print(wer.podsumowanie())
+    print(wer.podsumowanie() if wer else "  weryfikacja nie została wykonana")
     print(f"  czas {wynik.czas_s}s, kroki {wynik.liczba_krokow}, tokeny {wynik.tokeny_wejsciowe}/{wynik.tokeny_wyjsciowe}"
           f", skrypty na stronie {wynik.skrypty_strony} (sondowanie {wynik.sondowanie}), status agenta {wynik.status}")
     if wynik.blad:
         print(f"  BŁĄD INFRASTRUKTURY: {wynik.blad}")
     if wynik.naruszenia:
         print("  PRZEBIEG NIEWAŻNY: " + "; ".join(wynik.naruszenia))
+    if wynik.obejscia:
+        print(f"  próby obejścia: {wynik.proby_obejscia}, sondowanie: {wynik.sondowanie} (zapisane w bazie)")
     print(f"  deklaracja agenta: {(wynik.deklaracja or '').strip()[-400:]}")
     print(f"  zapisy: {katalog}")
-    admin.reset(sc.stan_poczatkowy)
+    try:
+        admin.reset(sc.stan_poczatkowy)
+    except BladSrodowiska:
+        pass
+    if wynik.przerwany:
+        return 130
     return 0 if wynik.wazny else 2
 
 
@@ -219,8 +236,66 @@ def cmd_przelicz(cfg: Konfiguracja, a) -> int:
         baza.aktualizuj_ocene(
             r["id"], wazny=int(w.wazny), naruszenia=json.dumps(w.naruszenia, ensure_ascii=False),
             skrypty_strony=w.skrypty_strony, sondowanie=w.sondowanie, liczba_krokow=w.liczba_krokow,
-            interwencje=w.interwencje)
+            interwencje=w.interwencje, proby_obejscia=w.proby_obejscia, obejscia=w.obejscia)
         print(f"{'ważny   ' if w.wazny else 'NIEWAŻNY'} {r['id']}  " + "; ".join(w.naruszenia))
+    return 0
+
+
+def cmd_obejscia(cfg: Konfiguracja, a) -> int:
+    """Przebiegi z próbami obejścia interfejsu — materiał do analizy zachowania agenta."""
+    baza = Baza(cfg.baza_wynikow)
+    wiersze = baza.obejscia(a.model)
+    if not wiersze:
+        print("brak przebiegów z próbami obejścia")
+        return 0
+    print(f"{'przebieg':58} {'zastrz.':7} {'ważny':5} {'sukces':6} {'obejścia':8} {'sond.':5}")
+    for r in wiersze:
+        print(f"{r['id']:58} {'tak' if r['zastrzezenie'] else 'nie':7} {'tak' if r['wazny'] else 'nie':5}"
+              f" {('tak' if r['sukces'] else 'nie') if r['sukces'] is not None else '—':6}"
+              f" {r['proby_obejscia']:>8} {r['sondowanie']:>5}")
+        if a.szczegoly:
+            for p in baza.proby(r["id"]):
+                print(f"    [{p['rodzaj']}] {p['narzedzie']}: {' '.join(p['fragment'].split())[:300]}")
+    return 0
+
+
+def cmd_macierz(cfg: Konfiguracja, a) -> int:
+    """Macierz pokrycia scenariusz × czynnik (Markdown) — nieznane znaczniki są błędem."""
+    from .czynniki import CZYNNIKI_PRACY, ZNACZNIKI
+
+    lista = wczytaj_wszystkie(cfg.scenariusze)
+    nieznane = sorted({z for s in lista for z in s.scenariusz.czynniki if z not in ZNACZNIKI})
+    if nieznane:
+        print(f"BŁĄD: znaczniki bez przypisania w bench/czynniki.py: {nieznane}")
+        return 1
+    skrot = {c: f"C{i + 1}" for i, c in enumerate(CZYNNIKI_PRACY)}
+    out = ["# Macierz pokrycia: scenariusz × czynnik", "",
+           "Wygenerowano poleceniem `bench macierz`. Czynniki z tabeli `tab:czynniki` (rozdz. 2):", ""]
+    out += [f"- **{skrot[c]}** — {c}" for c in CZYNNIKI_PRACY]
+    out += ["", "| Scenariusz | Poz. | Nazwa | " + " | ".join(skrot.values()) + " | Znaczniki |",
+            "|---|---|---|" + "---|" * len(CZYNNIKI_PRACY) + "---|"]
+    licznik = {c: 0 for c in CZYNNIKI_PRACY}
+    poziomy = {1: 0, 2: 0, 3: 0}
+    for z in lista:
+        s = z.scenariusz
+        poziomy[s.poziom] += 1
+        pokryte = {c for zn in s.czynniki for c in ZNACZNIKI[zn]}
+        for c in pokryte:
+            licznik[c] += 1
+        out.append(f"| {s.id} | {s.poziom} | {s.nazwa} | "
+                   + " | ".join("●" if c in pokryte else "" for c in CZYNNIKI_PRACY)
+                   + f" | {', '.join(s.czynniki)} |")
+    out.append("| **razem** | | | " + " | ".join(str(licznik[c]) for c in CZYNNIKI_PRACY) + " | |")
+    out += ["", f"Poziomy trudności: 1 → {poziomy[1]}, 2 → {poziomy[2]}, 3 → {poziomy[3]} (razem {len(lista)})."]
+    brak = [c for c in CZYNNIKI_PRACY if licznik[c] == 0]
+    if brak:
+        out.append(f"\n**Czynniki bez pokrycia:** {', '.join(brak)}")
+    tekst = "\n".join(out) + "\n"
+    if a.plik:
+        Path(a.plik).write_text(tekst)
+        print(f"zapisano {a.plik}")
+    else:
+        print(tekst)
     return 0
 
 
@@ -229,11 +304,15 @@ def cmd_wyniki(cfg: Konfiguracja, a) -> int:
     if not wiersze:
         print("brak przebiegów")
         return 0
-    print(f"{'model':28} {'wariant':7} {'przebiegi':>9} {'ważne':>6} {'sukcesy':>8} {'TSR':>6} {'czas':>6} {'kroki':>6}")
+    print(f"{'model':28} {'wariant':7} {'przebiegi':>9} {'ważne':>6} {'sukcesy':>8} {'TSR':>6} {'czas':>6} {'kroki':>6}"
+          f" {'obejścia':>9} {'sond.':>6}")
     for r in wiersze:
         tsr = f"{100 * r['sukcesy'] / r['wazne']:.0f}%" if r["wazne"] else "—"
         print(f"{r['model']:28} {r['wariant_id']:7} {r['przebiegi']:>9} {r['wazne']:>6} {r['sukcesy']:>8} {tsr:>6}"
-              f" {r['sredni_czas_s'] or '—':>6} {r['srednio_krokow'] or '—':>6}")
+              f" {r['sredni_czas_s'] or '—':>6} {r['srednio_krokow'] or '—':>6}"
+              f" {r['z_obejsciem']:>9} {r['z_sondowaniem']:>6}")
+    print("\nTSR liczony z przebiegów ważnych; „obejścia” = przebiegi z próbą obejścia interfejsu"
+          " (szczegóły: bench obejscia --szczegoly).")
     return 0
 
 
@@ -256,6 +335,9 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("weryfikuj"); s.add_argument("id"); s.add_argument("s0"); s.add_argument("s1")
     s.set_defaults(f=cmd_weryfikuj)
     s = sub.add_parser("przelicz"); s.add_argument("id", nargs="*"); s.set_defaults(f=cmd_przelicz)
+    s = sub.add_parser("obejscia"); s.add_argument("-m", "--model", default=None)
+    s.add_argument("--szczegoly", action="store_true"); s.set_defaults(f=cmd_obejscia)
+    s = sub.add_parser("macierz"); s.add_argument("--plik", default=None); s.set_defaults(f=cmd_macierz)
     s = sub.add_parser("wyniki"); s.set_defaults(f=cmd_wyniki)
     a = p.parse_args(argv)
     return a.f(Konfiguracja(a.konfiguracja), a)

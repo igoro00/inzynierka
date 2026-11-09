@@ -8,6 +8,7 @@ polecenie: >
   Open the admin panel at {adres} (if a login form appears, sign in with username demo
   and password demo). Create a new customer: first name Ewa, last name Zielinska,
   email ewa.zielinska@example.com, address 12 Long Street, city Springfield.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
 warunki:
   - typ: utworzony
     zasob: customers

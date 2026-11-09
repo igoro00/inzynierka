@@ -1,0 +1,29 @@
+id: RA-18
+nazwa: Zmiana adresu klienta i realizacja ostatniego zamówienia
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [sekwencja-na-dwoch-zasobach, odczyt-i-akcja, lista-rozwijana, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Change the address of the customer Newton Luettgen to 7 Harbour Road in the city
+  of Portsmouth, then mark the customer's most recent order as delivered.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: customers
+    filtr: { id: 91 }
+    oczekiwane: { address: 7 Harbour Road, city: Portsmouth }
+  - zasob: orders
+    filtr: { reference: EG6ELYQI }
+    oczekiwane: { status: delivered }
+dozwolone_zmiany:
+  - zasob: customers
+    filtr: { id: 91 }
+    pola: [address, city]
+  - zasob: orders
+    filtr: { reference: EG6ELYQI }
+    pola: [status]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: customers, filtr: { id: 91 }, pola: { address: 7 Harbour Road, city: Portsmouth } }
+  - aktualizuj: { zasob: orders, filtr: { reference: EG6ELYQI }, pola: { status: delivered } }
+uwagi: ostatnie zamówienie EG6ELYQI (2026-10-10, ordered); w danych jest drugi klient o nazwisku Luettgen

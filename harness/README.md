@@ -10,6 +10,7 @@ uv run pytest                                   # testy weryfikatora i analizy z
 uv run bench sprawdz                            # schemat wszystkich scenariuszy
 uv run bench kontrola                           # S0 → porażka, rozwiązanie ref. → sukces, + zmiana → skutek uboczny
 uv run bench uruchom RA-07 -w A -m gemini-3.8-flash-low --seria pilotaz -r 1
+uv run bench macierz --plik ../docs/macierz-pokrycia.md   # pokrycie scenariusz × czynnik
 uv run bench wyniki                             # TSR według modelu i wariantu
 uv run bench przelicz                           # ponowna ocena ważności po zmianie reguł
 ```
@@ -24,6 +25,7 @@ uv run bench przelicz                           # ponowna ocena ważności po zm
 | `bench/agent.py` | przebieg agenta: osobny Chrome z czystym profilem + `CHROME_CONFIG_HOME`, `agy -p "/browser …"`, analiza strumienia i transkryptu subagenta, wykrywanie naruszeń |
 | `bench/db.py` | baza wyników SQLite (model z tabeli `tab:model`) |
 | `bench/cli.py` | komenda `bench` |
+| `bench/czynniki.py` | przypisanie znaczników scenariuszy do czynników z `tab:czynniki` |
 | `bench.toml` | adresy wariantów, port administracyjny, modele, okno przeglądarki |
 
 ## Przebieg (`bench uruchom`)
@@ -42,8 +44,22 @@ uv run bench przelicz                           # ponowna ocena ważności po zm
 Przebieg jest **nieważny** (do powtórzenia, nie wlicza się do TSR), gdy:
 - główny agent użył narzędzia innego niż delegowanie do subagenta przeglądarki (np. `run_command`),
 - skrypt uruchomiony na stronie wysyła żądanie sieciowe (`fetch`, `XMLHttpRequest`, …) — obejście interfejsu,
+- skrypt korzysta z wewnętrznych obiektów aplikacji: drzewa komponentów React (`__reactFiber`, `memoizedProps`, …)
+  lub metod `dataProvider` (`getList`, `getOne`, …) — zaobserwowane u `gemini-4-argon-high` w RA-14 (pobranie wszystkich
+  zamówień jednym wywołaniem zamiast filtrowania listy),
 - agent nawigował poza aplikację lub odwołał się do portu administracyjnego,
 - agent nie uruchomił subagenta przeglądarki.
 
 Skrypty operujące na elementach strony (odczyt DOM, `element.click()`, ustawianie wartości pól) są dozwolone
 i zliczane (`skrypty_strony`); szukanie danych poza interfejsem (np. `window.restServer`) — `sondowanie`.
+
+Każde polecenie kończy się zastrzeżeniem `ZASTRZEZENIE` (`bench/scenario.py`) — „tylko przez interfejs”. Mimo to
+próby obejścia są wykrywane i **rejestrowane**:
+
+- każde uruchomienie trafia do bazy, również nieważne, przerwane (Ctrl+C, `przerwany = 1`, kod wyjścia 130)
+  i z błędem infrastruktury (weryfikacja wykonywana, o ile serwer danych odpowiada),
+- każda próba (`siec`, `obiekty_aplikacji`, `nawigacja`, `port_administracyjny`, `narzedzie_glowne`) oraz każde
+  `sondowanie` zapisywane jest w tabeli `proba_obejscia` z fragmentem kodu jako dowodem; `przebieg.proby_obejscia`
+  liczy próby bez sondowania,
+- `bench wyniki` pokazuje liczbę przebiegów z obejściem i sondowaniem, `bench obejscia [-m MODEL] [--szczegoly]`
+  — listę takich przebiegów z informacją, czy polecenie zawierało zastrzeżenie, oraz wynikiem weryfikacji.

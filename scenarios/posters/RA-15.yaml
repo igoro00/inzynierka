@@ -1,0 +1,24 @@
+id: RA-15
+nazwa: Anulowanie oczekujących zamówień klienta
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [filtrowanie, autouzupelnianie, wiele-edycji, lista-rozwijana, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Cancel all orders of the customer Carolyn Wintheiser that currently have the
+  status "ordered".
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: orders
+    zbior: s0
+    filtr: { customer_id: 540, status: ordered }
+    liczba: 3
+    oczekiwane: { status: cancelled }
+dozwolone_zmiany:
+  - zasob: orders
+    filtr: { customer_id: 540, status: ordered }
+    pola: [status]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: orders, filtr: { customer_id: 540, status: ordered }, pola: { status: cancelled }, wszystkie: true }
+uwagi: 3 zamówienia (7NEEBSOM, YCFO6M1Q, VAZAZASG); w danych są 4 osoby o nazwisku Wintheiser

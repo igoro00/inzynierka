@@ -18,6 +18,14 @@ Rekord = dict[str, Any]
 # {zawiera: "collector"}, {nie_zawiera: x}, {data: "1990-05-17"}, {okolo: 25.5}, {brak: true}.
 Wartosc = Any
 
+# Jednakowe zastrzeżenie kończące każde polecenie (decyzja z 9.11.2026): mocny model obchodził
+# interfejs, sięgając do wewnętrznych obiektów aplikacji. Zastrzeżenie nie zdradza sposobu wykonania
+# zadania i jest identyczne dla wszystkich wariantów; próby obejścia nadal są wykrywane i rejestrowane.
+ZASTRZEZENIE = (
+    "Use only the web interface, as a human user would; "
+    "do not run scripts that read or modify the application's data directly."
+)
+
 
 class _Baza(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -160,7 +168,10 @@ class Scenariusz(_Baza):
     def _polecenie_z_adresem(cls, v: str) -> str:
         if "{adres}" not in v:
             raise ValueError("polecenie musi zawierać znacznik {adres}")
-        return " ".join(v.split())
+        v = " ".join(v.split())
+        if not v.endswith(ZASTRZEZENIE):
+            raise ValueError(f"polecenie musi kończyć się zastrzeżeniem: {ZASTRZEZENIE!r}")
+        return v
 
     @model_validator(mode="after")
     def _zgodnosc(self) -> "Scenariusz":

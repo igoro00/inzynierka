@@ -1,0 +1,22 @@
+id: RA-03
+nazwa: Akceptacja recenzji
+aplikacja: posters-galore
+poziom: 1
+stan_poczatkowy: dane-01
+czynniki: [panel-boczny, przycisk-akcji, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Accept the review that the customer Telly Kozey wrote about the poster
+  "Tablet & Phone".
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: reviews
+    filtr: { id: 35 }
+    oczekiwane: { status: accepted }
+dozwolone_zmiany:
+  - zasob: reviews
+    filtr: { id: 35 }
+    pola: [status]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: reviews, filtr: { id: 35 }, pola: { status: accepted } }
+uwagi: recenzja id 35 (klient 'Telly Kozey', plakat 'Tablet & Phone'), w S0 o statusie pending

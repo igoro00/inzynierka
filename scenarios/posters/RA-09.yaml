@@ -1,0 +1,20 @@
+id: RA-09
+nazwa: Ustawienie daty urodzenia klienta
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki: [wybor-daty, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Set the date of birth of the customer Arely Adams to March 14, 1990.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: customers
+    filtr: { first_name: Arely, last_name: Adams }
+    oczekiwane: { birthday: { data: "1990-03-14" } }
+dozwolone_zmiany:
+  - zasob: customers
+    filtr: { first_name: Arely, last_name: Adams }
+    pola: [birthday]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: customers, filtr: { first_name: Arely, last_name: Adams }, pola: { birthday: "1990-03-14" } }

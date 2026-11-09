@@ -1,0 +1,20 @@
+id: RA-05
+nazwa: Zmiana ceny plakatu
+aplikacja: posters-galore
+poziom: 1
+stan_poczatkowy: dane-01
+czynniki: [formularz-z-zakladkami, pole-liczbowe, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Change the price of the poster "Concrete Seaguls" to 39.90.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: products
+    filtr: { reference: Concrete Seaguls }
+    oczekiwane: { price: { okolo: 39.9 } }
+dozwolone_zmiany:
+  - zasob: products
+    filtr: { reference: Concrete Seaguls }
+    pola: [price]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: products, filtr: { reference: Concrete Seaguls }, pola: { price: 39.9 } }

@@ -1,0 +1,23 @@
+id: RA-17
+nazwa: Odrzucenie oczekujących recenzji z najniższą oceną
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [filtrowanie-wielokryterialne, akcje-zbiorcze, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Reject every pending review with a rating of 1 star for the poster "Gray Day".
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: reviews
+    zbior: s0
+    filtr: { product_id: 116, status: pending, rating: 1 }
+    liczba: 2
+    oczekiwane: { status: rejected }
+dozwolone_zmiany:
+  - zasob: reviews
+    filtr: { product_id: 116, status: pending, rating: 1 }
+    pola: [status]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: reviews, filtr: { product_id: 116, status: pending, rating: 1 }, pola: { status: rejected }, wszystkie: true }
+uwagi: plakat id 116 ma 3 recenzje (ocena 4 accepted — nie zmieniać; dwie oceny 1 pending)

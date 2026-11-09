@@ -1,0 +1,20 @@
+id: RA-04
+nazwa: Oznaczenie zamówienia jako zwróconego
+aplikacja: posters-galore
+poziom: 1
+stan_poczatkowy: dane-01
+czynniki: [przelacznik, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Mark the order with reference 54M8I6I6 as returned.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: orders
+    filtr: { reference: 54M8I6I6 }
+    oczekiwane: { returned: true }
+dozwolone_zmiany:
+  - zasob: orders
+    filtr: { reference: 54M8I6I6 }
+    pola: [returned]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: orders, filtr: { reference: 54M8I6I6 }, pola: { returned: true } }

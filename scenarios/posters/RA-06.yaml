@@ -3,11 +3,12 @@ nazwa: Usunięcie recenzji
 aplikacja: posters-galore
 poziom: 1
 stan_poczatkowy: dane-01
-czynniki: [przycisk-z-ikona, okno-potwierdzenia, panel-boczny]
+czynniki: [przycisk-z-ikona, okno-potwierdzenia, panel-boczny, zapis-z-cofnieciem]
 polecenie: >
   Open the admin panel at {adres} (if a login form appears, sign in with username demo
   and password demo). Delete the review that the customer Sam Dare wrote about the
   poster "Braid Beard".
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
 warunki:
   - typ: usuniety
     zasob: reviews
