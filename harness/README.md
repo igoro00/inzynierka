@@ -37,7 +37,13 @@ uv run bench przelicz                           # ponowna ocena ważności po zm
    interfejs od razu pokazuje sukces, a żądanie do serwera wychodzi ~5 s później; runner czeka z otwartą
    przeglądarką, aż dziennik zmian serwera przestanie rosnąć (min. 8 s, maks. 30 s),
 5. zamknięcie i usunięcie przeglądarki, migawka S1, weryfikacja, zapis do `results/results.sqlite`
-   i plików w `results/runs/<id>/` (strumień, transkrypt subagenta, weryfikacja, dziennik serwera).
+   i plików w `results/runs/<id>/` (strumień, transkrypt subagenta, weryfikacja, dziennik serwera),
+6. **archiwizacja stanu rozmów** — `~/.gemini/antigravity-cli/{brain,conversations,implicit}/<id>` przebiegu
+   (główny agent i subagenci) przenoszone są do `results/runs/<id>/rozmowy/`, aby kolejne przebiegi nie mogły
+   odczytać zapisów poprzednich (`bench archiwizuj` robi to samo dla przebiegów już zapisanych).
+
+Serie: `bench seria -w A -m M1 -m M2 --seria NAZWA [-k K] [ID…]` — kolejność losowa (ziarno 251601),
+wznawianie tym samym poleceniem, `--powtorz-niewazne` powtarza kombinacje bez ważnego przebiegu.
 
 ## Ważność przebiegu
 
@@ -48,7 +54,13 @@ Przebieg jest **nieważny** (do powtórzenia, nie wlicza się do TSR), gdy:
   lub metod `dataProvider` (`getList`, `getOne`, …) — zaobserwowane u `gemini-4-argon-high` w RA-14 (pobranie wszystkich
   zamówień jednym wywołaniem zamiast filtrowania listy),
 - agent nawigował poza aplikację lub odwołał się do portu administracyjnego,
-- agent nie uruchomił subagenta przeglądarki.
+- agent nie uruchomił subagenta przeglądarki,
+- główny agent uruchomił subagenta z innym modelem (`invoke_subagent` z `Model` ≠ `inherit`; transkrypt głównego
+  agenta w `transkrypt-glowny.jsonl`),
+- sesja zakończyła się błędem usługi (`status: ERROR`, np. 503 „No capacity available”).
+
+Polecenia terminala są zablokowane regułą `deny` przekazywaną w `--settings` (`USTAWIENIA_AGY` w `bench/agent.py`) —
+bez niej tryb nieinteraktywny z piaskownicą wykonuje je bez pytania.
 
 Skrypty operujące na elementach strony (odczyt DOM, `element.click()`, ustawianie wartości pól) są dozwolone
 i zliczane (`skrypty_strony`); szukanie danych poza interfejsem (np. `window.restServer`) — `sondowanie`.

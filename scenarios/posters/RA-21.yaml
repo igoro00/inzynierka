@@ -1,0 +1,24 @@
+id: RA-21
+nazwa: Zapis do newslettera klienta z największej faktury
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [rzadziej-uzywany-zasob, zakres-dat, wybor-daty, sortowanie, sekwencja-na-dwoch-zasobach, odczyt-i-akcja, lista-rozwijana, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Find the invoice with the highest total issued in October 2026 and subscribe
+  the customer it was issued to to the newsletter.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: customers
+    filtr: { id: 838 }
+    oczekiwane: { has_newsletter: true }
+dozwolone_zmiany:
+  - zasob: customers
+    filtr: { id: 838 }
+    pola: [has_newsletter]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: customers, filtr: { id: 838 }, pola: { has_newsletter: true } }
+uwagi: >
+  Faktura 58 (351.39, 2026-10-06) → klient Floy Fay (id 838; w bazie jeszcze 3 osoby o nazwisku Fay).
+  Następna faktura 56 (341.80, Christie Waters). Pole newslettera to lista trzystanowa (NullableBooleanInput).

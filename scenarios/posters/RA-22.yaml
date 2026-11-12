@@ -1,0 +1,24 @@
+id: RA-22
+nazwa: Segment dla klienta z największą liczbą anulowanych zamówień
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [zakladki-listy, stronicowanie, wnioskowanie, odczyt-i-akcja, wybor-wielokrotny, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Find the customer with the largest number of cancelled orders and add that customer
+  to the "Returns" segment, keeping the segments they already belong to.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: customers
+    filtr: { id: 727 }
+    oczekiwane: { groups: [collector, returns] }
+dozwolone_zmiany:
+  - zasob: customers
+    filtr: { id: 727 }
+    pola: [groups]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: customers, filtr: { id: 727 }, pola: { groups: [collector, returns] } }
+uwagi: >
+  Bertha Lueilwitz (id 727) — 4 anulowane zamówienia; kolejni klienci mają po 2. Anulowanych zamówień
+  jest 57 (zakładka „cancelled”, kilka stron po 25 pozycji).

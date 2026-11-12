@@ -1,0 +1,24 @@
+id: RA-23
+nazwa: Anulowanie zamówienia klienta zawierającego wskazany plakat
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [autouzupelnianie, filtrowanie, odczyt-i-akcja, lista-rozwijana, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). The customer Isidro Gusikowski-Farrell has several orders that have not been
+  shipped yet. Cancel the one that contains the poster "Purple Petunia".
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: orders
+    filtr: { reference: RP7K8P4P }
+    oczekiwane: { status: cancelled }
+dozwolone_zmiany:
+  - zasob: orders
+    filtr: { reference: RP7K8P4P }
+    pola: [status]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: orders, filtr: { reference: RP7K8P4P }, pola: { status: cancelled } }
+uwagi: >
+  Klient id 575 ma 8 zamówień, w tym 5 o statusie ordered (YEZ6KD91, IH0UCZWA, R150FP2K, RP7K8P4P,
+  UMWPYTER); „Purple Petunia” występuje tylko w RP7K8P4P. Zawartość koszyka widoczna dopiero w edycji zamówienia.

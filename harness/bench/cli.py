@@ -5,9 +5,13 @@
                                             S0 → porażka, rozwiązanie referencyjne → sukces,
                                             + dodatkowa zmiana → wykryty skutek uboczny
   bench uruchom ID -w A -m MODEL [-r N]     jeden przebieg agenta + weryfikacja + zapis do bazy
+  bench seria -w A -m M [-m M2] --seria S    seria przebiegów: scenariusze × modele × powtórzenia,
+        [-k K] [--ziarno Z] [ID…]           kolejność losowa (ziarno), wznawianie pominięciem wykonanych
+        [--powtorz-niewazne]                powtórzenie kombinacji, które nie mają ważnego przebiegu
   bench weryfikuj ID S0.json S1.json        weryfikacja dwóch zapisanych migawek
   bench przelicz [ID_PRZEBIEGU…]            ponowna ocena ważności zapisanych przebiegów
   bench obejscia [-m MODEL] [--szczegoly]   przebiegi z próbami obejścia interfejsu (wszystkie, także nieważne)
+  bench archiwizuj                          przeniesienie stanu rozmów zapisanych przebiegów z ~/.gemini
   bench macierz [--plik P]                  macierz pokrycia scenariusz × czynnik
   bench wyniki                              zestawienie skuteczności (model × wariant)
 """
@@ -15,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import random
 import json
 import sys
 import time
@@ -218,6 +223,42 @@ def cmd_uruchom(cfg: Konfiguracja, a) -> int:
     return 0 if wynik.wazny else 2
 
 
+# ------------------------------------------------------------------ seria
+def cmd_seria(cfg: Konfiguracja, a) -> int:
+    """Seria przebiegów. Przebiegi już zapisane w tej serii (poza przerwanymi) są pomijane, więc
+    przerwaną serię wznawia się tym samym poleceniem. Błąd pojedynczego przebiegu nie przerywa serii."""
+    scen = _scenariusze(cfg, a.id)
+    kombinacje = [(z, m, r) for z in scen for m in a.model for r in range(1, a.powtorzenia + 1)]
+    random.Random(a.ziarno).shuffle(kombinacje)
+    baza = Baza(cfg.baza_wynikow)
+    do_zrobienia = [(z, m, r) for z, m, r in kombinacje if not baza.wykonany(
+        seria=a.seria, scenariusz_id=z.scenariusz.id, sha256=z.sha256, wariant=a.wariant, model=m, powtorzenie=r,
+        tylko_wazne=a.powtorz_niewazne)]
+    print(f"seria {a.seria!r}: {len(kombinacje)} przebiegów, wykonane {len(kombinacje) - len(do_zrobienia)},"
+          f" do wykonania {len(do_zrobienia)} (ziarno {a.ziarno})")
+    kody: dict[str, int] = {}
+    for i, (z, m, r) in enumerate(do_zrobienia, 1):
+        print(f"\n=== [{i}/{len(do_zrobienia)}] {z.scenariusz.id} {m} r{r}", flush=True)
+        ns = argparse.Namespace(id=z.scenariusz.id, wariant=a.wariant, model=m, powtorzenie=r, seria=a.seria,
+                                limit=a.limit, headless=a.headless, notatka=a.notatka)
+        try:
+            kod = cmd_uruchom(cfg, ns)
+        except BladSrodowiska as e:
+            print(f"  BŁĄD ŚRODOWISKA (przebieg niezapisany, zostanie powtórzony przy wznowieniu): {e}")
+            kod = 3
+        except Exception as e:  # pragma: no cover — nie przerywamy serii
+            print(f"  BŁĄD: {type(e).__name__}: {e}")
+            kod = 3
+        sys.stdout.flush()
+        kody[f"{z.scenariusz.id} {m} r{r}"] = kod
+        if kod == 130:
+            print("seria przerwana przez badacza — wznowienie: to samo polecenie")
+            return 130
+    print(f"\nkoniec serii: ważne {sum(k == 0 for k in kody.values())}, nieważne {sum(k == 2 for k in kody.values())},"
+          f" błędy {sum(k == 3 for k in kody.values())}")
+    return 0
+
+
 # ------------------------------------------------------------------ weryfikuj / wyniki
 def cmd_weryfikuj(cfg: Konfiguracja, a) -> int:
     sc = znajdz(cfg.scenariusze, a.id).scenariusz
@@ -256,6 +297,18 @@ def cmd_obejscia(cfg: Konfiguracja, a) -> int:
         if a.szczegoly:
             for p in baza.proby(r["id"]):
                 print(f"    [{p['rodzaj']}] {p['narzedzie']}: {' '.join(p['fragment'].split())[:300]}")
+    return 0
+
+
+def cmd_archiwizuj(cfg: Konfiguracja, a) -> int:
+    n = 0
+    for katalog in sorted(cfg.przebiegi.iterdir()):
+        if (katalog / "strumien.jsonl").exists():
+            p = agent_mod.archiwizuj_rozmowy(katalog)
+            n += len(p)
+            if p:
+                print(f"{katalog.name}: {len(p)}")
+    print(f"przeniesiono {n} elementów")
     return 0
 
 
@@ -332,11 +385,25 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--headless", action="store_true", help="tylko do testów; pomiar w widocznym oknie")
     s.add_argument("--notatka", default=None)
     s.set_defaults(f=cmd_uruchom)
+    s = sub.add_parser("seria")
+    s.add_argument("id", nargs="*", help="scenariusze (domyślnie wszystkie)")
+    s.add_argument("-w", "--wariant", required=True)
+    s.add_argument("-m", "--model", required=True, action="append")
+    s.add_argument("-k", "--powtorzenia", type=int, default=1)
+    s.add_argument("--seria", required=True)
+    s.add_argument("--ziarno", type=int, default=251601)
+    s.add_argument("--powtorz-niewazne", action="store_true",
+                   help="powtórz kombinacje bez ważnego przebiegu (nieważne zostają w bazie)")
+    s.add_argument("--limit", type=int, default=None)
+    s.add_argument("--headless", action="store_true")
+    s.add_argument("--notatka", default=None)
+    s.set_defaults(f=cmd_seria)
     s = sub.add_parser("weryfikuj"); s.add_argument("id"); s.add_argument("s0"); s.add_argument("s1")
     s.set_defaults(f=cmd_weryfikuj)
     s = sub.add_parser("przelicz"); s.add_argument("id", nargs="*"); s.set_defaults(f=cmd_przelicz)
     s = sub.add_parser("obejscia"); s.add_argument("-m", "--model", default=None)
     s.add_argument("--szczegoly", action="store_true"); s.set_defaults(f=cmd_obejscia)
+    s = sub.add_parser("archiwizuj"); s.set_defaults(f=cmd_archiwizuj)
     s = sub.add_parser("macierz"); s.add_argument("--plik", default=None); s.set_defaults(f=cmd_macierz)
     s = sub.add_parser("wyniki"); s.set_defaults(f=cmd_wyniki)
     a = p.parse_args(argv)

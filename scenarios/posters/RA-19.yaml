@@ -1,0 +1,24 @@
+id: RA-19
+nazwa: Zwrot najdroższego dostarczonego zamówienia z okresu
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [zakladki-listy, zakres-dat, wybor-daty, sortowanie, wnioskowanie, przelacznik, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Among the delivered orders placed in September 2026 (from September 1 to
+  September 30, 2026), find the one with the highest total and mark it as returned.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: orders
+    filtr: { reference: VXW5F3PA }
+    oczekiwane: { returned: true, status: delivered }
+dozwolone_zmiany:
+  - zasob: orders
+    filtr: { reference: VXW5F3PA }
+    pola: [returned]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: orders, filtr: { reference: VXW5F3PA }, pola: { returned: true } }
+uwagi: >
+  VXW5F3PA (Easter Glover, 858.29, 2026-09-01 18:34 czasu lokalnego); kolejne MJII0UDH 761.69,
+  22IWLRQE 746.93. Wymaga zakładki „delivered” (lista podzielona na zakładki statusów) i zakresu dat.

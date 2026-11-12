@@ -189,3 +189,13 @@ class Baza:
     def proby(self, przebieg_id: str):
         return self.con.execute("SELECT rodzaj, narzedzie, fragment FROM proba_obejscia WHERE przebieg_id=? ORDER BY id",
                                 (przebieg_id,)).fetchall()
+
+    def wykonany(self, *, seria: str, scenariusz_id: str, sha256: str, wariant: str, model: str, powtorzenie: int,
+                 tylko_wazne: bool = False) -> bool:
+        """Czy w serii istnieje już przebieg dla tej kombinacji (do wznawiania serii). Przy `tylko_wazne`
+        liczą się wyłącznie przebiegi ważne — nieważne zostają w bazie, a kombinacja jest powtarzana."""
+        return self.con.execute(
+            "SELECT 1 FROM przebieg p JOIN konfiguracja_agenta k ON k.id = p.konfiguracja_id"
+            " WHERE p.seria=? AND p.scenariusz_id=? AND p.scenariusz_sha256=? AND p.wariant_id=? AND k.model=?"
+            " AND p.powtorzenie=? AND p.przerwany=0" + (" AND p.wazny=1" if tylko_wazne else "") + " LIMIT 1",
+            (seria, scenariusz_id, sha256, wariant, model, powtorzenie)).fetchone() is not None

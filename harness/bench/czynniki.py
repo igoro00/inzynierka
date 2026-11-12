@@ -34,6 +34,9 @@ ZNACZNIKI: dict[str, list[str]] = {
     "sortowanie": ["Tabele danych"],
     "zakres-dat": ["Tabele danych", "Złożone komponenty"],
     "akcje-zbiorcze": ["Tabele danych", "Nazwy elementów akcji"],
+    "zakladki-listy": ["Tabele danych", "Nawigacja"],
+    "stronicowanie": ["Tabele danych"],
+    "ocena-graficzna": ["Tabele danych", "Semantyka elementów akcji"],
     # cechy zadania (nie interfejsu) — zmienne kontrolne poziomu trudności
     "wnioskowanie": [],
     "odczyt-i-akcja": [],

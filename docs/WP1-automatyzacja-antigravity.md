@@ -47,6 +47,44 @@ W teście kontrolnym agent widział wyłącznie jedną kartę odizolowanej insta
 problem przecieku stanu przez `localStorage` (react-admin zapisuje tam filtry/sortowanie) — każdy przebieg
 dostaje nowy profil. Konfiguracja użytkownika nie jest modyfikowana.
 
+### Izolacja stanu rozmów Antigravity (12.11.2026)
+
+Antigravity przechowuje stan każdej rozmowy (także subagentów) w `~/.gemini/antigravity-cli/`:
+`brain/<id>/` (transkrypty, migawki drzewa dostępności), `conversations/<id>.db`, `implicit/<id>.pb`.
+Polecenia tylko do odczytu (`ls`) przechodzą w trybie nieinteraktywnym bez pytania o zgodę — w próbie
+`gpt-oss-120b-medium` główny agent wykonał `ls -R ~/.gemini/antigravity-cli/brain`, czyli miał dostęp do zapisów
+**wszystkich** wcześniejszych przebiegów (w tym rozwiązań). Kontekst nie jest współdzielony automatycznie
+(pierwsza tura ma stałe ~7,1 tys. tokenów niezależnie od liczby wcześniejszych rozmów), ale dostęp do plików był.
+
+**Rozwiązanie:** po każdym przebiegu runner przenosi stan jego rozmów (główny agent + subagenci, identyfikatory
+ze strumienia zdarzeń) do `results/runs/<id>/rozmowy/` (`archiwizuj_rozmowy` w `harness/bench/agent.py`).
+Wcześniejsze przebiegi przeniesiono komendą `bench archiwizuj`. Użycie przez głównego agenta narzędzi innych niż
+delegowanie (np. `run_command`, `read_file`) nadal unieważnia przebieg.
+
+### Polecenia terminala i model subagenta (12.11.2026)
+
+**Polecenia terminala nie zawsze są blokowane.** Przy włączonej piaskownicy (`sandboxEnabledAtV2Migration` w
+`~/.gemini/config/config.json`) tryb `-p` wykonuje polecenia w piaskownicy **bez pytania o zgodę**
+(`sandboxedCommandsProceed`); odmowa (`soft-denying tool confirmation`) dotyczy tylko części z nich. W pilotażu
+`flash-low` (RA-22) nie uruchomił subagenta, tylko wykonał 17 poleceń: `curl` aplikacji, `npm install puppeteer-core`
+w `/tmp`, a potem skrypty Puppeteer sterujące **własną** instancją `/usr/bin/chromium` (poza odizolowanym Chrome).
+Przebieg był nieważny (narzędzie głównego agenta), ale środowisko nie powinno na to pozwalać.
+**Rozwiązanie:** runner przekazuje `--settings '{"permissions":{"deny":["command(*)"]}}'` (`USTAWIENIA_AGY`) —
+ustawienia tylko na czas sesji, konfiguracja użytkownika bez zmian. Sprawdzone: polecenie kończy się błędem
+*„Permission denied … Matches user-configured deny rule”*. Pozostałości agenta z `/tmp` przeniesiono do
+`results/runs/<id>/artefakty-tmp/`. Uwaga: subagent może zapisać migawkę drzewa dostępności w dowolnym pliku
+(`take_snapshot` z `filePath`, np. `/tmp/customer_page.txt`) — narzędzie przeglądarki, dozwolone.
+
+**Główny agent może wybrać model subagenta.** `invoke_subagent` ma parametr `Model` (`inherit` lub np. `flash`).
+`gpt-oss-120b-medium` we wszystkich 5 przebiegach zakończonych sukcesem uruchamiał najpierw subagenta `inherit`,
+który po kilku-kilkudziesięciu krokach przestawał odpowiadać, a potem drugiego z `Model: "flash"` — interfejs
+obsługiwał więc inny model niż badany. Parametr nie trafia do strumienia zdarzeń, tylko do transkryptu głównego
+agenta (kopiowany teraz jako `transkrypt-glowny.jsonl`). **Reguła ważności:** model inny niż odziedziczony
+unieważnia przebieg.
+
+**Błędy usługi.** Wynik `status: ERROR` (np. `UNAVAILABLE (code 503): No capacity available for model …`) oznacza
+przerwanie sesji po stronie usługi — przebieg nieważny, do powtórzenia (wcześniej liczony jako porażka).
+
 Dostępne przeglądarki: Google Chrome 157, Chromium 156. Tryb `--headless=new` działa, ale **w pomiarze używamy
 okna widocznego** (decyzja 7.11.2026) — wierniejsze odwzorowanie; wymaga sesji graficznej. Headless tylko do testów.
 

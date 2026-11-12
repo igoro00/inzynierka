@@ -119,3 +119,68 @@ def test_ponowna_ocena_nie_dubluje_rejestru(tmp_path):
     w = transkrypt(tmp_path, skrypt("async () => (await fetch('/api/x')).json()"))
     ocen_zapisy(tmp_path, ADRES, w)
     assert len(w.obejscia) == 1
+
+
+def test_archiwizacja_rozmow(tmp_path):
+    from bench.agent import archiwizuj_rozmowy
+    baza = tmp_path / "ag"
+    glowna, sub = "11111111-1111-1111-1111-111111111111", "22222222-2222-2222-2222-222222222222"
+    obca = "33333333-3333-3333-3333-333333333333"
+    for rid in (glowna, sub, obca):
+        (baza / "brain" / rid / ".system_generated" / "logs").mkdir(parents=True)
+        (baza / "conversations").mkdir(exist_ok=True)
+        (baza / "conversations" / f"{rid}.db").write_text("x")
+    przebieg = tmp_path / "p"
+    przebieg.mkdir()
+    (przebieg / "strumien.jsonl").write_text("\n".join(json.dumps(e) for e in [
+        {"event": "init", "conversation_id": glowna},
+        {"event": "step_update", "step_update": {"subagent_info": {"subagents": [
+            {"log_uri": f"file://{baza}/brain/{sub}/.system_generated/logs/transcript.jsonl"}]}}},
+    ]))
+    p = archiwizuj_rozmowy(przebieg, baza)
+    assert len(p) == 4
+    assert not (baza / "brain" / glowna).exists() and not (baza / "brain" / sub).exists()
+    assert (baza / "brain" / obca).exists() and (baza / "conversations" / f"{obca}.db").exists()
+    assert (przebieg / "rozmowy" / "brain" / sub).is_dir()
+
+
+def _glowny(tmp_path, *modele):
+    (tmp_path / "transkrypt-subagenta-0.jsonl").write_text("")
+    linie = [json.dumps({"source": "MODEL", "tool_calls": [{"name": "invoke_subagent", "args": (
+        {"TypeName": '"browser"'} if m is None else {"TypeName": '"browser"', "Model": json.dumps(m)})}]})
+        for m in modele]
+    (tmp_path / "transkrypt-glowny.jsonl").write_text("\n".join(linie))
+    w = WynikAgenta(transkrypty=["transkrypt-subagenta-0.jsonl"], narzedzia_glowne=["invoke_subagent"])
+    return ocen_zapisy(tmp_path, ADRES, w)
+
+
+def test_subagent_z_modelem_odziedziczonym(tmp_path):
+    w = _glowny(tmp_path, None, "inherit")
+    assert w.wazny and w.modele_subagentow == ["", "inherit"]
+
+
+def test_subagent_z_innym_modelem_uniewaznia(tmp_path):
+    w = _glowny(tmp_path, "inherit", "flash")
+    assert not w.wazny and "innym modelem (flash)" in w.naruszenia[0]
+
+
+def test_transkrypt_glowny_z_archiwum_rozmow(tmp_path):
+    rid = "36cac8c7-c647-478c-9634-678cda60cb35"
+    p = tmp_path / "rozmowy" / "brain" / rid / ".system_generated" / "logs"
+    p.mkdir(parents=True)
+    (p / "transcript.jsonl").write_text(json.dumps(
+        {"tool_calls": [{"name": "invoke_subagent", "args": {"Model": '"flash"'}}]}))
+    (tmp_path / "transkrypt-subagenta-0.jsonl").write_text("")
+    w = WynikAgenta(id_rozmowy=rid, transkrypty=["transkrypt-subagenta-0.jsonl"], narzedzia_glowne=["invoke_subagent"])
+    assert not ocen_zapisy(tmp_path, ADRES, w).wazny
+
+
+def test_blad_uslugi_uniewaznia(tmp_path):
+    from bench.agent import _analizuj_strumien
+    (tmp_path / "strumien.jsonl").write_text(json.dumps({"event": "result", "result": {
+        "status": "ERROR", "response": "launched", "error": "UNAVAILABLE (code 503): No capacity available"}}))
+    w = WynikAgenta(transkrypty=["transkrypt-subagenta-0.jsonl"], narzedzia_glowne=["invoke_subagent"])
+    (tmp_path / "transkrypt-subagenta-0.jsonl").write_text("")
+    _analizuj_strumien(tmp_path / "strumien.jsonl", w)
+    ocen_zapisy(tmp_path, ADRES, w)
+    assert not w.wazny and "503" in w.naruszenia[0]

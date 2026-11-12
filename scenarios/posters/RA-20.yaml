@@ -1,0 +1,29 @@
+id: RA-20
+nazwa: Odrzucenie nisko ocenionych recenzji z zakresu dat
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [filtrowanie-wielokryterialne, zakres-dat, wybor-daty, ocena-graficzna, pola-wyboru, akcje-zbiorcze, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). Reject every pending review posted between October 10 and October 14, 2026
+  (inclusive) that has a rating of 1 or 2 stars. Leave all other reviews unchanged.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: reviews
+    zbior: s0
+    filtr: { id: { jeden_z: [77, 109, 250] } }
+    liczba: 3
+    oczekiwane: { status: rejected }
+dozwolone_zmiany:
+  - zasob: reviews
+    filtr: { id: { jeden_z: [77, 109, 250] } }
+    pola: [status]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: reviews, filtr: { id: 77 }, pola: { status: rejected } }
+  - aktualizuj: { zasob: reviews, filtr: { id: 109 }, pola: { status: rejected } }
+  - aktualizuj: { zasob: reviews, filtr: { id: 250 }, pola: { status: rejected } }
+uwagi: >
+  Recenzje 77, 109, 250 (ocena 1); w zakresie dat 8 recenzji oczekujących, pozostałe z oceną 3–5.
+  Ocena wyświetlana jako gwiazdki. Recenzja 41 (ocena 1) ma czas 2026-10-15T23:58Z = 16.10 czasu
+  lokalnego — poza zakresem w obu interpretacjach; granice zakresu sprawdzone w strefie Europe/Warsaw.

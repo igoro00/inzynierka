@@ -17,7 +17,7 @@
 | Rozdz. 1 — przegląd literatury | ✅ gotowe (1 TODO: opis Antigravity) |
 | Rozdz. 2 — projekt środowiska | ✅ gotowe (3 TODO: licencje, wybór aplikacji, automatyzacja) |
 | Bibliografia (38 pozycji) | ✅ gotowe |
-| **Środowisko badawcze (kod)** | 🟡 WP1–WP4 ✅ (7.11.2026): aplikacja, serwer danych, docker-compose, weryfikator, runner, baza wyników, 18/18 scenariuszy; brak wariantu B |
+| **Środowisko badawcze (kod)** | 🟡 WP1–WP4 ✅ (7.11.2026): aplikacja, serwer danych, docker-compose, weryfikator, runner, baza wyników, 24 scenariusze (RA-19..24 dodane po pilotażu, 12.11.2026); brak wariantu B |
 | Scenariusze, weryfikator, eksperymenty, wyniki | ❌ |
 | Rozdz. implementacji, wyników, podsumowanie, wstęp, streszczenie | ❌ |
 | `biblatex.sty` w systemie | ✅ (praca kompiluje się) |
@@ -34,7 +34,7 @@ Część pisemna wyprzedza praktyczną, więc **cała ścieżka krytyczna to ter
 |---|---|---|
 | Aplikacje | react-admin *Posters Galore* | + refine *finefoods-antd* (mniejszy zestaw, 8–10 scenariuszy) |
 | Warianty UI | bazowy (A) + przyjazny agentom (B) | + 1–2 warianty pośrednie (pojedynczy czynnik, ablacja) |
-| Scenariusze | 18 (6 × poz. 1, 7 × poz. 2, 5 × poz. 3) | — |
+| Scenariusze | 24 (6 × poz. 1, 7 × poz. 2, 11 × poz. 3) | — |
 | Modele | 2 (mocny + słabszy) | 3 |
 | Powtórzenia | K = 3 | K = 5 |
 
@@ -58,7 +58,7 @@ inzynierka/
 │   ├── data-server/              # lokalny serwer REST + punkty administracyjne
 │   ├── seeds/dane-01.json        # zamrożony stan początkowy
 │   └── docker-compose.yml
-├── scenarios/posters/RA-01.yaml … RA-18.yaml
+├── scenarios/posters/RA-01.yaml … RA-24.yaml
 ├── harness/                      # Python: runner, weryfikator, baza wyników, analiza
 │   ├── verifier/  runner/  analysis/  tests/
 └── results/                      # results.sqlite, zapisy przebiegów, wykresy
@@ -152,6 +152,19 @@ Lista dla Posters Galore (cele wybrane w zbiorze `dane-01`, jednoznaczne i nieza
 | RA-16 | 3 | W kategorii „people” plakatowi o najniższym stanie zwiększ stan o 20 | sortowanie, odczyt + akcja |
 | RA-17 | 3 | Odrzuć oczekujące recenzje z oceną 1 dla „Gray Day” (2 z 3) | filtry wielokryterialne |
 | RA-18 | 3 | Zmień adres Newton Luettgen, a jego ostatnie zamówienie oznacz jako dostarczone | sekwencja na 2 zasobach |
+| RA-19 | 3 | Dostarczone zamówienie z września 2026 o najwyższej kwocie oznacz jako zwrócone | zakładki, zakres dat, sortowanie |
+| RA-20 | 3 | Odrzuć oczekujące recenzje z 10–14 X 2026 z oceną 1–2 (3 szt.) | ocena graficzna, akcje zbiorcze |
+| RA-21 | 3 | Klienta z najwyższej faktury z października 2026 zapisz do newslettera | odczyt + akcja na innym zasobie |
+| RA-22 | 3 | Klientowi z największą liczbą anulowanych zamówień dodaj segmenty „Collector” i „Returns” | zakładki, stronicowanie, wnioskowanie |
+| RA-23 | 3 | Anuluj niewysłane zamówienie Isidro Gusikowski-Farrell zawierające „Purple Petunia” | autouzupełnianie, odczyt + akcja |
+| RA-24 | 3 | W kategorii „cars” ustaw stan 20 plakatom ze stanem < 10 (4 szt.) | filtr + wiele edycji |
+
+> [!NOTE]
+> **RA-19..RA-24 (12.11.2026)** dodane po pilotażu z powodu efektu sufitu (zob. [`docs/WP5-pilotaz.md`](docs/WP5-pilotaz.md)).
+
+> [!IMPORTANT]
+> **Zestaw zamrożony jako `v1.0` (znacznik git, 12.11.2026): 24 scenariusze RA-01..RA-24**, wszystkie zaliczają `bench sprawdz`
+> i `bench kontrola`. Od tej chwili scenariusze się nie zmieniają; każdy przebieg w bazie ma skrót `scenariusz_sha256`.
 
 > [!WARNING]
 > **Rozstrzygnięte: polecenia po angielsku.** Pierwotna uwaga: Interfejs dema jest po angielsku. Polecenie po polsku ze statusem „dostarczone” wymaga od modelu tłumaczenia, a to dodatkowa zmienna niezwiązana z interfejsem. Proponuję: **polecenia po angielsku** (w pracy cytowane w oryginale z tłumaczeniem w załączniku) albo polecenia po polsku z wartościami w oryginalnym brzmieniu („status *delivered*”). Przykład w rozdz. 2 (`lst:scenariusz`) oraz scenariusz z „bieżącym miesiącem” trzeba wtedy poprawić.
@@ -186,7 +199,7 @@ Lista dla Posters Galore (cele wybrane w zbiorze `dane-01`, jednoznaczne i nieza
 > [!TIP]
 > **Ważna decyzja metodologiczna:** pilotaż służy wyłącznie do analizy błędów. **Pomiar właściwy wykonujemy od nowa dla obu wariantów, w kolejności przeplatanej i losowej** (A/B × model × scenariusz). Dzięki temu ewentualna zmiana zachowania modelu lub aktualizacja Antigravity w czasie pomiaru wpływa na oba warianty jednakowo.
 
-- Macierz MVP: 18 scenariuszy × 2 warianty × 2 modele × K = 3 → **216 przebiegów**.
+- Macierz MVP: 24 scenariusze × 2 warianty × 2 modele × K = 3 → **288 przebiegów**.
 - Przed serią: zapis wersji Antigravity i modeli. Po serii: przegląd przebiegów nieważnych (użycie narzędzi spoza przeglądarki, próby obejścia interfejsu) i powtórzenie ich. Przebiegi nieważne **pozostają w bazie** (tabela `proba_obejscia` z dowodami) — częstość prób obejścia mimo zastrzeżenia w poleceniu (model × wariant) to dodatkowy wynik do rozdz. 3.
 
 ### WP8. Analiza (tydzień 8–9)
@@ -229,7 +242,7 @@ Reguła językowa z `AGENTS.md` (bez anglicyzmów) obowiązuje w każdym nowym p
 | 1 | 9–15 XI | WP0, **WP1**, start WP2; instalacja `biblatex` | Konsultacja z promotorem; decyzja o automatyzacji |
 | 2 | 16–22 XI | WP2: zamrożone dane, serwer danych, reset/snapshot, docker-compose | **M1:** aplikacja działa lokalnie, stan da się przywrócić jednym poleceniem |
 | 3 | 23–29 XI | WP3: weryfikator + testy, runner, SQLite; pierwsze 6 scenariuszy | |
-| 4 | 30 XI–6 XII | WP4: 18 scenariuszy + rozwiązania referencyjne; WP5 pilotaż | **M2:** zestaw `v1.0` zamrożony, pilotaż wykonany |
+| 4 | 30 XI–6 XII | WP4: 24 scenariusze + rozwiązania referencyjne; WP5 pilotaż | **M2:** zestaw `v1.0` zamrożony, pilotaż wykonany (✅ 12.11.2026) |
 | 5 | 7–13 XII | Analiza błędów pilotażu; projekt i start WP6; pisanie rozdz. 3 | Konsultacja: wyniki pilotażu |
 | 6 | 14–20 XII | WP6: wariant B, parytet wizualny, audyt axe | **M3:** wariant B gotowy → decyzja o rozszerzeniu |
 | 7 | 21 XII–3 I | WP7 główna seria (przerwa świąteczna = bufor) | |
@@ -244,8 +257,8 @@ Reguła językowa z `AGENTS.md` (bez anglicyzmów) obowiązuje w każdym nowym p
 
 | Konfiguracja | Przebiegi | Czas agenta (≈4 min + 1 min reset/weryfikacja) | Tryb półautomatyczny (praca badacza) |
 |---|---|---|---|
-| Pilotaż (18 × 2 modele × 1) | 36 | ~3 h | ~4 h |
-| **MVP** (18 × 2 × 2 × 3) | **216** | **~18 h** | ~25 h (rozłożone na 2 tyg.) |
+| Pilotaż (24 × 2 modele × 1 + próba gpt-oss) | 68 uruchomień | ~4 h | — (wykonany 9–12.11.2026) |
+| **MVP** (24 × 2 × 2 × 3) | **288** | **~21 h** (zmierzone w pilotażu: śr. 4,6 min mocny, 1,9 min słabszy + ~1 min) | ~28 h (rozłożone na 2 tyg.) |
 | 3 modele, K = 3 | 324 | ~27 h | ~38 h |
 | + finefoods (10 scen., MVP) | +120 | +10 h | +14 h |
 

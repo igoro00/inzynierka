@@ -1,0 +1,27 @@
+id: RA-24
+nazwa: Uzupełnienie stanów wszystkich plakatów kategorii poniżej progu
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki: [filtrowanie, wiele-edycji, formularz-z-zakladkami, pole-liczbowe, zapis-z-cofnieciem]
+polecenie: >
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo
+  and password demo). In the "cars" category, set the stock to 20 for every poster that currently has
+  fewer than 10 items in stock. Do not change any other posters.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+  - zasob: products
+    zbior: s0
+    filtr: { reference: { jeden_z: [Old Combi, Pedestrian Crossing, Farmer Boy, Desert Jeep] } }
+    liczba: 4
+    oczekiwane: { stock: 20 }
+dozwolone_zmiany:
+  - zasob: products
+    filtr: { reference: { jeden_z: [Old Combi, Pedestrian Crossing, Farmer Boy, Desert Jeep] } }
+    pola: [stock]
+rozwiazanie_referencyjne:
+  - aktualizuj: { zasob: products, filtr: { reference: Old Combi }, pola: { stock: 20 } }
+  - aktualizuj: { zasob: products, filtr: { reference: Pedestrian Crossing }, pola: { stock: 20 } }
+  - aktualizuj: { zasob: products, filtr: { reference: Farmer Boy }, pola: { stock: 20 } }
+  - aktualizuj: { zasob: products, filtr: { reference: Desert Jeep }, pola: { stock: 20 } }
+uwagi: 'Kategoria cars (id 3): 10 plakatów; stan < 10 mają Old Combi, Pedestrian Crossing, Farmer Boy (0) i Desert Jeep (5).'

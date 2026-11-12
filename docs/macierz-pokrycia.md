@@ -30,6 +30,12 @@ Wygenerowano poleceniem `bench macierz`. Czynniki z tabeli `tab:czynniki` (rozdz
 | RA-16 | 3 | Uzupełnienie najniższego stanu w kategorii |  |  |  | ● | ● | ● | ● | filtrowanie, sortowanie, odczyt-i-akcja, formularz-z-zakladkami, zapis-z-cofnieciem |
 | RA-17 | 3 | Odrzucenie oczekujących recenzji z najniższą oceną |  | ● |  |  | ● |  | ● | filtrowanie-wielokryterialne, akcje-zbiorcze, zapis-z-cofnieciem |
 | RA-18 | 3 | Zmiana adresu klienta i realizacja ostatniego zamówienia |  |  |  | ● | ● |  |  | sekwencja-na-dwoch-zasobach, odczyt-i-akcja, lista-rozwijana, zapis-z-cofnieciem |
-| **razem** | | | 4 | 4 | 5 | 14 | 16 | 5 | 5 | |
+| RA-19 | 3 | Zwrot najdroższego dostarczonego zamówienia z okresu | ● |  |  | ● | ● | ● | ● | zakladki-listy, zakres-dat, wybor-daty, sortowanie, wnioskowanie, przelacznik, zapis-z-cofnieciem |
+| RA-20 | 3 | Odrzucenie nisko ocenionych recenzji z zakresu dat | ● | ● |  | ● | ● |  | ● | filtrowanie-wielokryterialne, zakres-dat, wybor-daty, ocena-graficzna, pola-wyboru, akcje-zbiorcze, zapis-z-cofnieciem |
+| RA-21 | 3 | Zapis do newslettera klienta z największej faktury |  |  |  | ● | ● | ● | ● | rzadziej-uzywany-zasob, zakres-dat, wybor-daty, sortowanie, sekwencja-na-dwoch-zasobach, odczyt-i-akcja, lista-rozwijana, zapis-z-cofnieciem |
+| RA-22 | 3 | Segment dla klienta z największą liczbą anulowanych zamówień |  |  |  | ● | ● | ● | ● | zakladki-listy, stronicowanie, wnioskowanie, odczyt-i-akcja, wybor-wielokrotny, zapis-z-cofnieciem |
+| RA-23 | 3 | Anulowanie zamówienia klienta zawierającego wskazany plakat |  |  |  | ● | ● |  | ● | autouzupelnianie, filtrowanie, odczyt-i-akcja, lista-rozwijana, zapis-z-cofnieciem |
+| RA-24 | 3 | Uzupełnienie stanów wszystkich plakatów kategorii poniżej progu |  |  | ● | ● | ● | ● | ● | filtrowanie, wiele-edycji, formularz-z-zakladkami, pole-liczbowe, zapis-z-cofnieciem |
+| **razem** | | | 6 | 5 | 6 | 20 | 22 | 9 | 11 | |
 
-Poziomy trudności: 1 → 6, 2 → 7, 3 → 5 (razem 18).
+Poziomy trudności: 1 → 6, 2 → 7, 3 → 11 (razem 24).

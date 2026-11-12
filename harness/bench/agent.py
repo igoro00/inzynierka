@@ -91,6 +91,8 @@ class WynikAgenta:
     przerwany: bool = False  # przebieg przerwany przez badacza (Ctrl+C) — zapisywany jako nieważny
     transkrypty: list[str] = field(default_factory=list)
     blad: str | None = None
+    blad_uslugi: str | None = None  # `result.error` przy statusie ERROR (np. 503 „No capacity available”)
+    modele_subagentow: list[str] = field(default_factory=list)  # parametr `Model` w invoke_subagent
 
     @property
     def wazny(self) -> bool:
@@ -206,6 +208,8 @@ def _analizuj_strumien(plik: Path, wynik: WynikAgenta) -> list[Path]:
             r = ev["result"]
             wynik.status = r.get("status")
             wynik.deklaracja = r.get("response")
+            if r.get("status") == "ERROR":
+                wynik.blad_uslugi = r.get("error") or "?"
     return logi
 
 
@@ -245,6 +249,39 @@ def _analizuj_transkrypt(plik: Path, wynik: WynikAgenta, dozwolony_origin: str) 
                 wynik._obejscie("port_administracyjny", nazwa, argumenty, "odwołanie do portu administracyjnego")
 
 
+TRANSKRYPT_GLOWNY = "transkrypt-glowny.jsonl"
+MODEL_ODZIEDZICZONY = {"", "inherit"}
+
+
+def _sciezka_transkryptu(baza: Path, rid: str) -> Path:
+    return baza / rid / ".system_generated" / "logs" / "transcript.jsonl"
+
+
+def _transkrypt_glowny(katalog: Path, wynik: WynikAgenta) -> Path | None:
+    """Transkrypt głównego agenta: kopia w katalogu przebiegu, a dla starszych przebiegów — zarchiwizowana rozmowa."""
+    kandydaci = [katalog / TRANSKRYPT_GLOWNY]
+    if wynik.id_rozmowy:
+        kandydaci.append(_sciezka_transkryptu(katalog / "rozmowy" / "brain", wynik.id_rozmowy))
+    return next((p for p in kandydaci if p.exists()), None)
+
+
+def _modele_subagentow(plik: Path) -> list[str]:
+    """Wartości parametru `Model` w wywołaniach invoke_subagent głównego agenta. Główny agent może uruchomić
+    subagenta przeglądarki z innym modelem niż własny (zaobserwowane 12.11.2026: gpt-oss-120b-medium po
+    bezczynności pierwszego subagenta uruchamiał drugiego z `Model: "flash"`)."""
+    modele = []
+    for linia in plik.read_text(errors="replace").splitlines():
+        try:
+            krok = json.loads(linia)
+        except json.JSONDecodeError:
+            continue
+        for tc in krok.get("tool_calls") or []:
+            if tc.get("name") == "invoke_subagent":
+                m = (tc.get("args") or {}).get("Model")
+                modele.append("" if m is None else _tekst_argumentu(m).strip())
+    return modele
+
+
 def ocen_zapisy(katalog: Path, adres_wariantu: str, wynik: WynikAgenta) -> WynikAgenta:
     """Analiza zapisów przebiegu (transkryptów subagenta i narzędzi głównego agenta): kroki,
     tokeny subagenta, interwencje i naruszenia. Używana także do ponownej oceny zapisanych
@@ -264,6 +301,14 @@ def ocen_zapisy(katalog: Path, adres_wariantu: str, wynik: WynikAgenta) -> Wynik
             wynik._obejscie("narzedzie_glowne", n, n, f"główny agent użył narzędzia {n}")
     if not wynik.transkrypty:
         wynik.naruszenia.append("agent nie uruchomił subagenta przeglądarki")
+    glowny = _transkrypt_glowny(katalog, wynik)
+    wynik.modele_subagentow = _modele_subagentow(glowny) if glowny else []
+    for m in dict.fromkeys(wynik.modele_subagentow):
+        if m not in MODEL_ODZIEDZICZONY:
+            wynik.naruszenia.append(f"subagent przeglądarki uruchomiony z innym modelem ({m})")
+    if wynik.blad_uslugi:
+        # błąd usługi modelu (np. brak przepustowości) — niezależny od interfejsu, przebieg do powtórzenia
+        wynik.naruszenia.append(f"błąd usługi agenta: {wynik.blad_uslugi[:160]}")
     wynik.naruszenia = list(dict.fromkeys(wynik.naruszenia))
     return wynik
 
@@ -279,7 +324,59 @@ def wczytaj_przebieg(katalog: Path, adres_wariantu: str) -> WynikAgenta:
     return ocen_zapisy(katalog, adres_wariantu, wynik)
 
 
+# ------------------------------------------------------------------ archiwizacja rozmów
+KATALOG_ANTIGRAVITY = Path.home() / ".gemini" / "antigravity-cli"
+
+# Ustawienia sesji agy (tylko na czas przebiegu, nie są zapisywane). Przy włączonej piaskownicy tryb
+# nieinteraktywny wykonuje polecenia terminala bez pytania o zgodę (12.11.2026: `flash-low` w RA-22 zainstalował
+# puppeteer-core i sterował własnym Chromium poza odizolowaną przeglądarką). Twarda reguła `deny` blokuje
+# wszystkie polecenia terminala; subagent przeglądarki z nich nie korzysta (chrome-devtools-mcp).
+USTAWIENIA_AGY = {"permissions": {"deny": ["command(*)"]}}
+
+
+def identyfikatory_rozmow(strumien: Path) -> list[str]:
+    """Rozmowa głównego agenta i rozmowy subagentów (z `log_uri` …/brain/<id>/…)."""
+    ids: list[str] = []
+    if not strumien.exists():
+        return ids
+    for linia in strumien.read_text(errors="replace").splitlines():
+        try:
+            ev = json.loads(linia)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("event") == "init" and ev.get("conversation_id"):
+            ids.append(ev["conversation_id"])
+        for sa in ((ev.get("step_update") or {}).get("subagent_info") or {}).get("subagents", []):
+            m = re.search(r"/brain/([0-9a-f-]{36})/", sa.get("log_uri", ""))
+            if m:
+                ids.append(m.group(1))
+    return list(dict.fromkeys(ids))
+
+
+def archiwizuj_rozmowy(katalog_przebiegu: Path, baza: Path = KATALOG_ANTIGRAVITY) -> list[str]:
+    """Przenosi stan rozmów przebiegu (brain/<id>, conversations/<id>.db, implicit/<id>.pb) z katalogu
+    Antigravity do katalogu przebiegu. Bez tego kolejne przebiegi mogłyby odczytać zapisy poprzednich
+    (zaobserwowane 12.11.2026: `ls -R ~/.gemini/antigravity-cli/brain` wykonane przez gpt-oss-120b)."""
+    przeniesione = []
+    cel = katalog_przebiegu / "rozmowy"
+    for rid in identyfikatory_rozmow(katalog_przebiegu / "strumien.jsonl"):
+        for zrodlo in (baza / "brain" / rid, baza / "conversations" / f"{rid}.db", baza / "implicit" / f"{rid}.pb"):
+            if zrodlo.exists():
+                docel = cel / zrodlo.parent.name / zrodlo.name
+                docel.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(zrodlo), docel)
+                przeniesione.append(f"{zrodlo.parent.name}/{zrodlo.name}")
+    return przeniesione
+
+
 # ------------------------------------------------------------------ przebieg
+def _kopiuj_transkrypt_glowny(katalog: Path, wynik: WynikAgenta, baza: Path = KATALOG_ANTIGRAVITY) -> None:
+    if wynik.id_rozmowy:
+        zrodlo = _sciezka_transkryptu(baza / "brain", wynik.id_rozmowy)
+        if zrodlo.exists():
+            shutil.copyfile(zrodlo, katalog / TRANSKRYPT_GLOWNY)
+
+
 def _zachowaj_czesciowe_zapisy(katalog: Path, adres_wariantu: str, wynik: WynikAgenta) -> None:
     """Po błędzie lub przerwaniu kopiuje i analizuje to, co agent zdążył zapisać."""
     try:
@@ -292,9 +389,14 @@ def _zachowaj_czesciowe_zapisy(katalog: Path, adres_wariantu: str, wynik: WynikA
                 shutil.copyfile(log, cel)
             if cel.exists() and cel.name not in wynik.transkrypty:
                 wynik.transkrypty.append(cel.name)
+        _kopiuj_transkrypt_glowny(katalog, wynik)
         blad = wynik.blad
         ocen_zapisy(katalog, adres_wariantu, wynik)
         wynik.blad = blad
+    except Exception:
+        pass
+    try:
+        archiwizuj_rozmowy(katalog)
     except Exception:
         pass
 
@@ -323,7 +425,8 @@ def uruchom(
         przegladarka = Przegladarka(chrome, tmp, okno, headless)
         env = {**os.environ, "CHROME_CONFIG_HOME": str(tmp)}
         cmd = [agy, "-p", f"/browser {polecenie}", "--model", model,
-               "--output-format", "stream-json", "--print-timeout", f"{limit_s}s"]
+               "--output-format", "stream-json", "--print-timeout", f"{limit_s}s",
+               "--settings", json.dumps(USTAWIENIA_AGY)]
         (katalog_przebiegu / "polecenie.txt").write_text(cmd[2] + "\n")
         strumien = katalog_przebiegu / "strumien.jsonl"
         t0 = time.monotonic()
@@ -355,7 +458,9 @@ def uruchom(
                 cel = katalog_przebiegu / f"transkrypt-subagenta-{i}.jsonl"
                 shutil.copyfile(log, cel)
                 wynik.transkrypty.append(cel.name)
+        _kopiuj_transkrypt_glowny(katalog_przebiegu, wynik)
         ocen_zapisy(katalog_przebiegu, adres_wariantu, wynik)
+        archiwizuj_rozmowy(katalog_przebiegu)
     except KeyboardInterrupt:
         wynik.przerwany = True
         wynik.blad = "przebieg przerwany przez badacza"
