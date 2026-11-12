@@ -98,6 +98,13 @@ pokonują. **Słabszy model spada z 94% do 88%** — obie nowe porażki wynikaj�
 13. **Wybór daty i zakładki nie sprawiały kłopotu** — RA-19 u `argon-high` i RA-22 przeszły bez problemów; trudność
     tworzą raczej elementy bez nazw / bez stanu w drzewie dostępności niż sama złożoność zadania.
 
+14. **Także `flash-low` potrafi wybrać inny model subagenta** (12.11.2026, przebieg demonstracyjny RA-03): od razu
+    `invoke_subagent` z `Model: "flash"`. Rzeczywisty model widać w `rozmowy/conversations/<id>.db`, tabela
+    `gen_metadata`: główny agent „Gemini 3.8 Flash (Low)” (`MODEL_PLACEHOLDER_M320`), subagent
+    `gemini-3.8-flash-tiered` (`M322`) — to **inny** model, więc reguła ważności działa poprawnie. Wcześniej 0 na 29
+    przebiegów `flash-low`. Jeśli w pomiarze będzie częstsze, możliwe wymuszenie `Model: "inherit"` haczykiem
+    `PreToolUse` agy (pole `overwrite`) — decyzja metodologiczna, do rozważenia.
+
 ## Wniosek dla wariantu B (wstępna lista zmian)
 
 Z obu serii: (1) nazwy checkboxów wierszy i semantyka wierszy tabel, (2) ocena gwiazdkowa jako tekst, (3) `aria-sort`

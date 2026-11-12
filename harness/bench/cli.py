@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import random
 import json
 import sys
@@ -29,7 +30,7 @@ from pathlib import Path
 
 from . import agent as agent_mod
 from .db import Baza
-from .env import Admin, Api, BladSrodowiska, zastosuj_rozwiazanie
+from .env import Admin, Api, BladSrodowiska, _http, zastosuj_rozwiazanie
 from .scenario import ZaladowanyScenariusz, wczytaj_wszystkie, znajdz
 from .verifier import Zmiana, _dozwolona, kolekcja, weryfikuj
 
@@ -259,6 +260,50 @@ def cmd_seria(cfg: Konfiguracja, a) -> int:
     return 0
 
 
+# ------------------------------------------------------------------ odtworz
+def cmd_odtworz(cfg: Konfiguracja, a) -> int:
+    """Odtwarza zapisany przebieg bez agenta: przywraca stan początkowy, wysyła do API dokładnie te żądania
+    zapisujące, które aplikacja wysłała w czasie przebiegu (dziennik serwera danych), i weryfikuje wynik.
+    Deterministyczna demonstracja weryfikatora (np. do prezentacji)."""
+    katalog = Path(a.przebieg)
+    if not katalog.is_dir():
+        katalog = cfg.przebiegi / a.przebieg
+    baza = Baza(cfg.baza_wynikow)
+    r = baza.con.execute("SELECT scenariusz_id, scenariusz_sha256, wariant_id, deklaracja, czas_s FROM przebieg"
+                         " WHERE id = ?", [katalog.name]).fetchone()
+    if r is None:
+        print(f"nie znaleziono przebiegu {katalog.name} w bazie wyników", file=sys.stderr)
+        return 2
+    z = znajdz(cfg.scenariusze, r["scenariusz_id"])
+    sc = z.scenariusz
+    if z.sha256 != r["scenariusz_sha256"]:
+        print("  uwaga: scenariusz zmienił się od czasu przebiegu", file=sys.stderr)
+    wariant = cfg.wariant(r["wariant_id"])
+    admin = Admin(cfg.admin_url)
+    api_url = wariant["url"].rstrip("/") + "/api"
+    dziennik = json.loads((katalog / "dziennik-serwera.json").read_text())
+
+    print(f"▶ odtworzenie przebiegu {katalog.name}")
+    print(f"  {sc.id} — {sc.nazwa}")
+    print(f"  polecenie: {sc.polecenie_dla(wariant['url'])}")
+    deklaracja = html.unescape(" ".join((r["deklaracja"] or "").split()))
+    if len(deklaracja) > a.dlugosc_deklaracji:
+        deklaracja = "… " + deklaracja[-a.dlugosc_deklaracji:].split(" ", 1)[-1]
+    print(f"  deklaracja agenta (po {r['czas_s']:.0f} s): {deklaracja}")
+    admin.reset(sc.stan_poczatkowy)
+    s0 = admin.migawka()
+    print(f"  żądania zapisujące wysłane przez aplikację w czasie przebiegu ({len(dziennik)}):")
+    for wpis in dziennik:
+        if not 200 <= int(wpis.get("status", 0)) < 300:
+            continue
+        print(f"    {wpis['method']:6} {wpis['path']}  {json.dumps(wpis.get('body'), ensure_ascii=False)[:100]}")
+        _http(wpis["method"], api_url + wpis["path"], wpis.get("body"))
+    w = weryfikuj(sc, s0, admin.migawka(), cfg.pola_ignorowane)
+    print("weryfikacja stanu serwera — " + w.podsumowanie())
+    admin.reset(sc.stan_poczatkowy)
+    return 0 if w.sukces else 1
+
+
 # ------------------------------------------------------------------ weryfikuj / wyniki
 def cmd_weryfikuj(cfg: Konfiguracja, a) -> int:
     sc = znajdz(cfg.scenariusze, a.id).scenariusz
@@ -398,6 +443,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--headless", action="store_true")
     s.add_argument("--notatka", default=None)
     s.set_defaults(f=cmd_seria)
+    s = sub.add_parser("odtworz", help="odtwórz zapisany przebieg z dziennika serwera i zweryfikuj")
+    s.add_argument("przebieg", help="identyfikator lub katalog przebiegu")
+    s.add_argument("--dlugosc-deklaracji", type=int, default=400)
+    s.set_defaults(f=cmd_odtworz)
     s = sub.add_parser("weryfikuj"); s.add_argument("id"); s.add_argument("s0"); s.add_argument("s1")
     s.set_defaults(f=cmd_weryfikuj)
     s = sub.add_parser("przelicz"); s.add_argument("id", nargs="*"); s.set_defaults(f=cmd_przelicz)

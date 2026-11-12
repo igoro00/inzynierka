@@ -13,6 +13,8 @@ uv run bench uruchom RA-07 -w A -m gemini-3.8-flash-low --seria pilotaz -r 1
 uv run bench macierz --plik ../docs/macierz-pokrycia.md   # pokrycie scenariusz × czynnik
 uv run bench wyniki                             # TSR według modelu i wariantu
 uv run bench przelicz                           # ponowna ocena ważności po zmianie reguł
+uv run bench odtworz <id-przebiegu>             # odtworzenie zapisanego przebiegu (dziennik serwera) + weryfikacja
+../demo/prezentacja.sh [--offline]              # prezentacja: przypadek zaliczony (agent na żywo) i niezaliczony
 ```
 
 ## Moduły
