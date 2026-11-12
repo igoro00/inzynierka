@@ -14,7 +14,7 @@ uv run bench macierz --plik ../docs/macierz-pokrycia.md   # pokrycie scenariusz 
 uv run bench wyniki                             # TSR według modelu i wariantu
 uv run bench przelicz                           # ponowna ocena ważności po zmianie reguł
 uv run bench odtworz <id-przebiegu>             # odtworzenie zapisanego przebiegu (dziennik serwera) + weryfikacja
-../demo/prezentacja.sh [--offline]              # prezentacja: przypadek zaliczony (agent na żywo) i niezaliczony
+../demo/prezentacja.sh                          # prezentacja: dwa scenariusze na żywo (RA-03 i RA-14)
 ```
 
 ## Moduły

@@ -22,6 +22,7 @@ import argparse
 import html
 import random
 import json
+import os
 import sys
 import time
 import tomllib
@@ -204,7 +205,7 @@ def cmd_uruchom(cfg: Konfiguracja, a) -> int:
         "blad": wynik.blad, "notatki": a.notatka, "katalog": str(katalog.relative_to(cfg.przebiegi.parent)),
     }, None if wer is None else wer.jako_slownik(), wynik.obejscia)
 
-    print(wer.podsumowanie() if wer else "  weryfikacja nie została wykonana")
+    print(wer.podsumowanie(_kolory()) if wer else "  weryfikacja nie została wykonana")
     print(f"  czas {wynik.czas_s}s, kroki {wynik.liczba_krokow}, tokeny {wynik.tokeny_wejsciowe}/{wynik.tokeny_wyjsciowe}"
           f", skrypty na stronie {wynik.skrypty_strony} (sondowanie {wynik.sondowanie}), status agenta {wynik.status}")
     if wynik.blad:
@@ -260,6 +261,11 @@ def cmd_seria(cfg: Konfiguracja, a) -> int:
     return 0
 
 
+def _kolory() -> bool:
+    """Kolorowanie wyników tylko w terminalu (https://no-color.org)."""
+    return sys.stdout.isatty() and "NO_COLOR" not in os.environ
+
+
 # ------------------------------------------------------------------ odtworz
 def cmd_odtworz(cfg: Konfiguracja, a) -> int:
     """Odtwarza zapisany przebieg bez agenta: przywraca stan początkowy, wysyła do API dokładnie te żądania
@@ -299,7 +305,7 @@ def cmd_odtworz(cfg: Konfiguracja, a) -> int:
         print(f"    {wpis['method']:6} {wpis['path']}  {json.dumps(wpis.get('body'), ensure_ascii=False)[:100]}")
         _http(wpis["method"], api_url + wpis["path"], wpis.get("body"))
     w = weryfikuj(sc, s0, admin.migawka(), cfg.pola_ignorowane)
-    print("weryfikacja stanu serwera — " + w.podsumowanie())
+    print("weryfikacja stanu serwera — " + w.podsumowanie(_kolory()))
     admin.reset(sc.stan_poczatkowy)
     return 0 if w.sukces else 1
 
@@ -309,7 +315,7 @@ def cmd_weryfikuj(cfg: Konfiguracja, a) -> int:
     sc = znajdz(cfg.scenariusze, a.id).scenariusz
     wczytaj = lambda p: (lambda d: d.get("data", d))(json.loads(Path(p).read_text()))
     w = weryfikuj(sc, wczytaj(a.s0), wczytaj(a.s1), cfg.pola_ignorowane)
-    print(w.podsumowanie())
+    print(w.podsumowanie(_kolory()))
     return 0 if w.sukces else 1
 
 

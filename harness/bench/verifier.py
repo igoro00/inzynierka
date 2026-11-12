@@ -175,16 +175,19 @@ class WynikWeryfikacji:
             "zmiany": [asdict(z) for z in self.zmiany],
         }
 
-    def podsumowanie(self) -> str:
-        linie = [f"wynik: {'SUKCES' if self.sukces else 'PORAŻKA'}"]
+    def podsumowanie(self, kolory: bool = False) -> str:
+        """Wynik weryfikacji w czytelnej postaci; `kolory` — sekwencje ANSI (zielony: sukces, czerwony: porażka)."""
+        ziel, czer, kon = ("\033[1;32m", "\033[1;31m", "\033[0m") if kolory else ("", "", "")
+        linie = [f"wynik: {ziel}SUKCES{kon}" if self.sukces else f"wynik: {czer}PORAŻKA{kon}"]
         for w in self.warunki:
-            linie.append(f"  [{'✓' if w.sukces else '✗'}] {w.opis}")
+            znak = f"{ziel}✓{kon}" if w.sukces else f"{czer}✗{kon}"
+            linie.append(f"  [{znak}] {w.opis}")
             if not w.sukces:
                 linie.append(f"        oczekiwane: {w.oczekiwane!r}")
                 linie.append(f"        rzeczywiste: {w.rzeczywiste!r}")
         for z in self.skutki_uboczne:
             cel = f"{z.zasob}#{z.id}" + (f".{z.pole}" if z.pole else "")
-            linie.append(f"  [!] skutek uboczny ({z.rodzaj}) {cel}: {z.przed!r} → {z.po!r}")
+            linie.append(f"  [{czer}!{kon}] skutek uboczny ({z.rodzaj}) {cel}: {z.przed!r} → {z.po!r}")
         return "\n".join(linie)
 
 
