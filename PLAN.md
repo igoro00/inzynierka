@@ -166,6 +166,15 @@ Lista dla Posters Galore (cele wybrane w zbiorze `dane-01`, jednoznaczne i nieza
 > **Zestaw zamrożony jako `v1.0` (znacznik git, 12.11.2026): 24 scenariusze RA-01..RA-24**, wszystkie zaliczają `bench sprawdz`
 > i `bench kontrola`. Od tej chwili scenariusze się nie zmieniają; każdy przebieg w bazie ma skrót `scenariusz_sha256`.
 
+> [!IMPORTANT]
+> **Rozszerzenie do `v2.0` (decyzja 24.11.2026).** Efekt sufitu nadal występuje u słabszego modelu (21/24), więc różnicy A/B
+> nie da się zmierzyć. `v2.0` = RA-01..RA-24 (bez zmian) + ok. 100 nowych scenariuszy RA-25+, projektowanych pod mechanizmy
+> porażek z pilotażu (obserwacje 2, 8, 9, 13 w `docs/WP5-pilotaz.md`). Cel: **≥ 50 porażek `flash-low` na wariancie A**.
+> Brak selekcji według wyniku agenta — wchodzi każdy kandydat zaliczający `bench kontrola`; przebiegi próbne służą tylko
+> poprawie niejednoznacznych poleceń. **26.11.2026: dodano 99 scenariuszy RA-129..RA-227 (11 nowych rodzin, `docs/v2-scenariusze.md`) —
+> `v2.0` liczy 227 scenariuszy (2724 przebiegi przy K = 3, ok. 200 h).** Zamrożenie `v2.0` przed WP7. Budżet WP7 rośnie do ok. 125 × 2 × 2 × K przebiegów
+> (K = 3 → ok. 1500, ok. 110 h; ewentualnie K = 2) — decyzja o K po przebiegach próbnych.
+
 > [!WARNING]
 > **Rozstrzygnięte: polecenia po angielsku.** Pierwotna uwaga: Interfejs dema jest po angielsku. Polecenie po polsku ze statusem „dostarczone” wymaga od modelu tłumaczenia, a to dodatkowa zmienna niezwiązana z interfejsem. Proponuję: **polecenia po angielsku** (w pracy cytowane w oryginale z tłumaczeniem w załączniku) albo polecenia po polsku z wartościami w oryginalnym brzmieniu („status *delivered*”). Przykład w rozdz. 2 (`lst:scenariusz`) oraz scenariusz z „bieżącym miesiącem” trzeba wtedy poprawić.
 

@@ -1,0 +1,38 @@
+id: RA-59
+nazwa: 'Klient segmentu Reviewer: najdawniej widziany → newsletter'
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie
+- sortowanie
+- wnioskowanie
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the customers in the "Reviewer" segment, find the one who was last seen the longest time ago.
+  Unsubscribe that customer from the newsletter. Do not change any other customer. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id: 414
+  liczba: 1
+  oczekiwane: &id002
+    has_newsletter: false
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - has_newsletter
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 414
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina C1] Cel: klient 414 (Mya Pfeffer-Hirthe), last_seen = 2023-07-04T09:06:18.108Z; segment
+  liczy 110 klientów; wartość unikalna.

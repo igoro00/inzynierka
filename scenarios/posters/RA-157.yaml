@@ -1,0 +1,44 @@
+id: RA-157
+nazwa: Dopisanie zdania do opisu plakatu Baseball Night
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- edytor-tekstu
+- formularz-z-zakladkami
+- etykiety-pol
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Add the sentence "Hand signed by the artist." at the end of the description of the poster "Baseball
+  Night", keeping the existing description text. Do not change anything else. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 94
+  liczba: 1
+  oczekiwane:
+    description:
+      regex: >-
+        (?s)\s*(<p>)?\s*Contabesco\ tollo\ decor\ tum\ casso\ adaugeo.*Hand\ signed\ by\ the\ artist\.\s*(</p>)?\s*
+  opis: opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - description
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 94
+    pola:
+      description: >-
+        Contabesco tollo decor tum casso adaugeo summa clam tunc coniecto. Caste comitatus defetiscor
+        quibusdam laboriosam vulnus voluptate aestivus. Aeger vulnus optio laboriosam desolo commodi coerceo
+        benevolentia. Hand signed by the artist.
+uwagi: >-
+  [v2.0, rodzina D1] Plakat 94; opis ma 208 znaków. Pole opisu to edytor tekstu sformatowanego (contenteditable)
+  z pustą etykietą, w trzeciej zakładce formularza.

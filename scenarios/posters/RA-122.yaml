@@ -1,0 +1,43 @@
+id: RA-122
+nazwa: 'Klient Caden Kulas: usunięcie segmentu Regular i wypisanie z newslettera'
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- wybor-wielokrotny
+- lista-rozwijana
+- etykiety-pol
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  For the customer Caden Kulas: remove them from the "Regular" segment (keep their other segments) and
+  unsubscribe them from the newsletter. Use only the web interface, as a human user would; do not run
+  scripts that read or modify the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id: 833
+  liczba: 1
+  oczekiwane: &id002
+    groups:
+    - collector
+    - compulsive
+    - returns
+    - reviewer
+    has_newsletter: false
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - groups
+  - has_newsletter
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 833
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina C3] Klient 833, segmenty ['collector', 'compulsive', 'regular', 'returns', 'reviewer'];
+  nazwisko nosi 1 klientów.

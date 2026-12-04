@@ -1,0 +1,101 @@
+id: RA-46
+nazwa: Reject — wszystkie oczekujące recenzje z oceną 2
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- ocena-graficzna
+- filtrowanie
+- stronicowanie
+- pola-wyboru
+- akcje-zbiorcze
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Reject every pending review that has a rating of exactly 2 stars. Leave all other reviews unchanged.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's
+  data directly.
+warunki:
+- zasob: reviews
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 29
+      - 35
+      - 60
+      - 67
+      - 79
+      - 104
+      - 139
+      - 147
+      - 198
+      - 199
+      - 294
+  liczba: 11
+  oczekiwane: &id002
+    status: rejected
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 29
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 35
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 60
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 67
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 79
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 104
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 139
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 147
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 198
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 199
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 294
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina R4] Cele: 11 recenzji [29, 35, 60, 67, 79, 104, 139, 147, 198, 199, 294] spośród 51 oczekujących
+  (więcej niż jedna strona listy przy 25 wierszach).

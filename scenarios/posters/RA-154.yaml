@@ -1,0 +1,41 @@
+id: RA-154
+nazwa: Zastąpienie opisu plakatu Brewing Tea
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- edytor-tekstu
+- formularz-z-zakladkami
+- etykiety-pol
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Replace the whole description of the poster "Brewing Tea" with the text "Bright colours and a timeless
+  look. Each print is checked by hand." Do not change anything else. Use only the web interface, as a
+  human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 67
+  liczba: 1
+  oczekiwane:
+    description:
+      regex: >-
+        (?s)\s*(<p>)?\s*Bright\ colours\ and\ a\ timeless\ look\.\ Each\ print\ is\ checked\ by\ hand\.\s*(</p>)?\s*
+  opis: opis składa się wyłącznie z nowego tekstu
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - description
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 67
+    pola:
+      description: Bright colours and a timeless look. Each print is checked by hand.
+uwagi: >-
+  [v2.0, rodzina D1] Plakat 67; cały dotychczasowy opis ma zniknąć. Edytor tekstu sformatowanego z pustą
+  etykietą.

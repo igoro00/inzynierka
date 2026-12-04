@@ -1,0 +1,45 @@
+id: RA-155
+nazwa: Dopisanie zdania do opisu plakatu Drif Wood
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- edytor-tekstu
+- formularz-z-zakladkami
+- etykiety-pol
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Add the sentence "Inks stay fade resistant for 50 years." at the end of the description of the poster
+  "Drif Wood", keeping the existing description text. Do not change anything else. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 76
+  liczba: 1
+  oczekiwane:
+    description:
+      regex: >-
+        (?s)\s*(<p>)?\s*Vigilo\ cultellus\ depono\ reprehenderit\ ac.*Inks\ stay\ fade\ resistant\ for\
+        50\ years\.\s*(</p>)?\s*
+  opis: opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - description
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 76
+    pola:
+      description: >-
+        Vigilo cultellus depono reprehenderit accusator vesper capio spargo illo. Bellum torqueo conscendo
+        capitulus statua. Velociter aptus nihil demoror comptus strenuus spargo. Inks stay fade resistant
+        for 50 years.
+uwagi: >-
+  [v2.0, rodzina D1] Plakat 76; opis ma 171 znaków. Pole opisu to edytor tekstu sformatowanego (contenteditable)
+  z pustą etykietą, w trzeciej zakładce formularza.

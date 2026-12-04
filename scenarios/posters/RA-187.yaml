@@ -1,0 +1,47 @@
+id: RA-187
+nazwa: Segment Returns, ostatnia wizyta 07.2026 → newsletter tak
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie-wielokryterialne
+- zakres-dat
+- sortowanie
+- lista-rozwijana
+- wiele-edycji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Subscribe to the newsletter every customer in the "Returns" segment who was last seen in July 2026 and
+  is not subscribed yet. Do not change any other customer. Use only the web interface, as a human user
+  would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 4
+      - 120
+  liczba: 2
+  oczekiwane: &id002
+    has_newsletter: true
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - has_newsletter
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 4
+    pola: *id002
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 120
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina K1] Cele: ['Donny Krajcik', 'Romaine Hilll']; w segmencie i miesiącu 4 klientów, segment
+  liczy 45. Granice miesiąca jednoznaczne w obu strefach.

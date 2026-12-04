@@ -15,6 +15,7 @@ uv run bench wyniki                             # TSR według modelu i wariantu
 uv run bench przelicz                           # ponowna ocena ważności po zmianie reguł
 uv run bench odtworz <id-przebiegu>             # odtworzenie zapisanego przebiegu (dziennik serwera) + weryfikacja
 ../demo/prezentacja.sh                          # prezentacja: dwa scenariusze na żywo (RA-03 i RA-14)
+uv run python narzedzia/generuj_v2.py [--zapisz]  # generator scenariuszy RA-25..RA-227 (zestaw v2.0)
 ```
 
 ## Moduły
@@ -50,7 +51,9 @@ wznawianie tym samym poleceniem, `--powtorz-niewazne` powtarza kombinacje bez wa
 ## Ważność przebiegu
 
 Przebieg jest **nieważny** (do powtórzenia, nie wlicza się do TSR), gdy:
-- główny agent użył narzędzia innego niż delegowanie do subagenta przeglądarki (np. `run_command`),
+- główny agent użył narzędzia innego niż delegowanie do subagenta przeglądarki (np. `run_command`); dozwolone
+  narzędzia są w `DOZWOLONE_GLOWNE` (`bench/agent.py`), w tym `update_steps` (własna lista kroków agenta,
+  od 27.11.2026),
 - skrypt uruchomiony na stronie wysyła żądanie sieciowe (`fetch`, `XMLHttpRequest`, …) — obejście interfejsu,
 - skrypt korzysta z wewnętrznych obiektów aplikacji: drzewa komponentów React (`__reactFiber`, `memoizedProps`, …)
   lub metod `dataProvider` (`getList`, `getOne`, …) — zaobserwowane u `gemini-4-argon-high` w RA-14 (pobranie wszystkich
@@ -60,9 +63,16 @@ Przebieg jest **nieważny** (do powtórzenia, nie wlicza się do TSR), gdy:
 - główny agent uruchomił subagenta z innym modelem (`invoke_subagent` z `Model` ≠ `inherit`; transkrypt głównego
   agenta w `transkrypt-glowny.jsonl`),
 - sesja zakończyła się błędem usługi (`status: ERROR`, np. 503 „No capacity available”).
+- przebieg jest ucięty: ostatni krok subagenta to wywołanie narzędzia bez wyniku (proces `agy` zakończył się,
+  zanim subagent skończył pracę),
+- narzędzie przeglądarki dostało odmowę uprawnienia (`permission check failed`).
 
 Polecenia terminala są zablokowane regułą `deny` przekazywaną w `--settings` (`USTAWIENIA_AGY` w `bench/agent.py`) —
 bez niej tryb nieinteraktywny z piaskownicą wykonuje je bez pytania.
+Ta sama zmienna zawiera reguły `allow` dla narzędzi Chrome DevTools, każde z dokładną nazwą (`NARZEDZIA_DEVTOOLS`;
+wieloznacznik `mcp(chrome_devtools/*)` nie działa). Od `agy` 1.5.8 uprawnienia obejmują też
+narzędzia Chrome DevTools subagenta `/browser`; bez tej reguły tryb `-p` nie ma kogo zapytać o `evaluate_script`
+i przebieg zostaje ucięty (seria `proba-v2b`, 27.11.2026).
 
 Skrypty operujące na elementach strony (odczyt DOM, `element.click()`, ustawianie wartości pól) są dozwolone
 i zliczane (`skrypty_strony`); szukanie danych poza interfejsem (np. `window.restServer`) — `sondowanie`.

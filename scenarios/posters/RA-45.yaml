@@ -1,0 +1,77 @@
+id: RA-45
+nazwa: Accept — wszystkie oczekujące recenzje z oceną 5
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- ocena-graficzna
+- filtrowanie
+- stronicowanie
+- pola-wyboru
+- akcje-zbiorcze
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Accept every pending review that has a rating of exactly 5 stars. Leave all other reviews unchanged.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's
+  data directly.
+warunki:
+- zasob: reviews
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 42
+      - 50
+      - 181
+      - 200
+      - 266
+      - 279
+      - 293
+  liczba: 7
+  oczekiwane: &id002
+    status: accepted
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 42
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 50
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 181
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 200
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 266
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 279
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 293
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina R4] Cele: 7 recenzji [42, 50, 181, 200, 266, 279, 293] spośród 51 oczekujących (więcej
+  niż jedna strona listy przy 25 wierszach).

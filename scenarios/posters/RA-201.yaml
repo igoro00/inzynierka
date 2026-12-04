@@ -1,0 +1,46 @@
+id: RA-201
+nazwa: Usunięcie klientów bez zamówień z ostatnią wizytą 10.2023
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie-wielokryterialne
+- sortowanie
+- stronicowanie
+- przycisk-akcji
+- zapis-z-cofnieciem
+- wiele-edycji
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Delete every customer who has never placed an order and whose last visit was in October 2023. Do not
+  delete or change any other customer. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- typ: usuniety
+  zasob: customers
+  filtr: &id001
+    id:
+      jeden_z:
+      - 577
+      - 679
+- typ: liczba
+  zasob: customers
+  rowna: 898
+  opis: usunięto dokładnie 2 rekord(y)
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  operacje:
+  - usuniecie
+rozwiazanie_referencyjne:
+- usun:
+    zasob: customers
+    filtr:
+      id: 577
+- usun:
+    zasob: customers
+    filtr:
+      id: 679
+uwagi: >-
+  [v2.0, rodzina C7] Cele: ['Jamil Klein', 'Tate Tillman']; w tym miesiącu ostatnio widziano 4 klientów;
+  klienci bez zamówień nie mają recenzji ani faktur.

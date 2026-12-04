@@ -1,0 +1,47 @@
+id: RA-25
+nazwa: Odrzucenie nisko ocenionych recenzji plakatu Office Chairs
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- ocena-graficzna
+- filtrowanie
+- pola-wyboru
+- akcje-zbiorcze
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Some accepted reviews of the poster "Office Chairs" have a low rating. Change the status of every accepted
+  review of this poster rated 1 or 2 stars to rejected. Leave all other reviews unchanged. Use only the
+  web interface, as a human user would; do not run scripts that read or modify the application's data
+  directly.
+warunki:
+- zasob: reviews
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 179
+      - 214
+  liczba: 2
+  oczekiwane: &id002
+    status: rejected
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 179
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 214
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina R1] Cele: recenzje [179, 214] (zaakceptowane, ocena ≤ 2); 2 zaakceptowanych z oceną ≥
+  3 i 1 innych recenzji tego plakatu jako dystraktory. Ocena widoczna tylko jako gwiazdki.

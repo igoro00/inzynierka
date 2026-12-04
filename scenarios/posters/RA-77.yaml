@@ -1,0 +1,40 @@
+id: RA-77
+nazwa: Najdroższe dostarczone zamówienie klienta Newton Luettgen → zwrot
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- zakladki-listy
+- filtrowanie
+- autouzupelnianie
+- sortowanie
+- przelacznik
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the delivered orders of the customer Newton Luettgen that are not yet marked as returned, find
+  the one with the highest total and mark it as returned. Leave all other orders unchanged. Use only the
+  web interface, as a human user would; do not run scripts that read or modify the application's data
+  directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 44
+  liczba: 1
+  oczekiwane: &id002
+    returned: true
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - returned
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 44
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina O3] Cel: zamówienie 44 (UWUFQBFO), total 368.03; klient ma 5 zamówień, statusy {'delivered':
+  3, 'ordered': 2}.

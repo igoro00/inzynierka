@@ -1,0 +1,39 @@
+id: RA-132
+nazwa: Oczekujące zamówienia wysyłane do stanu IL → cancelled
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- komorki-zlozone
+- zakladki-listy
+- wnioskowanie
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Change the status of every pending order (status "ordered") that is shipped to an address in the US
+  state with the postal abbreviation "IL" to "cancelled". Leave all other orders unchanged. Use only the
+  web interface, as a human user would; do not run scripts that read or modify the application's data
+  directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 528
+  liczba: 1
+  oczekiwane: &id002
+    status: cancelled
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 528
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina A1] Cele: ['MSLC7PBJ']; 25 oczekujących zamówień. Stan widoczny tylko w kolumnie adresu
+  (ulica, miasto, stan i kod jako osobne węzły drzewa); brak filtra po stanie.

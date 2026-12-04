@@ -1,0 +1,101 @@
+id: RA-44
+nazwa: Reject — wszystkie oczekujące recenzje z oceną 1
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- ocena-graficzna
+- filtrowanie
+- stronicowanie
+- pola-wyboru
+- akcje-zbiorcze
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Reject every pending review that has a rating of exactly 1 star. Leave all other reviews unchanged.
+  Use only the web interface, as a human user would; do not run scripts that read or modify the application's
+  data directly.
+warunki:
+- zasob: reviews
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 41
+      - 77
+      - 100
+      - 109
+      - 163
+      - 167
+      - 187
+      - 226
+      - 233
+      - 250
+      - 301
+  liczba: 11
+  oczekiwane: &id002
+    status: rejected
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 41
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 77
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 100
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 109
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 163
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 167
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 187
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 226
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 233
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 250
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 301
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina R4] Cele: 11 recenzji [41, 77, 100, 109, 163, 167, 187, 226, 233, 250, 301] spośród 51
+  oczekujących (więcej niż jedna strona listy przy 25 wierszach).

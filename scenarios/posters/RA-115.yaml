@@ -1,0 +1,42 @@
+id: RA-115
+nazwa: Nowa recenzja klienta Stan Flatley (4 gw.)
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- autouzupelnianie
+- ocena-wejscie
+- formularz-wielopolowy
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Create a new review on behalf of the customer Stan Flatley for the poster "Gray Day" with a rating of
+  4 stars and the comment "Bought Gray Day and rated it 4 out of 5." Use only the web interface, as a
+  human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- typ: utworzony
+  zasob: reviews
+  oczekiwane:
+    customer_id: 6
+    product_id: 116
+    rating: 4
+    comment: Bought Gray Day and rated it 4 out of 5.
+dozwolone_zmiany:
+- zasob: reviews
+  filtr:
+    customer_id: 6
+  operacje:
+  - utworzenie
+rozwiazanie_referencyjne:
+- utworz:
+    zasob: reviews
+    pola:
+      customer_id: 6
+      product_id: 116
+      rating: 4
+      comment: Bought Gray Day and rated it 4 out of 5.
+      status: pending
+      date: '2026-11-01T12:00:00.000Z'
+uwagi: >-
+  [v2.0, rodzina R7] Klient 6; nazwisko Flatley nosi 4 klientów (pułapka w autouzupełnianiu). Domyślna
+  ocena w formularzu to 2.

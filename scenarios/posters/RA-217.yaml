@@ -1,0 +1,39 @@
+id: RA-217
+nazwa: Faktura 02.2026 z plakatem Color Dots → newsletter klienta
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- panel-rozwijany
+- zakres-dat
+- wybor-daty
+- odczyt-i-akcja
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the invoices dated February 2026, exactly one belongs to an order that includes the poster "Color
+  Dots". Subscribe the customer this invoice was issued to to the newsletter. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id: 48
+  liczba: 1
+  oczekiwane: &id002
+    has_newsletter: true
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - has_newsletter
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 48
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina I3] Cel: faktura 22 (zamówienie XXNNMCRJ, klient Lempi Smith); 3 faktur w miesiącu; plakat
+  występuje w koszyku tylko tej faktury z miesiąca. Koszyk widoczny wyłącznie po rozwinięciu wiersza faktury.

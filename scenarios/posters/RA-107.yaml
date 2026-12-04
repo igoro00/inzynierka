@@ -1,0 +1,38 @@
+id: RA-107
+nazwa: Najszerszy plakat kategorii water → cena
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie
+- wnioskowanie
+- pole-liczbowe
+- formularz-z-zakladkami
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  In the "water" category, find the widest poster and set its price to 82.41. Do not change any other
+  poster. Use only the web interface, as a human user would; do not run scripts that read or modify the
+  application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 125
+  liczba: 1
+  oczekiwane: &id002
+    price: 82.41
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - price
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 125
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P2] Cel: plakat 125 (Early Bath), szerokość 39.92; brak sortowania po szerokości — odczyt
+  z podpisów kafelków lub formularzy.

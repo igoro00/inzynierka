@@ -1,0 +1,46 @@
+id: RA-125
+nazwa: Dostarczone zamówienia klienta Shelley Crona powyżej 300 → zwrot
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- zakladki-listy
+- filtrowanie-wielokryterialne
+- autouzupelnianie
+- przelacznik
+- wiele-edycji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Mark as returned every delivered order of the customer Shelley Crona with a total greater than $300.
+  Leave all other orders unchanged. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 120
+      - 173
+  liczba: 2
+  oczekiwane: &id002
+    returned: true
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - returned
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 120
+    pola: *id002
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 173
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina O6] Cele: ['8JW9ADFR', 'MN3GYZPZ']; klient ma 8 zamówień, 6 dostarczonych niezwróconych.

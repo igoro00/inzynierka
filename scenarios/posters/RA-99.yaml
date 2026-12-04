@@ -1,0 +1,39 @@
+id: RA-99
+nazwa: Najlepiej sprzedający się plakat kategorii animals → cena
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- sortowanie
+- filtrowanie
+- pole-liczbowe
+- formularz-z-zakladkami
+- wnioskowanie
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  In the "animals" category, find the poster with the highest number of sales and set its price to 40.83.
+  Do not change any other poster. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 1
+  liczba: 1
+  oczekiwane: &id002
+    price: 40.83
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - price
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 1
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P1] Cel: plakat 1 (Dog Grass), sprzedaż 29, cena 35.83 → 40.83; liczba sprzedaży nie
+  jest widoczna na kafelkach.

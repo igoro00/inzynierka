@@ -1,0 +1,40 @@
+id: RA-63
+nazwa: Dostarczone zamówienie 07.2026 z najwyższą opłatą za dostawę → zwrot
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- kolumny-ukryte
+- zakladki-listy
+- zakres-dat
+- wybor-daty
+- sortowanie
+- przelacznik
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the delivered orders placed in July 2026, find the one with the highest delivery fees and mark
+  it as returned. Leave all other orders unchanged. Use only the web interface, as a human user would;
+  do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 438
+  liczba: 1
+  oczekiwane: &id002
+    returned: true
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - returned
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 438
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina O7] Cel: zamówienie 438 (B9T6DNB7), opłata 7.92; 34 dostarczonych w miesiącu; kolumna
+  Delivery fees domyślnie ukryta (widoczna w szczegółach zamówienia).

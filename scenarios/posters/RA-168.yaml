@@ -1,0 +1,52 @@
+id: RA-168
+nazwa: Plakaty kategorii flowers sprzedane w ponad 25 egz. → cena 44.90
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie-wielokryterialne
+- pole-liczbowe
+- formularz-z-zakladkami
+- wiele-edycji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  In the "flowers" category, set the price of every poster that has sold more than 25 copies to 44.90.
+  Do not change any other poster. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 55
+      - 56
+      - 59
+  liczba: 3
+  oczekiwane: &id002
+    price: 44.9
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - price
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 55
+    pola: *id002
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 56
+    pola: *id002
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 59
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P3] Cele: [('Blue Flax', 27), ('Dalhia Colors', 34), ('Poppy Field', 27)]; sprzedaż nie
+  jest widoczna na kafelkach; pozostałe plakaty kategorii mają sprzedaż ≤ 25.

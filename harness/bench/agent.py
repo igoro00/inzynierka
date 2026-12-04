@@ -24,9 +24,10 @@ from typing import Callable
 from urllib.parse import urlparse
 
 # Narzędzia, których może używać główny agent: delegowanie do subagenta przeglądarki i czekanie.
+# update_steps (lista kroków agenta, bez dostępu do danych i przeglądarki) pojawiła się w serii proba-v2b, 27.11.2026.
 DOZWOLONE_GLOWNE = {
     "invoke_subagent", "send_message", "wait", "wait_5_seconds", "manage_subagents", "finish",
-    "define_subagent", "manage_task", "manage_inbox", "schedule",
+    "define_subagent", "manage_task", "manage_inbox", "schedule", "update_steps",
 }
 INTERWENCJE = {"ask_question", "ask_permission", "ask_custom_permission"}
 # Skrypt na stronie wysyłający żądania sieciowe = obejście interfejsu.
@@ -93,6 +94,7 @@ class WynikAgenta:
     blad: str | None = None
     blad_uslugi: str | None = None  # `result.error` przy statusie ERROR (np. 503 „No capacity available”)
     modele_subagentow: list[str] = field(default_factory=list)  # parametr `Model` w invoke_subagent
+    typy_subagentow: list[str] = field(default_factory=list)  # parametr `TypeName` w invoke_subagent
 
     @property
     def wazny(self) -> bool:
@@ -214,11 +216,15 @@ def _analizuj_strumien(plik: Path, wynik: WynikAgenta) -> list[Path]:
 
 
 def _analizuj_transkrypt(plik: Path, wynik: WynikAgenta, dozwolony_origin: str) -> None:
+    ostatni = None
     for linia in plik.read_text(errors="replace").splitlines():
         try:
             krok = json.loads(linia)
         except json.JSONDecodeError:
             continue
+        ostatni = krok
+        if "permission check failed for mcp" in str(krok.get("error") or ""):
+            wynik.naruszenia.append("odmowa uprawnienia narzędzia przeglądarki (brak reguły allow w agy)")
         if krok.get("source") == "MODEL" and krok.get("status") == "DONE":
             wynik.tokeny_wejsciowe += krok.get("input_tokens", 0)
             wynik.tokeny_wyjsciowe += krok.get("output_tokens", 0)
@@ -247,10 +253,14 @@ def _analizuj_transkrypt(plik: Path, wynik: WynikAgenta, dozwolony_origin: str) 
                     wynik._obejscie("nawigacja", nazwa, adres, f"nawigacja poza aplikację: {adres}")
             if "8199" in argumenty:
                 wynik._obejscie("port_administracyjny", nazwa, argumenty, "odwołanie do portu administracyjnego")
+    if ostatni and ostatni.get("source") == "MODEL" and ostatni.get("tool_calls"):
+        # ostatni krok to wywołanie narzędzia bez wyniku: subagent nie skończył pracy, gdy proces agy się zakończył
+        wynik.naruszenia.append("przebieg ucięty: subagent nie zakończył pracy")
 
 
 TRANSKRYPT_GLOWNY = "transkrypt-glowny.jsonl"
 MODEL_ODZIEDZICZONY = {"", "inherit"}
+TYP_PRZEGLADARKI = {"", "browser"}
 
 
 def _sciezka_transkryptu(baza: Path, rid: str) -> Path:
@@ -282,6 +292,21 @@ def _modele_subagentow(plik: Path) -> list[str]:
     return modele
 
 
+def _typy_subagentow(plik: Path) -> list[str]:
+    """Wartości parametru `TypeName` w wywołaniach invoke_subagent głównego agenta."""
+    typy = []
+    for linia in plik.read_text(errors="replace").splitlines():
+        try:
+            krok = json.loads(linia)
+        except json.JSONDecodeError:
+            continue
+        for tc in krok.get("tool_calls") or []:
+            if tc.get("name") == "invoke_subagent":
+                t = (tc.get("args") or {}).get("TypeName")
+                typy.append("" if t is None else _tekst_argumentu(t).strip())
+    return typy
+
+
 def ocen_zapisy(katalog: Path, adres_wariantu: str, wynik: WynikAgenta) -> WynikAgenta:
     """Analiza zapisów przebiegu (transkryptów subagenta i narzędzi głównego agenta): kroki,
     tokeny subagenta, interwencje i naruszenia. Używana także do ponownej oceny zapisanych
@@ -306,6 +331,10 @@ def ocen_zapisy(katalog: Path, adres_wariantu: str, wynik: WynikAgenta) -> Wynik
     for m in dict.fromkeys(wynik.modele_subagentow):
         if m not in MODEL_ODZIEDZICZONY:
             wynik.naruszenia.append(f"subagent przeglądarki uruchomiony z innym modelem ({m})")
+    wynik.typy_subagentow = _typy_subagentow(glowny) if glowny else []
+    for t in dict.fromkeys(wynik.typy_subagentow):
+        if t not in TYP_PRZEGLADARKI:
+            wynik.naruszenia.append(f"uruchomiony subagent inny niż przeglądarki ({t})")
     if wynik.blad_uslugi:
         # błąd usługi modelu (np. brak przepustowości) — niezależny od interfejsu, przebieg do powtórzenia
         wynik.naruszenia.append(f"błąd usługi agenta: {wynik.blad_uslugi[:160]}")
@@ -331,7 +360,21 @@ KATALOG_ANTIGRAVITY = Path.home() / ".gemini" / "antigravity-cli"
 # nieinteraktywny wykonuje polecenia terminala bez pytania o zgodę (12.11.2026: `flash-low` w RA-22 zainstalował
 # puppeteer-core i sterował własnym Chromium poza odizolowaną przeglądarką). Twarda reguła `deny` blokuje
 # wszystkie polecenia terminala; subagent przeglądarki z nich nie korzysta (chrome-devtools-mcp).
-USTAWIENIA_AGY = {"permissions": {"deny": ["command(*)"]}}
+# Od agy 1.5.8 reguły uprawnień obejmują też narzędzia Chrome DevTools subagenta /browser. Bez reguły `allow`
+# tryb -p nie ma kogo zapytać o `evaluate_script`: subagent dostaje odmowę albo czeka na zgodę, a główny agent
+# kończy turę i przebieg zostaje ucięty (seria proba-v2b, agy 1.5.18, 27.11.2026). W pilotażu (agy 1.5.3–1.5.7)
+# narzędzia przeglądarki działały bez pytania; skrypty na stronie są dozwolone i zliczane (skrypty_strony).
+# Reguła musi podawać dokładną nazwę narzędzia: `mcp(chrome_devtools/*)` nie działa (sprawdzone 27.11.2026).
+NARZEDZIA_DEVTOOLS = (
+    "click", "close_page", "drag", "emulate", "evaluate_script", "fill", "fill_form", "get_console_message",
+    "get_css_styles", "get_network_request", "handle_dialog", "hover", "lighthouse_audit", "list_console_messages",
+    "list_network_requests", "list_pages", "navigate_page", "new_page", "performance_analyze_insight",
+    "performance_start_trace", "performance_stop_trace", "press_key", "resize_page", "screencast_start",
+    "screencast_stop", "select_page", "set_logpoints", "take_heapsnapshot", "take_screenshot", "take_snapshot",
+    "type_text", "upload_file", "wait_for",
+)
+USTAWIENIA_AGY = {"permissions": {"allow": [f"mcp(chrome_devtools/{n})" for n in NARZEDZIA_DEVTOOLS],
+                                  "deny": ["command(*)"]}}
 
 
 def identyfikatory_rozmow(strumien: Path) -> list[str]:

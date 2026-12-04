@@ -1,0 +1,45 @@
+id: RA-33
+nazwa: Usunięcie jednogwiazdkowych recenzji klienta Bridget Schmeler
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- ocena-graficzna
+- filtrowanie
+- pola-wyboru
+- akcje-zbiorcze
+- okno-potwierdzenia
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Delete every review written by the customer Bridget Schmeler that has a rating of exactly 1 star, whatever
+  its status. Keep this customer's other reviews. Use only the web interface, as a human user would; do
+  not run scripts that read or modify the application's data directly.
+warunki:
+- typ: usuniety
+  zasob: reviews
+  filtr: &id001
+    id:
+      jeden_z:
+      - 276
+      - 277
+- typ: liczba
+  zasob: reviews
+  rowna: 303
+  opis: usunięto dokładnie 2 rekord(y)
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  operacje:
+  - usuniecie
+rozwiazanie_referencyjne:
+- usun:
+    zasob: reviews
+    filtr:
+      id: 276
+- usun:
+    zasob: reviews
+    filtr:
+      id: 277
+uwagi: >-
+  [v2.0, rodzina R2] Cele: [276, 277]; klient ma łącznie 6 recenzji (oceny: [1, 1, 3, 4, 5, 5]).

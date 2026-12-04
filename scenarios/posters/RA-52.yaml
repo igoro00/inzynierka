@@ -1,0 +1,38 @@
+id: RA-52
+nazwa: 'Klient segmentu Compulsive: największa suma zakupów → newsletter'
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie
+- sortowanie
+- wnioskowanie
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the customers in the "Compulsive" segment, find the one who has spent the most money in total.
+  Subscribe that customer to the newsletter. Do not change any other customer. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id: 407
+  liczba: 1
+  oczekiwane: &id002
+    has_newsletter: true
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - has_newsletter
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 407
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina C1] Cel: klient 407 (Shelley Crona), total_spent = 2954.4000000000005; segment liczy
+  9 klientów; wartość unikalna.

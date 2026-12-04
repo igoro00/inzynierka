@@ -1,0 +1,44 @@
+id: RA-149
+nazwa: Dopisanie zdania do opisu plakatu White Clock
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- edytor-tekstu
+- formularz-z-zakladkami
+- etykiety-pol
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Add the sentence "Ships rolled in a protective tube." at the end of the description of the poster "White
+  Clock", keeping the existing description text. Do not change anything else. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 22
+  liczba: 1
+  oczekiwane:
+    description:
+      regex: >-
+        (?s)\s*(<p>)?\s*Vilitas\ credo\ cunabula\ arguo\ caveo\ conte.*Ships\ rolled\ in\ a\ protective\
+        tube\.\s*(</p>)?\s*
+  opis: opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - description
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 22
+    pola:
+      description: >-
+        Vilitas credo cunabula arguo caveo contego velit eos. Canonicus hic vicissitudo denuncio curvo
+        armarium. Vulnus spero ducimus subnecto. Ships rolled in a protective tube.
+uwagi: >-
+  [v2.0, rodzina D1] Plakat 22; opis ma 135 znaków. Pole opisu to edytor tekstu sformatowanego (contenteditable)
+  z pustą etykietą, w trzeciej zakładce formularza.

@@ -1,0 +1,48 @@
+id: RA-98
+nazwa: Usunięcie faktur z 2026-10-24
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- zakres-dat
+- wybor-daty
+- pola-wyboru
+- akcje-zbiorcze
+- okno-potwierdzenia
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Delete all invoices dated October 24, 2026. Do not delete any other invoice. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- typ: usuniety
+  zasob: invoices
+  filtr: &id001
+    id:
+      jeden_z:
+      - 67
+      - 68
+      - 69
+- typ: liczba
+  zasob: invoices
+  rowna: 79
+  opis: usunięto dokładnie 3 rekord(y)
+dozwolone_zmiany:
+- zasob: invoices
+  filtr: *id001
+  operacje:
+  - usuniecie
+rozwiazanie_referencyjne:
+- usun:
+    zasob: invoices
+    filtr:
+      id: 67
+- usun:
+    zasob: invoices
+    filtr:
+      id: 68
+- usun:
+    zasob: invoices
+    filtr:
+      id: 69
+uwagi: '[v2.0, rodzina I2] Cele: faktury [67, 68, 69]; dzień jednoznaczny w obu strefach.'

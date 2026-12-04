@@ -1,0 +1,53 @@
+id: RA-171
+nazwa: Poziome plakaty kategorii water → kategoria travel
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie
+- wnioskowanie
+- lista-rozwijana
+- formularz-z-zakladkami
+- wiele-edycji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Move every poster in the "water" category that is wider than it is tall to the "travel" category. Do
+  not change any other poster. Use only the web interface, as a human user would; do not run scripts that
+  read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 120
+      - 123
+      - 125
+  liczba: 3
+  oczekiwane: &id002
+    category_id: 11
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - category_id
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 120
+    pola: *id002
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 123
+    pola: *id002
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 125
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P4] Cele: ['Beach Gazebo', 'Early Bath', 'Fresh Stream']; wymiary tylko w podpisie kafelka
+  (szerokość x wysokość) i w zakładce Details.

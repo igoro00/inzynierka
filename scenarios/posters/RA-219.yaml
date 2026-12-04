@@ -1,0 +1,41 @@
+id: RA-219
+nazwa: Dostarczone zamówienie 10.2026 z największą liczbą sztuk → zwrot
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- szczegoly-tylko-odczyt
+- zakladki-listy
+- zakres-dat
+- wybor-daty
+- wnioskowanie
+- przelacznik
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the delivered orders placed in October 2026, find the one that contains the largest total number
+  of poster copies (add up the quantities of all its items) and mark it as returned. Leave all other orders
+  unchanged. Use only the web interface, as a human user would; do not run scripts that read or modify
+  the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 38
+  liczba: 1
+  oczekiwane: &id002
+    returned: true
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - returned
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 38
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina O9] Cel: zamówienie 38 (SXZTZFLX), 17 szt. w 7 pozycjach; najwięcej pozycji (8) ma inne
+  zamówienie lub kilka zamówień. 14 dostarczonych w miesiącu.

@@ -1,0 +1,45 @@
+id: RA-162
+nazwa: Plakaty kategorii beard bez stanu → stan 25
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie-wielokryterialne
+- pole-liczbowe
+- formularz-z-zakladkami
+- wiele-edycji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  In the "beard" category, set the stock of every poster that is currently out of stock (0 items) to 25.
+  Do not change any other poster. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 16
+      - 17
+  liczba: 2
+  oczekiwane: &id002
+    stock: 25
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - stock
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 16
+    pola: *id002
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 17
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P3] Cele: ['Braid Beard', 'Yeard Phone']; stan nie jest widoczny na kafelkach.

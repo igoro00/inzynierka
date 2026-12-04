@@ -1,0 +1,38 @@
+id: RA-42
+nazwa: Odrzucenie najwyżej ocenionej recenzji plakatu Suit & Tie
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- ocena-graficzna
+- formularz-z-zakladkami
+- panel-boczny
+- przycisk-akcji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among all reviews of the poster "Suit & Tie", exactly one has the highest star rating. Reject that review.
+  Leave all other reviews unchanged. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- zasob: reviews
+  zbior: s0
+  filtr: &id001
+    id: 154
+  liczba: 1
+  oczekiwane: &id002
+    status: rejected
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 154
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina R3] Cel: recenzja 154 (5 gw., status accepted); plakat ma 6 recenzji, oceny [1, 1, 2,
+  4, 4, 5].

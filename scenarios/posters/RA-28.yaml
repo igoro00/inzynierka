@@ -1,0 +1,51 @@
+id: RA-28
+nazwa: Usunięcie jednogwiazdkowych recenzji klienta Sam Dare
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- ocena-graficzna
+- filtrowanie
+- pola-wyboru
+- akcje-zbiorcze
+- okno-potwierdzenia
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Delete every review written by the customer Sam Dare that has a rating of exactly 1 star, whatever its
+  status. Keep this customer's other reviews. Use only the web interface, as a human user would; do not
+  run scripts that read or modify the application's data directly.
+warunki:
+- typ: usuniety
+  zasob: reviews
+  filtr: &id001
+    id:
+      jeden_z:
+      - 16
+      - 113
+      - 114
+- typ: liczba
+  zasob: reviews
+  rowna: 302
+  opis: usunięto dokładnie 3 rekord(y)
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  operacje:
+  - usuniecie
+rozwiazanie_referencyjne:
+- usun:
+    zasob: reviews
+    filtr:
+      id: 16
+- usun:
+    zasob: reviews
+    filtr:
+      id: 113
+- usun:
+    zasob: reviews
+    filtr:
+      id: 114
+uwagi: >-
+  [v2.0, rodzina R2] Cele: [16, 113, 114]; klient ma łącznie 11 recenzji (oceny: [1, 1, 1, 2, 3, 3, 3,
+  4, 4, 4, 5]).

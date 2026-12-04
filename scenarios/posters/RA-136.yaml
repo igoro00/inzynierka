@@ -1,0 +1,39 @@
+id: RA-136
+nazwa: Anulowane zamówienia wysyłane do stanu WI → ordered
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- komorki-zlozone
+- zakladki-listy
+- wnioskowanie
+- stronicowanie
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Every cancelled order shipped to an address in the US state with the postal abbreviation "WI" must be
+  reopened: change its status back to "ordered". Leave all other orders unchanged. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 222
+  liczba: 1
+  oczekiwane: &id002
+    status: ordered
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 222
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina A1] Cele: ['O3DB3DO5']; 57 anulowanych zamówień (więcej niż jedna strona). Stan tylko
+  w komórce adresu.

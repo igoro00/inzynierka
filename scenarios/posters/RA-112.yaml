@@ -1,0 +1,37 @@
+id: RA-112
+nazwa: Zmiana komentarza recenzji Sam Dare o Yeard Phone
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- panel-boczny
+- filtrowanie
+- pole-tekstowe
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Replace the entire comment of the review written by Sam Dare about the poster "Yeard Phone" with the
+  text "Updated by the support team on November 1, 2026." and save it. Use only the web interface, as
+  a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: reviews
+  zbior: s0
+  filtr: &id001
+    id: 4
+  liczba: 1
+  oczekiwane: &id002
+    comment: Updated by the support team on November 1, 2026.
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  pola:
+  - comment
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 4
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina R6] Cel: recenzja 4 (zaakceptowana); klient ma 11 recenzji. Edycja w szufladzie po kliknięciu
+  wiersza.

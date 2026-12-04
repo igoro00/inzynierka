@@ -1,0 +1,38 @@
+id: RA-207
+nazwa: Usunięcie klientów bez zamówień z ostatnią wizytą 06.2024
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie-wielokryterialne
+- sortowanie
+- stronicowanie
+- przycisk-akcji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Delete every customer who has never placed an order and whose last visit was in June 2024. Do not delete
+  or change any other customer. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- typ: usuniety
+  zasob: customers
+  filtr: &id001
+    id: 324
+- typ: liczba
+  zasob: customers
+  rowna: 899
+  opis: usunięto dokładnie 1 rekord(y)
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  operacje:
+  - usuniecie
+rozwiazanie_referencyjne:
+- usun:
+    zasob: customers
+    filtr:
+      id: 324
+uwagi: >-
+  [v2.0, rodzina C7] Cele: ['Sigurd Murray']; w tym miesiącu ostatnio widziano 2 klientów; klienci bez
+  zamówień nie mają recenzji ani faktur.

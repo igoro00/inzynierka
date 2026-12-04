@@ -37,6 +37,15 @@ ZNACZNIKI: dict[str, list[str]] = {
     "zakladki-listy": ["Tabele danych", "Nawigacja"],
     "stronicowanie": ["Tabele danych"],
     "ocena-graficzna": ["Tabele danych", "Semantyka elementów akcji"],
+    # dodane w v2.0 (24.11.2026)
+    "kolumny-ukryte": ["Tabele danych"],
+    "szczegoly-tylko-odczyt": ["Nawigacja", "Tabele danych"],
+    "pulpit": ["Nawigacja"],
+    "ocena-wejscie": ["Złożone komponenty"],
+    # dodane w rozszerzeniu v2.0 (26.11.2026)
+    "komorki-zlozone": ["Tabele danych"],
+    "edytor-tekstu": ["Złożone komponenty", "Etykiety pól formularza"],
+    "panel-rozwijany": ["Złożone komponenty", "Tabele danych"],
     # cechy zadania (nie interfejsu) — zmienne kontrolne poziomu trudności
     "wnioskowanie": [],
     "odczyt-i-akcja": [],

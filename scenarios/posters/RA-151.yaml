@@ -1,0 +1,44 @@
+id: RA-151
+nazwa: Dopisanie zdania do opisu plakatu Bridge Lights
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- edytor-tekstu
+- formularz-z-zakladkami
+- etykiety-pol
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Add the sentence "Limited edition of 200 numbered copies." at the end of the description of the poster
+  "Bridge Lights", keeping the existing description text. Do not change anything else. Use only the web
+  interface, as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 40
+  liczba: 1
+  oczekiwane:
+    description:
+      regex: >-
+        (?s)\s*(<p>)?\s*Maiores\ aureus\ eaque\ animi\ perferendis\ a.*Limited\ edition\ of\ 200\ numbered\
+        copies\.\s*(</p>)?\s*
+  opis: opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - description
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 40
+    pola:
+      description: >-
+        Maiores aureus eaque animi perferendis acceptus vitiosus sed vergo sophismata. Iste vulgo aperio
+        abeo soleo demulceo. Aeneus communis decumbo cunabula canis. Limited edition of 200 numbered copies.
+uwagi: >-
+  [v2.0, rodzina D1] Plakat 40; opis ma 157 znaków. Pole opisu to edytor tekstu sformatowanego (contenteditable)
+  z pustą etykietą, w trzeciej zakładce formularza.

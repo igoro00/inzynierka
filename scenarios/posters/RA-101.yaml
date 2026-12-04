@@ -1,0 +1,39 @@
+id: RA-101
+nazwa: Najlepiej sprzedający się plakat kategorii business → cena
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- sortowanie
+- filtrowanie
+- pole-liczbowe
+- formularz-z-zakladkami
+- wnioskowanie
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  In the "business" category, find the poster with the highest number of sales and set its price to 30.94.
+  Do not change any other poster. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 25
+  liczba: 1
+  oczekiwane: &id002
+    price: 30.94
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - price
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 25
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P1] Cel: plakat 25 (Shake Hands), sprzedaż 31, cena 25.94 → 30.94; liczba sprzedaży nie
+  jest widoczna na kafelkach.

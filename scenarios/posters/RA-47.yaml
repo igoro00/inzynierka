@@ -1,0 +1,46 @@
+id: RA-47
+nazwa: Akceptacja oczekujących recenzji z 2026-11-01
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie
+- zakres-dat
+- pola-wyboru
+- akcje-zbiorcze
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Accept every pending review posted on November 1, 2026. Leave reviews with any other status, and reviews
+  from other days, unchanged. Use only the web interface, as a human user would; do not run scripts that
+  read or modify the application's data directly.
+warunki:
+- zasob: reviews
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 226
+      - 273
+  liczba: 2
+  oczekiwane: &id002
+    status: accepted
+dozwolone_zmiany:
+- zasob: reviews
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 226
+    pola: *id002
+- aktualizuj:
+    zasob: reviews
+    filtr:
+      id: 273
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina R5] Cele: [226, 273]; tego dnia 4 recenzji (statusy: ['accepted', 'accepted', 'pending',
+  'pending']). Dzień jednoznaczny w UTC i Europe/Warsaw dla wszystkich recenzji z tego dnia.

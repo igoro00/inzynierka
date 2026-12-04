@@ -1,0 +1,40 @@
+id: RA-218
+nazwa: Faktura 11.2025 z plakatem Sand Caravan → usunięcie
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- panel-rozwijany
+- zakres-dat
+- wybor-daty
+- odczyt-i-akcja
+- pola-wyboru
+- akcje-zbiorcze
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the invoices dated November 2025, exactly one belongs to an order that includes the poster "Sand
+  Caravan". Delete that invoice. Do not delete any other invoice. Use only the web interface, as a human
+  user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- typ: usuniety
+  zasob: invoices
+  filtr: &id001
+    id: 16
+- typ: liczba
+  zasob: invoices
+  rowna: 81
+  opis: usunięto dokładnie 1 rekord(y)
+dozwolone_zmiany:
+- zasob: invoices
+  filtr: *id001
+  operacje:
+  - usuniecie
+rozwiazanie_referencyjne:
+- usun:
+    zasob: invoices
+    filtr:
+      id: 16
+uwagi: >-
+  [v2.0, rodzina I3] Cel: faktura 16 (zamówienie G127K43K, klient Sid Mann); 3 faktur w miesiącu; plakat
+  występuje w koszyku tylko tej faktury z miesiąca. Koszyk widoczny wyłącznie po rozwinięciu wiersza faktury.

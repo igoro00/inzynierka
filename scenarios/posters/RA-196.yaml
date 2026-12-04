@@ -1,0 +1,43 @@
+id: RA-196
+nazwa: 'Segment Ordered once, wizyta 08.2026: najwcześniejsza pierwsza wizyta → Collector'
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- szczegoly-tylko-odczyt
+- filtrowanie
+- zakres-dat
+- wnioskowanie
+- wybor-wielokrotny
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the customers in the "Ordered once" segment who were last seen in August 2026, find the one whose
+  first visit to the shop was the earliest. Add that customer to the "Collector" segment, keeping their
+  existing segments. Do not change any other customer. Use only the web interface, as a human user would;
+  do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id: 385
+  liczba: 1
+  oczekiwane: &id002
+    groups:
+    - collector
+    - ordered_once
+    - returns
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - groups
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 385
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina C6] Cel: klient 385 (Roy Von), pierwsza wizyta 2024-02-23; 8 kandydatów. Data pierwszej
+  wizyty tylko w panelu historii widoku edycji.

@@ -1,0 +1,40 @@
+id: RA-223
+nazwa: Dostarczone zamówienie 09.2026 z najniższym podatkiem → zwrot
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- kolumny-ukryte
+- zakladki-listy
+- zakres-dat
+- wybor-daty
+- sortowanie
+- przelacznik
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the delivered orders placed in September 2026, find the one with the lowest amount of taxes and
+  mark it as returned. Leave all other orders unchanged. Use only the web interface, as a human user would;
+  do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 276
+  liczba: 1
+  oczekiwane: &id002
+    returned: true
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - returned
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 276
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina O12] Cel: zamówienie 276 (ZHJ0NZPT), podatek 3.61; zamówienie o skrajnej kwocie Total
+  to VIKWD4VB (stawki 12/17/20%). Kolumna Taxes domyślnie ukryta. 45 dostarczonych w miesiącu.

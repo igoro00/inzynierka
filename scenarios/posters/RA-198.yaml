@@ -1,0 +1,40 @@
+id: RA-198
+nazwa: 'Segment Collector, wizyta 07.2026: najwcześniejsza pierwsza wizyta → newsletter'
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- szczegoly-tylko-odczyt
+- filtrowanie
+- zakres-dat
+- wnioskowanie
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the customers in the "Collector" segment who were last seen in July 2026, find the one whose first
+  visit to the shop was the earliest. Unsubscribe that customer from the newsletter. Do not change any
+  other customer. Use only the web interface, as a human user would; do not run scripts that read or modify
+  the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id: 852
+  liczba: 1
+  oczekiwane: &id002
+    has_newsletter: false
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - has_newsletter
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 852
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina C6] Cel: klient 852 (Dante Thompson), pierwsza wizyta 2022-09-04; 5 kandydatów. Data
+  pierwszej wizyty tylko w panelu historii widoku edycji.

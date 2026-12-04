@@ -1,0 +1,39 @@
+id: RA-82
+nazwa: Zamówienie klienta Floy Fay z plakatem Red Onions → anulowanie
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- zakladki-listy
+- filtrowanie
+- odczyt-i-akcja
+- szczegoly-tylko-odczyt
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  The customer Floy Fay has placed several orders. Cancel the one that contains the poster "Red Onions".
+  Leave all other orders unchanged. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 23
+  liczba: 1
+  oczekiwane: &id002
+    status: cancelled
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 23
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina O4] Cel: zamówienie 23 (ZTSQ6PRO, status ordered); klient ma 8 zamówień; plakat występuje
+  tylko w tym zamówieniu klienta.

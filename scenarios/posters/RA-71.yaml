@@ -1,0 +1,38 @@
+id: RA-71
+nazwa: Anulowane zamówienie z 2024 z największą liczbą pozycji → ordered
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- zakladki-listy
+- zakres-dat
+- sortowanie
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the cancelled orders placed in 2024, find the one with the largest number of items (distinct products
+  in the basket) and change its status back to "ordered". Leave all other orders unchanged. Use only the
+  web interface, as a human user would; do not run scripts that read or modify the application's data
+  directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 105
+  liczba: 1
+  oczekiwane: &id002
+    status: ordered
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 105
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina O2] Cel: zamówienie 105 (P8QHGBLW), 2 pozycji; 4 anulowanych zamówień z 2024.

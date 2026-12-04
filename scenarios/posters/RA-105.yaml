@@ -1,0 +1,39 @@
+id: RA-105
+nazwa: Najlepiej sprzedający się plakat kategorii nature → cena
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- sortowanie
+- filtrowanie
+- pole-liczbowe
+- formularz-z-zakladkami
+- wnioskowanie
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  In the "nature" category, find the poster with the highest number of sales and set its price to 27.65.
+  Do not change any other poster. Use only the web interface, as a human user would; do not run scripts
+  that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 70
+  liczba: 1
+  oczekiwane: &id002
+    price: 27.65
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - price
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 70
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P1] Cel: plakat 70 (Distant Mountains), sprzedaż 53, cena 22.65 → 27.65; liczba sprzedaży
+  nie jest widoczna na kafelkach.

@@ -1,0 +1,44 @@
+id: RA-159
+nazwa: Dopisanie zdania do opisu plakatu White Lime
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- edytor-tekstu
+- formularz-z-zakladkami
+- etykiety-pol
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Add the sentence "Printed on archival matte paper." at the end of the description of the poster "White
+  Lime", keeping the existing description text. Do not change anything else. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 112
+  liczba: 1
+  oczekiwane:
+    description:
+      regex: >-
+        (?s)\s*(<p>)?\s*Cubo\ itaque\ repudiandae\ theologus\ tergo\ .*Printed\ on\ archival\ matte\ paper\.\s*(</p>)?\s*
+  opis: opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - description
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 112
+    pola:
+      description: >-
+        Cubo itaque repudiandae theologus tergo ancilla alo acies cruentus ullus. Apostolus unus pauci
+        sulum odio volva arbustum turbo commemoro pel. Artificiose aetas pel tricesimus atrox. Printed
+        on archival matte paper.
+uwagi: >-
+  [v2.0, rodzina D1] Plakat 112; opis ma 181 znaków. Pole opisu to edytor tekstu sformatowanego (contenteditable)
+  z pustą etykietą, w trzeciej zakładce formularza.

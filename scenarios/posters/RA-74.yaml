@@ -1,0 +1,38 @@
+id: RA-74
+nazwa: Przywrócenie anulowanego zamówienia klienta Olen Crooks
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- zakladki-listy
+- filtrowanie
+- autouzupelnianie
+- lista-rozwijana
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  The customer Olen Crooks has exactly one cancelled order. Change its status back to "ordered". Leave
+  this customer's other orders unchanged. Use only the web interface, as a human user would; do not run
+  scripts that read or modify the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 487
+  liczba: 1
+  oczekiwane: &id002
+    status: ordered
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 487
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina O3] Cel: zamówienie 487 (QKIQZHHC); klient ma 6 zamówień, statusy {'delivered': 5, 'cancelled':
+  1}.

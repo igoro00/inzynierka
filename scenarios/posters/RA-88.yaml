@@ -1,0 +1,36 @@
+id: RA-88
+nazwa: 'Oczekujące zamówienie: najstarsze → cancelled'
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- sortowanie
+- zakladki-listy
+- lista-rozwijana
+- pulpit
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the orders that are still pending (status "ordered"), find the one with the oldest order date
+  and change its status to "cancelled". Leave all other orders unchanged. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 279
+  liczba: 1
+  oczekiwane: &id002
+    status: cancelled
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 279
+    pola: *id002
+uwagi: '[v2.0, rodzina O5] Cel: zamówienie 279 (UOODTRFS); 25 oczekujących zamówień.'

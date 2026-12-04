@@ -1,0 +1,47 @@
+id: RA-183
+nazwa: Segment Reviewer, ostatnia wizyta 08.2026 → newsletter nie
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie-wielokryterialne
+- zakres-dat
+- sortowanie
+- lista-rozwijana
+- wiele-edycji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Unsubscribe from the newsletter every customer in the "Reviewer" segment who was last seen in August
+  2026. Do not change any other customer. Use only the web interface, as a human user would; do not run
+  scripts that read or modify the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 640
+      - 823
+  liczba: 2
+  oczekiwane: &id002
+    has_newsletter: false
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - has_newsletter
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 640
+    pola: *id002
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 823
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina K1] Cele: ['Amparo Hodkiewicz', 'Dominique Harvey']; w segmencie i miesiącu 11 klientów,
+  segment liczy 110. Granice miesiąca jednoznaczne w obu strefach.

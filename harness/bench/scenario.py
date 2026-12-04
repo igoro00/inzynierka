@@ -6,6 +6,8 @@ Polecenie dla agenta jest po angielsku; znacznik `{adres}` zastępowany jest adr
 
 from __future__ import annotations
 
+import re
+
 import hashlib
 from pathlib import Path
 from typing import Annotated, Any, Literal, Union
@@ -199,7 +201,10 @@ def wczytaj(sciezka: Path) -> ZaladowanyScenariusz:
 
 
 def wczytaj_wszystkie(katalog: Path) -> list[ZaladowanyScenariusz]:
-    wyniki = [wczytaj(p) for p in sorted(katalog.rglob("*.yaml"))]
+    def _klucz(p: Path):  # kolejność naturalna: RA-99 przed RA-100
+        return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p.stem)]
+
+    wyniki = [wczytaj(p) for p in sorted(katalog.rglob("*.yaml"), key=_klucz)]
     ids = [w.scenariusz.id for w in wyniki]
     duplikaty = {i for i in ids if ids.count(i) > 1}
     if duplikaty:

@@ -1,0 +1,67 @@
+id: RA-134
+nazwa: Oczekujące zamówienia wysyłane do stanu KY → cancelled
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- komorki-zlozone
+- zakladki-listy
+- wnioskowanie
+- lista-rozwijana
+- wiele-edycji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Change the status of every pending order (status "ordered") that is shipped to an address in the US
+  state with the postal abbreviation "KY" to "cancelled". Leave all other orders unchanged. Use only the
+  web interface, as a human user would; do not run scripts that read or modify the application's data
+  directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 15
+      - 32
+      - 122
+      - 515
+      - 568
+  liczba: 5
+  oczekiwane: &id002
+    status: cancelled
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - status
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 15
+    pola: *id002
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 32
+    pola: *id002
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 122
+    pola: *id002
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 515
+    pola: *id002
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 568
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina A1] Cele: ['IH0UCZWA', 'R150FP2K', 'RP7K8P4P', 'UMWPYTER', 'YEZ6KD91']; 25 oczekujących
+  zamówień. Stan widoczny tylko w kolumnie adresu (ulica, miasto, stan i kod jako osobne węzły drzewa);
+  brak filtra po stanie.

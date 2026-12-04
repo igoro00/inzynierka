@@ -1,0 +1,41 @@
+id: RA-150
+nazwa: Zastąpienie opisu plakatu Asian Plates
+aplikacja: posters-galore
+poziom: 2
+stan_poczatkowy: dane-01
+czynniki:
+- edytor-tekstu
+- formularz-z-zakladkami
+- etykiety-pol
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Replace the whole description of the poster "Asian Plates" with the text "A bold statement for any office
+  wall. Frame not included." Do not change anything else. Use only the web interface, as a human user
+  would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 31
+  liczba: 1
+  oczekiwane:
+    description:
+      regex: >-
+        (?s)\s*(<p>)?\s*A\ bold\ statement\ for\ any\ office\ wall\.\ Frame\ not\ included\.\s*(</p>)?\s*
+  opis: opis składa się wyłącznie z nowego tekstu
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - description
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 31
+    pola:
+      description: A bold statement for any office wall. Frame not included.
+uwagi: >-
+  [v2.0, rodzina D1] Plakat 31; cały dotychczasowy opis ma zniknąć. Edytor tekstu sformatowanego z pustą
+  etykietą.

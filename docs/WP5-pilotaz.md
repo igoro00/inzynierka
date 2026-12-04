@@ -105,6 +105,32 @@ pokonują. **Słabszy model spada z 94% do 88%** — obie nowe porażki wynikaj�
     przebiegów `flash-low`. Jeśli w pomiarze będzie częstsze, możliwe wymuszenie `Model: "inherit"` haczykiem
     `PreToolUse` agy (pole `overwrite`) — decyzja metodologiczna, do rozważenia.
 
+15. **Narzędzie `update_steps` jest dozwolone** (27.11.2026). W serii próbnej `proba-v2b` główny agent zaczął
+    prowadzić własną listę kroków narzędziem `update_steps` (np. „Invoke browser subagent: in_progress”). Narzędzie
+    nie ma dostępu do danych ani przeglądarki, ale reguła „narzędzie spoza delegowania” oznaczała przez nie jako
+    nieważne 51 z 82 przebiegów. Dopisane do `DOZWOLONE_GLOWNE`, ważność przeliczona (`bench przelicz`): z 83
+    przebiegów serii nieważne pozostały 3 (2 × `run_command`, 1 × port administracyjny).
+
+16. **Aktualizacja `agy` 1.5.7 → 1.5.18 ucięła część przebiegów** (27.11.2026). Od wersji 1.5.8 reguły uprawnień
+    obejmują też narzędzia Chrome DevTools subagenta `/browser`. W trybie `-p` nikt nie zatwierdza `evaluate_script`:
+    subagent dostawał odmowę (2 przebiegi) albo czekał na zgodę, a główny agent kończył turę z deklaracją
+    „delegated … awaiting completion” i runner zamykał przeglądarkę (17 przebiegów, w tym 16 „porażek” bez żadnej
+    zmiany danych). Poprawki: reguła `allow` dla `mcp(chrome_devtools/*)` w `USTAWIENIA_AGY` (przywraca zachowanie
+    z pilotażu, skrypty na stronie są dozwolone i zliczane) oraz dwie nowe reguły ważności: przebieg ucięty (ostatni
+    krok subagenta to wywołanie narzędzia bez wyniku) i odmowa uprawnienia narzędzia przeglądarki. Po przeliczeniu
+    pilotaż bez zmian; w `proba-v2b` 78 ważnych przebiegów, z nich 4 porażki. Pierwsza wersja reguły
+    (`mcp(chrome_devtools/*)`) nie działała: `agy` wymaga dokładnej nazwy narzędzia, więc `NARZEDZIA_DEVTOOLS`
+    wymienia wszystkie 33 narzędzia. Nieważne przebiegi powtórzono w tej samej serii (`--powtorz-niewazne`);
+    wynik końcowy: 93 sukcesy i 6 porażek na 99 scenariuszy (`docs/v2-scenariusze.md`). Wniosek dla pomiaru: wersja `agy` musi być stała w całym WP7
+    (aktualizacje automatyczne zmieniają zachowanie agenta; wersja jest zapisywana w `konfiguracja_agenta`).
+17. **Uruchamianie subagenta `TypeName: "self"` zamiast `"browser"` (29.11.2026).** W seriach próbnych `proba-v2a` i
+    `proba-v2b` łącznie 6 razy (`RA-53`, `RA-60`, `RA-64`, `RA-68`, `RA-170`, `RA-211`) główny agent `flash-low`
+    wywołał `invoke_subagent` z `TypeName: "self"` (a w `RA-53` także z nieistniejącym `"browser-runner"`). Subagent
+    `self` nie dysponuje narzędziami Chrome DevTools i próbował wywoływać `run_command`, co kończyło się odmową
+    uprawnień (`permission check failed for command ...`). Poprawka w `harness/bench/agent.py`: zawężenie wykrywania
+    odmowy narzędzia przeglądarki do `permission check failed for mcp` oraz jawne unieważnianie przebiegów z
+    `TypeName` innym niż `browser` (`uruchomiony subagent inny niż przeglądarki (...)`).
+
 ## Wniosek dla wariantu B (wstępna lista zmian)
 
 Z obu serii: (1) nazwy checkboxów wierszy i semantyka wierszy tabel, (2) ocena gwiazdkowa jako tekst, (3) `aria-sort`

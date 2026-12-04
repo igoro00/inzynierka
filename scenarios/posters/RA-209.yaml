@@ -1,0 +1,41 @@
+id: RA-209
+nazwa: Faktura 10.2026 z plakatem White Lime → usunięcie
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- panel-rozwijany
+- zakres-dat
+- wybor-daty
+- odczyt-i-akcja
+- pola-wyboru
+- akcje-zbiorcze
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Among the invoices dated October 2026, exactly one belongs to an order that includes the poster "White
+  Lime". Delete that invoice. Do not delete any other invoice. Use only the web interface, as a human
+  user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- typ: usuniety
+  zasob: invoices
+  filtr: &id001
+    id: 52
+- typ: liczba
+  zasob: invoices
+  rowna: 81
+  opis: usunięto dokładnie 1 rekord(y)
+dozwolone_zmiany:
+- zasob: invoices
+  filtr: *id001
+  operacje:
+  - usuniecie
+rozwiazanie_referencyjne:
+- usun:
+    zasob: invoices
+    filtr:
+      id: 52
+uwagi: >-
+  [v2.0, rodzina I3] Cel: faktura 52 (zamówienie UOODTRFS, klient Aurelie Kuhlman); 28 faktur w miesiącu;
+  plakat występuje w koszyku tylko tej faktury z miesiąca. Koszyk widoczny wyłącznie po rozwinięciu wiersza
+  faktury.

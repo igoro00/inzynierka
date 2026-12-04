@@ -1,0 +1,58 @@
+id: RA-163
+nazwa: Plakaty kategorii beard sprzedane w ponad 25 egz. → cena 54.90
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie-wielokryterialne
+- pole-liczbowe
+- formularz-z-zakladkami
+- wiele-edycji
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  In the "beard" category, set the price of every poster that has sold more than 25 copies to 54.90. Do
+  not change any other poster. Use only the web interface, as a human user would; do not run scripts that
+  read or modify the application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id:
+      jeden_z:
+      - 12
+      - 14
+      - 16
+      - 18
+  liczba: 4
+  oczekiwane: &id002
+    price: 54.9
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - price
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 12
+    pola: *id002
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 14
+    pola: *id002
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 16
+    pola: *id002
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 18
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P3] Cele: [('Handlebar Moustache', 27), ('Sailor Man', 32), ('Terminal Black', 27), ('Yeard
+  Phone', 29)]; sprzedaż nie jest widoczna na kafelkach; pozostałe plakaty kategorii mają sprzedaż ≤ 25.

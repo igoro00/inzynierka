@@ -1,0 +1,39 @@
+id: RA-139
+nazwa: Dostarczone zamówienia 10.2026 do stanu AZ → zwrot
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- komorki-zlozone
+- zakladki-listy
+- wnioskowanie
+- zakres-dat
+- wybor-daty
+- przelacznik
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Mark as returned every delivered order placed in October 2026 that was shipped to an address in the
+  US state with the postal abbreviation "AZ". Leave all other orders unchanged. Use only the web interface,
+  as a human user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: orders
+  zbior: s0
+  filtr: &id001
+    id: 116
+  liczba: 1
+  oczekiwane: &id002
+    returned: true
+dozwolone_zmiany:
+- zasob: orders
+  filtr: *id001
+  pola:
+  - returned
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: orders
+    filtr:
+      id: 116
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina A1] Cele: ['VZHLYWVP']; 14 dostarczonych zamówień w miesiącu. Stan tylko w komórce adresu.

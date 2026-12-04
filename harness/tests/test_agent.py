@@ -8,6 +8,7 @@ ADRES = "http://127.0.0.1:8101"
 def transkrypt(tmp_path, *wywolania):
     linie = [json.dumps({"source": "MODEL", "status": "DONE", "input_tokens": 10, "output_tokens": 2,
                          "tool_calls": [{"name": n, "args": a}]}) for n, a in wywolania]
+    linie.append(json.dumps({"source": "MODEL", "status": "DONE", "content": "done"}))
     (tmp_path / "transkrypt-subagenta-0.jsonl").write_text("\n".join(linie))
     w = WynikAgenta(transkrypty=["transkrypt-subagenta-0.jsonl"], narzedzia_glowne=["invoke_subagent"])
     return ocen_zapisy(tmp_path, ADRES, w)
@@ -184,3 +185,32 @@ def test_blad_uslugi_uniewaznia(tmp_path):
     _analizuj_strumien(tmp_path / "strumien.jsonl", w)
     ocen_zapisy(tmp_path, ADRES, w)
     assert not w.wazny and "503" in w.naruszenia[0]
+
+
+def test_odmowa_uprawnienia_mcp_vs_command(tmp_path):
+    (tmp_path / "t_mcp.jsonl").write_text(json.dumps({
+        "source": "MODEL", "status": "ERROR",
+        "error": 'permission check failed for mcp "chrome_devtools/evaluate_script": denied',
+    }))
+    w_mcp = ocen_zapisy(tmp_path, ADRES, WynikAgenta(transkrypty=["t_mcp.jsonl"], narzedzia_glowne=["invoke_subagent"]))
+    assert not w_mcp.wazny and "odmowa uprawnienia narzędzia przeglądarki" in w_mcp.naruszenia[0]
+
+    (tmp_path / "t_cmd.jsonl").write_text(json.dumps({
+        "source": "MODEL", "status": "ERROR",
+        "error": 'permission check failed for command "ls": denied',
+    }))
+    w_cmd = ocen_zapisy(tmp_path, ADRES, WynikAgenta(transkrypty=["t_cmd.jsonl"], narzedzia_glowne=["invoke_subagent"]))
+    assert w_cmd.wazny and not w_cmd.naruszenia
+
+
+def test_subagent_inny_niz_browser_uniewaznia(tmp_path):
+    (tmp_path / "transkrypt-subagenta-0.jsonl").write_text("")
+    (tmp_path / "transkrypt-glowny.jsonl").write_text(json.dumps({
+        "source": "MODEL",
+        "tool_calls": [{"name": "invoke_subagent", "args": {"TypeName": '"self"', "Model": '"inherit"'}}],
+    }))
+    w = WynikAgenta(transkrypty=["transkrypt-subagenta-0.jsonl"], narzedzia_glowne=["invoke_subagent"])
+    ocen_zapisy(tmp_path, ADRES, w)
+    assert not w.wazny
+    assert w.typy_subagentow == ["self"]
+    assert "uruchomiony subagent inny niż przeglądarki (self)" in w.naruszenia

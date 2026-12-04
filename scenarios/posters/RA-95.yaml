@@ -1,0 +1,41 @@
+id: RA-95
+nazwa: Faktura 03.2026 (najniższa kwota) → segment Collector
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- zakres-dat
+- wybor-daty
+- sortowanie
+- odczyt-i-akcja
+- wybor-wielokrotny
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  Find the invoice with the lowest total issued in March 2026. Add the customer this invoice was issued
+  to to the "Collector" segment, keeping their existing segments. Use only the web interface, as a human
+  user would; do not run scripts that read or modify the application's data directly.
+warunki:
+- zasob: customers
+  zbior: s0
+  filtr: &id001
+    id: 6
+  liczba: 1
+  oczekiwane: &id002
+    groups:
+    - collector
+    - reviewer
+dozwolone_zmiany:
+- zasob: customers
+  filtr: *id001
+  pola:
+  - groups
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: customers
+    filtr:
+      id: 6
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina I1] Faktura 28 (total 147.48), zamówienie N53MN8G9, klient Stan Flatley; 5 faktur w miesiącu;
+  kwoty bez symbolu waluty.

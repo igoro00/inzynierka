@@ -1,0 +1,38 @@
+id: RA-108
+nazwa: Najszerszy plakat kategorii travel → cena
+aplikacja: posters-galore
+poziom: 3
+stan_poczatkowy: dane-01
+czynniki:
+- filtrowanie
+- wnioskowanie
+- pole-liczbowe
+- formularz-z-zakladkami
+- zapis-z-cofnieciem
+polecenie: >-
+  Open the admin panel at {adres} (if a login form appears, sign in with username demo and password demo).
+  In the "travel" category, find the widest poster and set its price to 32.92. Do not change any other
+  poster. Use only the web interface, as a human user would; do not run scripts that read or modify the
+  application's data directly.
+warunki:
+- zasob: products
+  zbior: s0
+  filtr: &id001
+    id: 113
+  liczba: 1
+  oczekiwane: &id002
+    price: 32.92
+dozwolone_zmiany:
+- zasob: products
+  filtr: *id001
+  pola:
+  - price
+rozwiazanie_referencyjne:
+- aktualizuj:
+    zasob: products
+    filtr:
+      id: 113
+    pola: *id002
+uwagi: >-
+  [v2.0, rodzina P2] Cel: plakat 113 (Mysterious Cloud), szerokość 38.77; brak sortowania po szerokości
+  — odczyt z podpisów kafelków lub formularzy.
