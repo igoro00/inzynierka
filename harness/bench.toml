@@ -19,7 +19,7 @@ opis = "przyjazny agentom"
 agy = "agy"
 chrome = "google-chrome-stable"
 okno = [1440, 900]
-modele = ["gemini-4-argon-high", "gemini-3.8-flash-low"]
+modele = ["gemini-4-neon-high", "gemini-4-hydrogen-low"]   # od 4.12.2026 (argon-high i 3.8-flash-low wycofane 30.11.2026)
 # Pola zmieniane automatycznie przez aplikację przy każdym zapisie (nie są skutkiem ubocznym).
 # Uzupełniane empirycznie (zob. tests/test_ui_roundtrip.md).
 [weryfikacja.pola_ignorowane]
