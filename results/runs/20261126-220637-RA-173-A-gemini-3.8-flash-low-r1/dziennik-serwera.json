@@ -1,0 +1,65 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T22:07:47.293Z",
+  "method": "PUT",
+  "path": "/products/96",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 96,
+   "category_id": 11,
+   "reference": "Alone Jogger",
+   "width": 21.71,
+   "height": 18.22,
+   "price": 19.96,
+   "thumbnail": "https://marmelab.com/posters/sports-7.jpeg",
+   "image": "https://marmelab.com/posters/sports-7.jpeg",
+   "description": "Alienus torqueo carcer ipsam fugit sint. Cribro vereor thema campana qui cur. Defaeco quas vespillo abstergo vetus stabilis.",
+   "stock": 135,
+   "sales": 35
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-26T22:08:14.871Z",
+  "method": "PUT",
+  "path": "/products/98",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 98,
+   "category_id": 11,
+   "reference": "Mud Hug",
+   "width": 35.73,
+   "height": 31.21,
+   "price": 61.58,
+   "thumbnail": "https://marmelab.com/posters/sports-9.jpeg",
+   "image": "https://marmelab.com/posters/sports-9.jpeg",
+   "description": "Tenus voro rem accusantium cupiditas. Derideo vinum adhaero tempora. Absque repudiandae ad ventito.",
+   "stock": 42,
+   "sales": 26
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-26T22:08:48.692Z",
+  "method": "PUT",
+  "path": "/products/91",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 91,
+   "category_id": 11,
+   "reference": "Wall Skate",
+   "width": 21.44,
+   "height": 11.5,
+   "price": 15.32,
+   "thumbnail": "https://marmelab.com/posters/sports-2.jpeg",
+   "image": "https://marmelab.com/posters/sports-2.jpeg",
+   "description": "Usus sonitus accendo tersus conitor theologus. Thymbra tabella rem arca. Tero velut nisi quibusdam canto derideo adiuvo totam beatae.",
+   "stock": 128,
+   "sales": 15
+  }
+ }
+]

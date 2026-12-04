@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis składa się wyłącznie z nowego tekstu",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Perfect\\ for\\ living\\ rooms\\ and\\ studios\\.\\ Printed\\ and\\ shipped\\ within\\ two\\ days\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 85,
+     "description": "<p>Perfect for living rooms and studios. Printed and shipped within two days.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 85,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Comedo uxor saepe solum subnecto voluptatum suffoco aeternus colligo sopor. Toties commodi uterque abeo vulgivagus vulpes. Demoror debitis admoveo surculus dolorum currus.",
+   "po": "<p>Perfect for living rooms and studios. Printed and shipped within two days.</p>",
+   "dozwolona": true
+  }
+ ]
+}

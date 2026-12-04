@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "categories[{'name': 'tech'}] ma {'name': 'technology'}",
+   "sukces": true,
+   "oczekiwane": {
+    "name": "technology"
+   },
+   "rzeczywiste": [
+    {
+     "id": 10,
+     "name": "technology"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "categories",
+   "id": 10,
+   "rodzaj": "zmiana",
+   "pole": "name",
+   "przed": "tech",
+   "po": "technology",
+   "dozwolona": true
+  }
+ ]
+}

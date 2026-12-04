@@ -1,0 +1,31 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:12:53.796Z",
+  "method": "PUT",
+  "path": "/customers/34",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 34,
+   "first_name": "Ford",
+   "last_name": "Willms",
+   "email": "Ford.Willms98@gmail.com",
+   "address": null,
+   "zipcode": null,
+   "city": null,
+   "stateAbbr": null,
+   "birthday": null,
+   "first_seen": "2023-04-27T22:12:53.487Z",
+   "last_seen": "2023-11-21T11:28:31.729Z",
+   "has_ordered": false,
+   "latest_purchase": null,
+   "has_newsletter": false,
+   "groups": [
+    "regular"
+   ],
+   "nb_orders": 0,
+   "total_spent": 0
+  }
+ }
+]

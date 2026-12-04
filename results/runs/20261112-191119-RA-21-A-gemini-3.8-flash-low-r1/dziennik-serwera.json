@@ -1,0 +1,32 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-12T19:13:29.386Z",
+  "method": "PUT",
+  "path": "/customers/838",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 838,
+   "first_name": "Floy",
+   "last_name": "Fay",
+   "email": "Floy_Fay68@yahoo.com",
+   "address": "430 Ward Avenue",
+   "zipcode": "80259",
+   "city": "Grand Rapids",
+   "stateAbbr": "VA",
+   "avatar": "https://marmelab.com/posters/avatar-216.jpeg",
+   "birthday": "2026-10-11T12:57:40.474Z",
+   "first_seen": "2026-09-29T18:09:41.344Z",
+   "last_seen": "2026-10-31T04:42:35.657Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-28T02:01:29.443Z",
+   "has_newsletter": true,
+   "groups": [
+    "collector"
+   ],
+   "nb_orders": 8,
+   "total_spent": 984.28
+  }
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 1,
+ "warunki": [
+  {
+   "opis": "usunięto invoices[{'id': 46}]",
+   "sukces": false,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 1,
+    "pozostale_id": [
+     46
+    ]
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 1 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 81,
+   "rzeczywiste": 81
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "invoices",
+   "id": 45,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 45,
+    "date": "2026-07-28T14:34:33.361Z",
+    "order_id": 152,
+    "customer_id": 627,
+    "total_ex_taxes": 20.68,
+    "delivery_fees": 3.48,
+    "tax_rate": 0.2,
+    "taxes": 4.83,
+    "total": 28.99
+   },
+   "po": null,
+   "dozwolona": false
+  }
+ ]
+}

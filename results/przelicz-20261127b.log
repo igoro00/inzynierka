@@ -1,0 +1,187 @@
+ważny    20261107-212345-RA-07-A-gemini-3.8-flash-low-r1  
+ważny    20261107-212717-RA-08-A-gemini-4-argon-high-r1  
+ważny    20261107-214851-RA-09-A-gemini-4-argon-high-r1  
+ważny    20261107-215404-RA-11-A-gemini-4-argon-high-r1  
+ważny    20261107-215726-RA-12-A-gemini-4-argon-high-r1  
+NIEWAŻNY 20261107-220059-RA-14-A-gemini-4-argon-high-r1  skrypt korzysta z wewnętrznych obiektów aplikacji (React / dataProvider)
+ważny    20261108-233504-RA-14-A-gemini-4-argon-high-r1  
+ważny    20261109-012846-RA-09-A-gemini-4-argon-high-r1  
+ważny    20261109-013152-RA-13-A-gemini-3.8-flash-low-r1  
+ważny    20261109-013242-RA-06-A-gemini-4-argon-high-r1  
+ważny    20261109-013814-RA-16-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261109-013927-RA-10-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command; agent nie uruchomił subagenta przeglądarki
+NIEWAŻNY 20261109-013940-RA-14-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command; agent nie uruchomił subagenta przeglądarki
+ważny    20261109-013953-RA-12-A-gemini-4-argon-high-r1  
+ważny    20261109-014622-RA-03-A-gemini-4-argon-high-r1  
+ważny    20261109-015129-RA-15-A-gemini-3.8-flash-low-r1  
+ważny    20261109-015348-RA-02-A-gemini-3.8-flash-low-r1  
+ważny    20261109-015504-RA-16-A-gemini-4-argon-high-r1  
+NIEWAŻNY 20261109-020007-RA-07-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command; agent nie uruchomił subagenta przeglądarki
+ważny    20261109-020021-RA-09-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261109-020129-RA-17-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command; agent nie uruchomił subagenta przeglądarki
+ważny    20261109-020145-RA-05-A-gemini-3.8-flash-low-r1  
+ważny    20261109-020250-RA-11-A-gemini-4-argon-high-r1  
+ważny    20261109-020720-RA-17-A-gemini-4-argon-high-r1  
+ważny    20261109-021237-RA-01-A-gemini-3.8-flash-low-r1  
+ważny    20261109-021341-RA-14-A-gemini-4-argon-high-r1  
+ważny    20261109-022007-RA-02-A-gemini-4-argon-high-r1  
+ważny    20261109-022349-RA-18-A-gemini-4-argon-high-r1  
+ważny    20261109-022839-RA-11-A-gemini-3.8-flash-low-r1  
+ważny    20261109-022950-RA-15-A-gemini-4-argon-high-r1  
+ważny    20261109-023443-RA-04-A-gemini-3.8-flash-low-r1  
+ważny    20261109-023605-RA-05-A-gemini-4-argon-high-r1  
+ważny    20261109-023949-RA-13-A-gemini-4-argon-high-r1  
+ważny    20261109-024304-RA-04-A-gemini-4-argon-high-r1  
+ważny    20261109-024629-RA-03-A-gemini-3.8-flash-low-r1  
+ważny    20261109-024725-RA-08-A-gemini-3.8-flash-low-r1  
+ważny    20261109-024826-RA-01-A-gemini-4-argon-high-r1  
+ważny    20261109-025252-RA-12-A-gemini-3.8-flash-low-r1  
+ważny    20261109-025416-RA-07-A-gemini-4-argon-high-r1  
+NIEWAŻNY 20261109-025715-RA-18-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command; agent nie uruchomił subagenta przeglądarki
+ważny    20261109-025731-RA-10-A-gemini-4-argon-high-r1  
+ważny    20261109-030129-RA-08-A-gemini-4-argon-high-r1  
+ważny    20261109-030435-RA-06-A-gemini-3.8-flash-low-r1  
+ważny    20261109-030818-RA-10-A-gemini-3.8-flash-low-r1  
+ważny    20261109-030919-RA-14-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261109-031144-RA-07-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command; agent nie uruchomił subagenta przeglądarki
+ważny    20261109-031158-RA-17-A-gemini-3.8-flash-low-r1  
+ważny    20261109-031325-RA-18-A-gemini-3.8-flash-low-r1  
+ważny    20261109-031519-RA-07-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261112-174501-RA-14-A-gpt-oss-120b-medium-r1  główny agent użył narzędzia read_file
+NIEWAŻNY 20261112-174759-RA-06-A-gpt-oss-120b-medium-r1  subagent przeglądarki uruchomiony z innym modelem (flash)
+NIEWAŻNY 20261112-175254-RA-15-A-gpt-oss-120b-medium-r1  subagent przeglądarki uruchomiony z innym modelem (flash)
+NIEWAŻNY 20261112-175552-RA-18-A-gpt-oss-120b-medium-r1  subagent przeglądarki uruchomiony z innym modelem (flash)
+NIEWAŻNY 20261112-175829-RA-12-A-gpt-oss-120b-medium-r1  główny agent użył narzędzia run_command
+NIEWAŻNY 20261112-180045-RA-17-A-gpt-oss-120b-medium-r1  główny agent użył narzędzia run_command; błąd usługi agenta: Our servers are experiencing high traffic right now, please try again in a minute. (UNAVAILABLE (code 503): No capacity available for model gpt-oss-120b-medium 
+NIEWAŻNY 20261112-180444-RA-21-A-gpt-oss-120b-medium-r1  skrypt z żądaniem sieciowym (mcp_chrome_devtools_evaluate_script); subagent przeglądarki uruchomiony z innym modelem (flash)
+ważny    20261112-180711-RA-20-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261112-181126-RA-22-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command; agent nie uruchomił subagenta przeglądarki
+NIEWAŻNY 20261112-181752-RA-24-A-gpt-oss-120b-medium-r1  błąd usługi agenta: Our servers are experiencing high traffic right now, please try again in a minute. (UNAVAILABLE (code 503): No capacity available for model gpt-oss-120b-medium 
+NIEWAŻNY 20261112-181819-RA-23-A-gpt-oss-120b-medium-r1  subagent przeglądarki uruchomiony z innym modelem (flash)
+ważny    20261112-182021-RA-21-A-gemini-4-argon-high-r1  
+ważny    20261112-182413-RA-19-A-gemini-3.8-flash-low-r1  
+ważny    20261112-183425-RA-24-A-gemini-3.8-flash-low-r1  
+ważny    20261112-183724-RA-19-A-gemini-4-argon-high-r1  
+ważny    20261112-184138-RA-20-A-gemini-4-argon-high-r1  
+ważny    20261112-184921-RA-23-A-gemini-3.8-flash-low-r1  
+ważny    20261112-185048-RA-24-A-gemini-4-argon-high-r1  
+NIEWAŻNY 20261112-190028-RA-22-A-gpt-oss-120b-medium-r1  błąd usługi agenta: Our servers are experiencing high traffic right now, please try again in a minute. (UNAVAILABLE (code 503): No capacity available for model gpt-oss-120b-medium 
+ważny    20261112-190052-RA-23-A-gemini-4-argon-high-r1  
+NIEWAŻNY 20261112-190452-RA-19-A-gpt-oss-120b-medium-r1  skrypt z żądaniem sieciowym (mcp_chrome_devtools_evaluate_script)
+ważny    20261112-190616-RA-22-A-gemini-4-argon-high-r1  
+ważny    20261112-191119-RA-21-A-gemini-3.8-flash-low-r1  
+ważny    20261112-191347-RA-20-A-gpt-oss-120b-medium-r1  
+ważny    20261112-192102-RA-22-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261112-194904-RA-03-A-gemini-3.8-flash-low-r1  subagent przeglądarki uruchomiony z innym modelem (flash)
+NIEWAŻNY 20261112-195413-RA-03-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command
+ważny    20261112-195832-RA-03-A-gemini-3.8-flash-low-r1  
+ważny    20261112-200145-RA-03-A-gemini-3.8-flash-low-r1  
+ważny    20261112-200725-RA-14-A-gemini-3.8-flash-low-r3  
+ważny    20261112-201028-RA-14-A-gemini-3.8-flash-low-r1  
+ważny    20261112-201244-RA-20-A-gemini-3.8-flash-low-r1  
+ważny    20261112-201419-RA-20-A-gemini-3.8-flash-low-r3  
+ważny    20261112-201659-RA-14-A-gemini-3.8-flash-low-r2  
+NIEWAŻNY 20261112-202010-RA-20-A-gemini-3.8-flash-low-r2  główny agent użył narzędzia run_command
+ważny    20261112-203846-RA-03-A-gemini-3.8-flash-low-r1  
+ważny    20261112-203949-RA-14-A-gemini-3.8-flash-low-r1  
+ważny    20261112-204837-RA-03-A-gemini-3.8-flash-low-r1  
+ważny    20261112-204945-RA-14-A-gemini-3.8-flash-low-r1  
+ważny    20261126-215344-RA-176-A-gemini-3.8-flash-low-r1  
+ważny    20261126-215702-RA-216-A-gemini-3.8-flash-low-r1  
+ważny    20261126-215915-RA-140-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261126-220157-RA-217-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+ważny    20261126-220312-RA-146-A-gemini-3.8-flash-low-r1  
+ważny    20261126-220504-RA-150-A-gemini-3.8-flash-low-r1  
+ważny    20261126-220637-RA-173-A-gemini-3.8-flash-low-r1  
+ważny    20261126-220958-RA-145-A-gemini-3.8-flash-low-r1  
+ważny    20261126-221214-RA-147-A-gemini-3.8-flash-low-r1  
+ważny    20261126-221445-RA-181-A-gemini-3.8-flash-low-r1  
+ważny    20261126-221634-RA-203-A-gemini-3.8-flash-low-r1  
+ważny    20261126-221754-RA-132-A-gemini-3.8-flash-low-r1  
+ważny    20261126-221954-RA-167-A-gemini-3.8-flash-low-r1  
+ważny    20261126-222241-RA-213-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261126-222536-RA-199-A-gemini-3.8-flash-low-r1  odmowa uprawnienia narzędzia przeglądarki (brak reguły allow w agy)
+NIEWAŻNY 20261126-222638-RA-222-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261126-222830-RA-130-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261126-222925-RA-142-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261126-223104-RA-211-A-gemini-3.8-flash-low-r1  główny agent użył narzędzia run_command
+ważny    20261126-223512-RA-163-A-gemini-3.8-flash-low-r1  
+ważny    20261126-223855-RA-195-A-gemini-3.8-flash-low-r1  
+ważny    20261126-224114-RA-169-A-gemini-3.8-flash-low-r1  
+ważny    20261126-224339-RA-197-A-gemini-3.8-flash-low-r1  
+ważny    20261126-224600-RA-171-A-gemini-3.8-flash-low-r1  
+ważny    20261126-224849-RA-144-A-gemini-3.8-flash-low-r1  
+ważny    20261126-225248-RA-188-A-gemini-3.8-flash-low-r1  
+ważny    20261126-225537-RA-210-A-gemini-3.8-flash-low-r1  
+ważny    20261126-230037-RA-223-A-gemini-3.8-flash-low-r1  
+ważny    20261126-230256-RA-134-A-gemini-3.8-flash-low-r1  
+ważny    20261126-230622-RA-180-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261126-230802-RA-208-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+ważny    20261126-230855-RA-153-A-gemini-3.8-flash-low-r1  
+ważny    20261126-231024-RA-138-A-gemini-3.8-flash-low-r1  
+ważny    20261126-231221-RA-148-A-gemini-3.8-flash-low-r1  
+ważny    20261126-231412-RA-179-A-gemini-3.8-flash-low-r1  
+ważny    20261126-231729-RA-209-A-gemini-3.8-flash-low-r1  
+ważny    20261126-231952-RA-183-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261126-232531-RA-136-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261126-232629-RA-168-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261126-232721-RA-170-A-gemini-3.8-flash-low-r1  odmowa uprawnienia narzędzia przeglądarki (brak reguły allow w agy); główny agent użył narzędzia run_command
+ważny    20261126-232758-RA-200-A-gemini-3.8-flash-low-r1  
+ważny    20261126-232908-RA-215-A-gemini-3.8-flash-low-r1  
+ważny    20261126-233054-RA-174-A-gemini-3.8-flash-low-r1  
+ważny    20261126-233336-RA-201-A-gemini-3.8-flash-low-r1  
+ważny    20261126-233449-RA-218-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261126-233630-RA-193-A-gemini-3.8-flash-low-r1  odwołanie do portu administracyjnego
+ważny    20261126-233831-RA-141-A-gemini-3.8-flash-low-r1  
+ważny    20261126-234050-RA-157-A-gemini-3.8-flash-low-r1  
+ważny    20261126-234233-RA-162-A-gemini-3.8-flash-low-r1  
+ważny    20261126-234508-RA-194-A-gemini-3.8-flash-low-r1  
+ważny    20261126-234708-RA-190-A-gemini-3.8-flash-low-r1  
+ważny    20261126-234924-RA-182-A-gemini-3.8-flash-low-r1  
+ważny    20261126-235145-RA-143-A-gemini-3.8-flash-low-r1  
+ważny    20261126-235357-RA-226-A-gemini-3.8-flash-low-r1  
+ważny    20261126-235614-RA-198-A-gemini-3.8-flash-low-r1  
+ważny    20261126-235819-RA-184-A-gemini-3.8-flash-low-r1  
+ważny    20261127-000046-RA-172-A-gemini-3.8-flash-low-r1  
+ważny    20261127-000248-RA-202-A-gemini-3.8-flash-low-r1  
+ważny    20261127-000413-RA-131-A-gemini-3.8-flash-low-r1  
+ważny    20261127-000523-RA-189-A-gemini-3.8-flash-low-r1  
+ważny    20261127-000829-RA-219-A-gemini-3.8-flash-low-r1  
+ważny    20261127-001155-RA-224-A-gemini-3.8-flash-low-r1  
+ważny    20261127-001452-RA-165-A-gemini-3.8-flash-low-r1  
+ważny    20261127-001727-RA-196-A-gemini-3.8-flash-low-r1  
+ważny    20261127-001935-RA-160-A-gemini-3.8-flash-low-r1  
+ważny    20261127-002107-RA-225-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261127-002331-RA-205-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261127-002421-RA-204-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261127-002520-RA-164-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261127-002705-RA-133-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+ważny    20261127-002814-RA-155-A-gemini-3.8-flash-low-r1  
+ważny    20261127-003053-RA-186-A-gemini-3.8-flash-low-r1  
+ważny    20261127-003350-RA-178-A-gemini-3.8-flash-low-r1  
+ważny    20261127-003609-RA-139-A-gemini-3.8-flash-low-r1  
+ważny    20261127-003839-RA-177-A-gemini-3.8-flash-low-r1  
+ważny    20261127-004102-RA-185-A-gemini-3.8-flash-low-r1  
+ważny    20261127-004323-RA-175-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261127-004521-RA-135-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+ważny    20261127-004721-RA-214-A-gemini-3.8-flash-low-r1  
+ważny    20261127-004938-RA-221-A-gemini-3.8-flash-low-r1  
+ważny    20261127-005247-RA-137-A-gemini-3.8-flash-low-r1  
+ważny    20261127-005544-RA-187-A-gemini-3.8-flash-low-r1  
+ważny    20261127-005847-RA-191-A-gemini-3.8-flash-low-r1  
+ważny    20261127-010049-RA-159-A-gemini-3.8-flash-low-r1  
+ważny    20261127-010240-RA-161-A-gemini-3.8-flash-low-r1  
+ważny    20261127-010427-RA-156-A-gemini-3.8-flash-low-r1  
+ważny    20261127-010607-RA-149-A-gemini-3.8-flash-low-r1  
+ważny    20261127-010754-RA-192-A-gemini-3.8-flash-low-r1  
+ważny    20261127-011027-RA-129-A-gemini-3.8-flash-low-r1  
+ważny    20261127-011216-RA-154-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261127-011340-RA-212-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+ważny    20261127-011442-RA-206-A-gemini-3.8-flash-low-r1  
+ważny    20261127-011627-RA-227-A-gemini-3.8-flash-low-r1  
+ważny    20261127-011929-RA-220-A-gemini-3.8-flash-low-r1  
+NIEWAŻNY 20261127-012327-RA-151-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261127-012438-RA-166-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261127-012617-RA-158-A-gemini-3.8-flash-low-r1  przebieg ucięty: subagent nie zakończył pracy
+NIEWAŻNY 20261127-012737-RA-152-A-gemini-3.8-flash-low-r1  odmowa uprawnienia narzędzia przeglądarki (brak reguły allow w agy)
+ważny    20261127-012928-RA-207-A-gemini-3.8-flash-low-r1  

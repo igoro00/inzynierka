@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T22:11:56.068Z",
+  "method": "PUT",
+  "path": "/orders/486",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 486,
+   "reference": "WMF0ASKL",
+   "date": "2026-07-01T20:47:24.219Z",
+   "customer_id": 189,
+   "basket": [
+    {
+     "product_id": 64,
+     "quantity": 5
+    }
+   ],
+   "total_ex_taxes": 191.14999999999998,
+   "delivery_fees": 7.73,
+   "tax_rate": 0.12,
+   "taxes": 23.87,
+   "total": 222.75,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

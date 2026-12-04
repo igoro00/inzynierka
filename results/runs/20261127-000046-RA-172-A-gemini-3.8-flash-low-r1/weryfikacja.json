@@ -1,0 +1,44 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'id': {'jeden_z': [103, 109]}}] ma {'category_id': 11}",
+   "sukces": true,
+   "oczekiwane": {
+    "category_id": 11
+   },
+   "rzeczywiste": [
+    {
+     "id": 103,
+     "category_id": 11
+    },
+    {
+     "id": 109,
+     "category_id": 11
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 103,
+   "rodzaj": "zmiana",
+   "pole": "category_id",
+   "przed": 10,
+   "po": 11,
+   "dozwolona": true
+  },
+  {
+   "zasob": "products",
+   "id": 109,
+   "rodzaj": "zmiana",
+   "pole": "category_id",
+   "przed": 10,
+   "po": 11,
+   "dozwolona": true
+  }
+ ]
+}

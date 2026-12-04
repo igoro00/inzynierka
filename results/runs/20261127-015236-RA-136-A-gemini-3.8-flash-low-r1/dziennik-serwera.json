@@ -1,0 +1,49 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:54:39.656Z",
+  "method": "PUT",
+  "path": "/orders/222",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 222,
+   "reference": "O3DB3DO5",
+   "date": "2026-03-02T15:35:38.038Z",
+   "customer_id": 517,
+   "basket": [
+    {
+     "product_id": 105,
+     "quantity": 1
+    },
+    {
+     "product_id": 89,
+     "quantity": 1
+    },
+    {
+     "product_id": 116,
+     "quantity": 1
+    },
+    {
+     "product_id": 49,
+     "quantity": 3
+    },
+    {
+     "product_id": 13,
+     "quantity": 3
+    },
+    {
+     "product_id": 117,
+     "quantity": 5
+    }
+   ],
+   "total_ex_taxes": 282.47,
+   "delivery_fees": 3.41,
+   "tax_rate": 0.2,
+   "taxes": 57.18,
+   "total": 343.06,
+   "status": "ordered",
+   "returned": false
+  }
+ }
+]

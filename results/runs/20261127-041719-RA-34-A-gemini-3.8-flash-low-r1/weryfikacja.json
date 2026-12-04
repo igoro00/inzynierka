@@ -1,0 +1,60 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto reviews[{'id': {'jeden_z': [0, 40]}}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 2,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 2 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 303,
+   "rzeczywiste": 303
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 0,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 0,
+    "date": "2026-10-27T04:00:24.671Z",
+    "status": "accepted",
+    "order_id": 0,
+    "product_id": 16,
+    "customer_id": 184,
+    "rating": 1,
+    "comment": "Fugiat cursus sulum complectus libero esse cattus vomica angustus. Saepe corroboro exercitationem. Minima tempore coadunatio vulticulus crinis soluta adfectus deludo.\n \rDenuncio crux quasi virtus. Debitis autem stillicidium adiuvo. Conscendo fugiat quibusdam. Summa peior denique paens vorago cilicium assumenda odit.\n \rTendo fugiat apto trado degusto spoliatio cotidie tantillus usque damnatio. Vis clamo labore calamitas careo ciminatio cuius vito tubineus animus.\n \rCelebrer ustilo sortitus tripudio volo cotidie totidem. Avaritia thema cenaculum ademptio. Ademptio annus coerceo. Adfero ago depraedor carbo adduco praesentium spero reprehenderit et usitas. Dignissimos aggredior solitudo tero cupio aiunt.\n \rAbutor eligendi voluptates. Bestia tam omnis averto pectus verecundia fugiat maxime aestus sapiente. Tergum suffragium usque vinculum appositus vomer conatus decimus id. Curis contigo umbra benigne supplanto theca."
+   },
+   "po": null,
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 40,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 40,
+    "date": "2026-10-13T02:09:59.251Z",
+    "status": "accepted",
+    "order_id": 73,
+    "product_id": 17,
+    "customer_id": 184,
+    "rating": 1,
+    "comment": "Viriliter pel amita collum usus creator venio. Vero copia cerno bos. Commemoro aptus exercitationem varietas. Minima ab aliquam enim theca dicta cognatus annus tristis.\n \rCibo averto damno veritatis defungo copia circumvenio admoveo defetiscor. Deleniti repellat delinquo quam capillus.\n \rConqueror comparo adopto aeger. Ubi aperio demitto altus contabesco charisma suffragium. Varietas solio abduco somnus."
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+/browser Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). Find the invoice with the highest total issued in July 2026. Subscribe the customer this invoice was issued to to the newsletter. Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.

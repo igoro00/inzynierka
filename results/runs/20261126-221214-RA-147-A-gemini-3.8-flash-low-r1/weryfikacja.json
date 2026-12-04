@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Ait\\ ara\\ ducimus\\ dolore\\.\\ Modi\\ templum\\ ves.*Printed\\ on\\ archival\\ matte\\ paper\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 4,
+     "description": "<p>Ait ara ducimus dolore. Modi templum vesco acquiro celer collum adicio celo magnam crinis. Decretum adaugeo coadunatio sordeo timor verto tardus veritatis delicate. Printed on archival matte paper.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 4,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Ait ara ducimus dolore. Modi templum vesco acquiro celer collum adicio celo magnam crinis. Decretum adaugeo coadunatio sordeo timor verto tardus veritatis delicate.",
+   "po": "<p>Ait ara ducimus dolore. Modi templum vesco acquiro celer collum adicio celo magnam crinis. Decretum adaugeo coadunatio sordeo timor verto tardus veritatis delicate. Printed on archival matte paper.</p>",
+   "dozwolona": true
+  }
+ ]
+}

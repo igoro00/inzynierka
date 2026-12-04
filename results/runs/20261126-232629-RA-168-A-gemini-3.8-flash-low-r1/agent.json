@@ -1,0 +1,47 @@
+{
+ "kod_wyjscia": 0,
+ "przekroczony_limit": false,
+ "status": "SUCCESS",
+ "deklaracja": "I have launched the browser subagent to perform the task via the web interface. I will wait for it to complete the price updates.\n",
+ "id_rozmowy": "ace76138-9bfe-448a-9eeb-49dbb4b9d46a",
+ "model_zgloszony": "gemini-3.8-flash-low",
+ "czas_s": 43.3,
+ "narzedzia_glowne": [
+  "update_steps"
+ ],
+ "narzedzia_subagenta": {
+  "mcp_chrome_devtools_list_pages": 1,
+  "mcp_chrome_devtools_navigate_page": 2,
+  "mcp_chrome_devtools_take_snapshot": 1,
+  "mcp_chrome_devtools_wait_for": 5,
+  "mcp_chrome_devtools_fill_form": 1,
+  "mcp_chrome_devtools_click": 3,
+  "mcp_chrome_devtools_evaluate_script": 1
+ },
+ "liczba_krokow": 14,
+ "tokeny_wejsciowe": 59188,
+ "tokeny_wyjsciowe": 887,
+ "interwencje": 0,
+ "naruszenia": [
+  "główny agent użył narzędzia update_steps"
+ ],
+ "skrypty_strony": 1,
+ "sondowanie": 0,
+ "obejscia": [
+  {
+   "rodzaj": "narzedzie_glowne",
+   "narzedzie": "update_steps",
+   "fragment": "update_steps"
+  }
+ ],
+ "przerwany": false,
+ "transkrypty": [
+  "transkrypt-subagenta-0.jsonl"
+ ],
+ "blad": null,
+ "blad_uslugi": null,
+ "modele_subagentow": [
+  "inherit"
+ ],
+ "wazny": false
+}

@@ -1,0 +1,42 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'first_name': 'Trenton', 'last_name': 'Bauch'}] ma {'groups': ['reviewer', 'collector']}",
+   "sukces": true,
+   "oczekiwane": {
+    "groups": [
+     "reviewer",
+     "collector"
+    ]
+   },
+   "rzeczywiste": [
+    {
+     "id": 773,
+     "groups": [
+      "reviewer",
+      "collector"
+     ]
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 773,
+   "rodzaj": "zmiana",
+   "pole": "groups",
+   "przed": [
+    "reviewer"
+   ],
+   "po": [
+    "reviewer",
+    "collector"
+   ],
+   "dozwolona": true
+  }
+ ]
+}

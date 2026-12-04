@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'id': 25}] ma {'price': 30.94}",
+   "sukces": true,
+   "oczekiwane": {
+    "price": 30.94
+   },
+   "rzeczywiste": [
+    {
+     "id": 25,
+     "price": 30.94
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 25,
+   "rodzaj": "zmiana",
+   "pole": "price",
+   "przed": 25.94,
+   "po": 30.94,
+   "dozwolona": true
+  }
+ ]
+}

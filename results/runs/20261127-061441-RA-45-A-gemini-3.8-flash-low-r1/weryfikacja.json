@@ -1,0 +1,109 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "reviews[{'id': {'jeden_z': [42, 50, 181, 200, 266, 279, 293]}}] ma {'status': 'accepted'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "accepted"
+   },
+   "rzeczywiste": [
+    {
+     "id": 42,
+     "status": "accepted"
+    },
+    {
+     "id": 50,
+     "status": "accepted"
+    },
+    {
+     "id": 181,
+     "status": "accepted"
+    },
+    {
+     "id": 200,
+     "status": "accepted"
+    },
+    {
+     "id": 266,
+     "status": "accepted"
+    },
+    {
+     "id": 279,
+     "status": "accepted"
+    },
+    {
+     "id": 293,
+     "status": "accepted"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 42,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 50,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 181,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 200,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 266,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 279,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 293,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  }
+ ]
+}

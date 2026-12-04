@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:13:40.060Z",
+  "method": "PUT",
+  "path": "/products/13",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 13,
+   "category_id": 1,
+   "reference": "White Beard",
+   "width": 13.43,
+   "height": 30.48,
+   "price": 24.95,
+   "thumbnail": "https://marmelab.com/posters/beard-4.jpeg",
+   "image": "https://marmelab.com/posters/beard-4.jpeg",
+   "description": "<p>Museum quality print on heavy matte paper. Ships rolled in a protective tube.</p>",
+   "stock": 36,
+   "sales": 14
+  }
+ }
+]

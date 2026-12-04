@@ -1,0 +1,63 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 833}] ma {'groups': ['collector', 'compulsive', 'returns', 'reviewer'], 'has_newsletter': False}",
+   "sukces": true,
+   "oczekiwane": {
+    "groups": [
+     "collector",
+     "compulsive",
+     "returns",
+     "reviewer"
+    ],
+    "has_newsletter": false
+   },
+   "rzeczywiste": [
+    {
+     "id": 833,
+     "groups": [
+      "collector",
+      "compulsive",
+      "returns",
+      "reviewer"
+     ],
+     "has_newsletter": false
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 833,
+   "rodzaj": "zmiana",
+   "pole": "groups",
+   "przed": [
+    "collector",
+    "compulsive",
+    "regular",
+    "returns",
+    "reviewer"
+   ],
+   "po": [
+    "collector",
+    "compulsive",
+    "returns",
+    "reviewer"
+   ],
+   "dozwolona": true
+  },
+  {
+   "zasob": "customers",
+   "id": 833,
+   "rodzaj": "zmiana",
+   "pole": "has_newsletter",
+   "przed": true,
+   "po": false,
+   "dozwolona": true
+  }
+ ]
+}

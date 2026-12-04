@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:48:58.858Z",
+  "method": "PUT",
+  "path": "/customers/53",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 53,
+   "first_name": "Vincent",
+   "last_name": "Luettgen",
+   "email": "Vincent_Luettgen52@hotmail.com",
+   "address": "91198 Ida Islands",
+   "zipcode": "28296",
+   "city": "Boyerstad",
+   "stateAbbr": "CO",
+   "avatar": "https://marmelab.com/posters/avatar-10.jpeg",
+   "birthday": "2026-10-26T07:15:53.730Z",
+   "first_seen": "2025-06-07T12:13:14.500Z",
+   "last_seen": "2026-10-10T15:09:52.128Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-28T16:31:47.852Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "reviewer"
+   ],
+   "nb_orders": 4,
+   "total_spent": 808.1700000000001
+  }
+ }
+]

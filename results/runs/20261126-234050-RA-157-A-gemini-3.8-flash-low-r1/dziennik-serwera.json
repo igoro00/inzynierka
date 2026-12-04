@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:42:08.011Z",
+  "method": "PUT",
+  "path": "/products/94",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 94,
+   "category_id": 9,
+   "reference": "Baseball Night",
+   "width": 11.46,
+   "height": 36.42,
+   "price": 25.12,
+   "thumbnail": "https://marmelab.com/posters/sports-5.jpeg",
+   "image": "https://marmelab.com/posters/sports-5.jpeg",
+   "description": "<p>Contabesco tollo decor tum casso adaugeo summa clam tunc coniecto. Caste comitatus defetiscor quibusdam laboriosam vulnus voluptate aestivus. Aeger vulnus optio laboriosam desolo commodi coerceo benevolentia. Hand signed by the artist.</p>",
+   "stock": 81,
+   "sales": 27
+  }
+ }
+]

@@ -1,0 +1,83 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "orders[{'id': {'jeden_z': [15, 32, 122, 515, 568]}}] ma {'status': 'cancelled'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "cancelled"
+   },
+   "rzeczywiste": [
+    {
+     "id": 15,
+     "status": "cancelled"
+    },
+    {
+     "id": 32,
+     "status": "cancelled"
+    },
+    {
+     "id": 122,
+     "status": "cancelled"
+    },
+    {
+     "id": 515,
+     "status": "cancelled"
+    },
+    {
+     "id": 568,
+     "status": "cancelled"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "orders",
+   "id": 15,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  },
+  {
+   "zasob": "orders",
+   "id": 32,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  },
+  {
+   "zasob": "orders",
+   "id": 122,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  },
+  {
+   "zasob": "orders",
+   "id": 515,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  },
+  {
+   "zasob": "orders",
+   "id": 568,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  }
+ ]
+}

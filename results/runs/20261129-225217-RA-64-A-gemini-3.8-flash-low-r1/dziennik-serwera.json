@@ -1,0 +1,49 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-29T22:54:13.836Z",
+  "method": "PUT",
+  "path": "/orders/480",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 480,
+   "reference": "VXBV0GYR",
+   "date": "2026-05-12T06:01:42.370Z",
+   "customer_id": 289,
+   "basket": [
+    {
+     "product_id": 20,
+     "quantity": 4
+    },
+    {
+     "product_id": 28,
+     "quantity": 1
+    },
+    {
+     "product_id": 6,
+     "quantity": 1
+    },
+    {
+     "product_id": 110,
+     "quantity": 1
+    },
+    {
+     "product_id": 19,
+     "quantity": 1
+    },
+    {
+     "product_id": 66,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 168.67,
+   "delivery_fees": 7.98,
+   "tax_rate": 0.2,
+   "taxes": 35.33,
+   "total": 211.98,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-12T19:03:43.840Z",
+  "method": "PUT",
+  "path": "/orders/515",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 515,
+   "reference": "RP7K8P4P",
+   "date": "2026-10-31T07:31:56.531Z",
+   "customer_id": 575,
+   "basket": [
+    {
+     "product_id": 52,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 23.24,
+   "delivery_fees": 5.93,
+   "tax_rate": 0.2,
+   "taxes": 5.83,
+   "total": 35,
+   "status": "cancelled",
+   "returned": false
+  }
+ }
+]

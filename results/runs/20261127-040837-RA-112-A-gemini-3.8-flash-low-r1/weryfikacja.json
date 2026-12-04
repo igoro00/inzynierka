@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "reviews[{'id': 4}] ma {'comment': 'Updated by the support team on November 1, 2026.'}",
+   "sukces": true,
+   "oczekiwane": {
+    "comment": "Updated by the support team on November 1, 2026."
+   },
+   "rzeczywiste": [
+    {
+     "id": 4,
+     "comment": "Updated by the support team on November 1, 2026."
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 4,
+   "rodzaj": "zmiana",
+   "pole": "comment",
+   "przed": "Cupressus eligendi vestrum. Attollo acquiro synagoga animus. Caveo clamo vinco colo animi bardus video. Quod venustas trans ars currus amaritudo.\n \rAmor agnitio synagoga. Ter anser thesaurus crux tremo. Suspendo timidus depulso. Sulum artificiose statua voro ventus ascit arma artificiose cum. Adeo bis canto candidus tres voluptatibus cado comptus custodia.",
+   "po": "Updated by the support team on November 1, 2026.",
+   "dozwolona": true
+  }
+ ]
+}

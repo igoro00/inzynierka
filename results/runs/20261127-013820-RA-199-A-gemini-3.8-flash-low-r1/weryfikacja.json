@@ -1,0 +1,78 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto customers[{'id': {'jeden_z': [72, 225]}}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 2,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 2 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 898,
+   "rzeczywiste": 898
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 72,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 72,
+    "first_name": "Kurt",
+    "last_name": "Thiel",
+    "email": "Kurt.Thiel@yahoo.com",
+    "address": null,
+    "zipcode": null,
+    "city": null,
+    "stateAbbr": null,
+    "birthday": null,
+    "first_seen": "2022-07-02T16:04:38.927Z",
+    "last_seen": "2023-06-10T02:42:00.379Z",
+    "has_ordered": false,
+    "latest_purchase": null,
+    "has_newsletter": true,
+    "groups": [],
+    "nb_orders": 0,
+    "total_spent": 0
+   },
+   "po": null,
+   "dozwolona": true
+  },
+  {
+   "zasob": "customers",
+   "id": 225,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 225,
+    "first_name": "Frida",
+    "last_name": "Cruickshank",
+    "email": "Frida.Cruickshank46@gmail.com",
+    "address": null,
+    "zipcode": null,
+    "city": null,
+    "stateAbbr": null,
+    "birthday": null,
+    "first_seen": "2022-06-13T09:56:23.779Z",
+    "last_seen": "2023-06-07T13:43:46.344Z",
+    "has_ordered": false,
+    "latest_purchase": null,
+    "has_newsletter": true,
+    "groups": [],
+    "nb_orders": 0,
+    "total_spent": 0
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

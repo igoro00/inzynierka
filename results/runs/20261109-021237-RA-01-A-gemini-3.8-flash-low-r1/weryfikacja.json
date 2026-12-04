@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'first_name': 'Carl', 'last_name': 'Bartell'}] ma {'email': 'carl.bartell@example.com'}",
+   "sukces": true,
+   "oczekiwane": {
+    "email": "carl.bartell@example.com"
+   },
+   "rzeczywiste": [
+    {
+     "id": 242,
+     "email": "carl.bartell@example.com"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 242,
+   "rodzaj": "zmiana",
+   "pole": "email",
+   "przed": "Carl_Bartell72@hotmail.com",
+   "po": "carl.bartell@example.com",
+   "dozwolona": true
+  }
+ ]
+}

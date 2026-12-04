@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Vilitas\\ credo\\ cunabula\\ arguo\\ caveo\\ conte.*Ships\\ rolled\\ in\\ a\\ protective\\ tube\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 22,
+     "description": "<p>Vilitas credo cunabula arguo caveo contego velit eos. Canonicus hic vicissitudo denuncio curvo armarium. Vulnus spero ducimus subnecto. Ships rolled in a protective tube.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 22,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Vilitas credo cunabula arguo caveo contego velit eos. Canonicus hic vicissitudo denuncio curvo armarium. Vulnus spero ducimus subnecto.",
+   "po": "<p>Vilitas credo cunabula arguo caveo contego velit eos. Canonicus hic vicissitudo denuncio curvo armarium. Vulnus spero ducimus subnecto. Ships rolled in a protective tube.</p>",
+   "dozwolona": true
+  }
+ ]
+}

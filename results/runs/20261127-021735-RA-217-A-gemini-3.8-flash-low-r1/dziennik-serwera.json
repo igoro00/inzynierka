@@ -1,0 +1,30 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:19:47.468Z",
+  "method": "PUT",
+  "path": "/customers/48",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 48,
+   "first_name": "Lempi",
+   "last_name": "Smith",
+   "email": "Lempi_Smith@yahoo.com",
+   "address": "2659 Fore Street",
+   "zipcode": "26628-5867",
+   "city": "Port Tyson",
+   "stateAbbr": "OK",
+   "avatar": "https://marmelab.com/posters/avatar-9.jpeg",
+   "birthday": "2026-09-15T10:09:49.650Z",
+   "first_seen": "2025-12-27T11:56:40.000Z",
+   "last_seen": "2026-04-23T12:01:49.445Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-04-13T00:23:20.951Z",
+   "has_newsletter": true,
+   "groups": [],
+   "nb_orders": 2,
+   "total_spent": 1028.89
+  }
+ }
+]

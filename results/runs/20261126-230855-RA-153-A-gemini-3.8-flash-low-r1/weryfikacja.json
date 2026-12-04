@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Adficio\\ vito\\ delego\\ ultio\\ surculus\\.\\ Trep.*Frame\\ sold\\ separately\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 58,
+     "description": "<p>Adficio vito delego ultio surculus. Trepide deficio usque admitto quisquam praesentium umquam. Accendo totam voluptates utroque carpo caput odit. Frame sold separately.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 58,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Adficio vito delego ultio surculus. Trepide deficio usque admitto quisquam praesentium umquam. Accendo totam voluptates utroque carpo caput odit.",
+   "po": "<p>Adficio vito delego ultio surculus. Trepide deficio usque admitto quisquam praesentium umquam. Accendo totam voluptates utroque carpo caput odit. Frame sold separately.</p>",
+   "dozwolona": true
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 520}] ma {'groups': ['collector', 'regular', 'returns']}",
+   "sukces": true,
+   "oczekiwane": {
+    "groups": [
+     "collector",
+     "regular",
+     "returns"
+    ]
+   },
+   "rzeczywiste": [
+    {
+     "id": 520,
+     "groups": [
+      "regular",
+      "returns",
+      "collector"
+     ]
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 520,
+   "rodzaj": "zmiana",
+   "pole": "groups",
+   "przed": [
+    "regular",
+    "returns"
+   ],
+   "po": [
+    "regular",
+    "returns",
+    "collector"
+   ],
+   "dozwolona": true
+  }
+ ]
+}

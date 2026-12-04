@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'reference': 'Concrete Seaguls'}] ma {'price': {'okolo': 39.9}}",
+   "sukces": true,
+   "oczekiwane": {
+    "price": {
+     "okolo": 39.9
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 7,
+     "price": 39.9
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 7,
+   "rodzaj": "zmiana",
+   "pole": "price",
+   "przed": 35.66,
+   "po": 39.9,
+   "dozwolona": true
+  }
+ ]
+}

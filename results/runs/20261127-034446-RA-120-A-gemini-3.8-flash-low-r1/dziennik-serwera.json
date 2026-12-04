@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:46:05.051Z",
+  "method": "PUT",
+  "path": "/customers/435",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 435,
+   "first_name": "Chad",
+   "last_name": "Cronin",
+   "email": "Chad_Cronin@yahoo.com",
+   "address": "459 Williamson Green",
+   "zipcode": "57786",
+   "city": "West Sacramento",
+   "stateAbbr": "NM",
+   "avatar": "https://marmelab.com/posters/avatar-119.jpeg",
+   "birthday": "2026-09-30T22:01:40.453Z",
+   "first_seen": "2024-07-12T14:52:50.485Z",
+   "last_seen": "2026-03-18T17:37:51.030Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-01-28T04:25:16.662Z",
+   "has_newsletter": false,
+   "groups": [
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 4,
+   "total_spent": 602.3
+  }
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis składa się wyłącznie z nowego tekstu",
+   "sukces": false,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Classic\\ composition\\ printed\\ on\\ textured\\ paper\\.\\ Signed\\ edition\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 103,
+     "description": "Placeat contego aduro verbum supplanto molestias amo desino cunabula. Nobis demens optio trans tremo utrum placeat. Dolores vulnus substantia sit demum cui."
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

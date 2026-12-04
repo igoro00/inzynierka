@@ -1,0 +1,30 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:19:28.147Z",
+  "method": "PUT",
+  "path": "/customers/529",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 529,
+   "first_name": "Silvia",
+   "last_name": "Veum-Runte",
+   "email": "Silvia_Veum-Runte22@yahoo.com",
+   "address": "449 Ziemann Views",
+   "zipcode": "16781",
+   "city": "Carrieland",
+   "stateAbbr": "GA",
+   "avatar": "https://marmelab.com/posters/avatar-141.jpeg",
+   "birthday": "2026-09-05T04:38:05.792Z",
+   "first_seen": "2026-10-09T21:28:12.366Z",
+   "last_seen": "2026-10-30T09:28:45.254Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-29T18:57:58.902Z",
+   "has_newsletter": true,
+   "groups": [],
+   "nb_orders": 2,
+   "total_spent": 185.49
+  }
+ }
+]

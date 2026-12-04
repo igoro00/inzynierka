@@ -1,0 +1,127 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:32:25.745Z",
+  "method": "PUT",
+  "path": "/customers/120",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 120,
+   "first_name": "Donny",
+   "last_name": "Krajcik",
+   "email": "Donny.Krajcik@yahoo.com",
+   "address": "941 S 5th Street",
+   "zipcode": "07308-4524",
+   "city": "Oxnard",
+   "stateAbbr": "LA",
+   "avatar": "https://marmelab.com/posters/avatar-34.jpeg",
+   "birthday": "2026-10-25T10:20:56.894Z",
+   "first_seen": "2026-01-11T03:04:58.423Z",
+   "last_seen": "2026-07-28T22:51:13.950Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-07-22T19:27:57.505Z",
+   "has_newsletter": true,
+   "groups": [
+    "regular",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 5,
+   "total_spent": 418.84
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T00:32:47.436Z",
+  "method": "PUT",
+  "path": "/customers/667",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 667,
+   "first_name": "Emerson",
+   "last_name": "Botsford",
+   "email": "Emerson_Botsford38@hotmail.com",
+   "address": "1232 Cedar Close",
+   "zipcode": "98092-7524",
+   "city": "Marilyneburgh",
+   "stateAbbr": "MA",
+   "avatar": "https://marmelab.com/posters/avatar-170.jpeg",
+   "birthday": "2026-10-07T09:35:28.665Z",
+   "first_seen": "2024-12-11T18:09:18.668Z",
+   "last_seen": "2026-07-24T22:20:19.611Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-07-13T15:08:27.770Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "regular"
+   ],
+   "nb_orders": 1,
+   "total_spent": 94.09
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-27T00:33:07.556Z",
+  "method": "PUT",
+  "path": "/customers/842",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 842,
+   "first_name": "Andrew",
+   "last_name": "Mills",
+   "email": "Andrew.Mills@gmail.com",
+   "address": "4820 Valley Road",
+   "zipcode": "22263",
+   "city": "Lake Jadon",
+   "stateAbbr": "MT",
+   "avatar": "https://marmelab.com/posters/avatar-217.jpeg",
+   "birthday": "2026-10-05T23:43:37.657Z",
+   "first_seen": "2025-09-25T12:32:28.108Z",
+   "last_seen": "2026-07-14T17:09:22.752Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-04-10T10:30:00.695Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "regular"
+   ],
+   "nb_orders": 1,
+   "total_spent": 822.72
+  }
+ },
+ {
+  "seq": 4,
+  "t": "2026-11-27T00:33:28.342Z",
+  "method": "PUT",
+  "path": "/customers/23",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 23,
+   "first_name": "Maximillia",
+   "last_name": "Wintheiser",
+   "email": "Maximillia_Wintheiser@yahoo.com",
+   "address": "856 Stark Estate",
+   "zipcode": "54521-4992",
+   "city": "Streichtown",
+   "stateAbbr": "TN",
+   "avatar": "https://marmelab.com/posters/avatar-4.jpeg",
+   "birthday": "2026-09-29T16:09:36.243Z",
+   "first_seen": "2026-06-04T09:50:23.884Z",
+   "last_seen": "2026-07-09T19:29:31.679Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-07-06T13:16:02.935Z",
+   "has_newsletter": true,
+   "groups": [
+    "regular",
+    "reviewer"
+   ],
+   "nb_orders": 2,
+   "total_spent": 188.59
+  }
+ }
+]

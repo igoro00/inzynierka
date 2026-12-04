@@ -1,0 +1,1 @@
+/browser Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). Find the order with reference YEZ6KD91 and change its status to "delivered".

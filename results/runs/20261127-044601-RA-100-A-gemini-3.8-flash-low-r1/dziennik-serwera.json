@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:47:35.017Z",
+  "method": "PUT",
+  "path": "/products/12",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 12,
+   "category_id": 1,
+   "reference": "Handlebar Moustache",
+   "width": 32.48,
+   "height": 11.03,
+   "price": 19.15,
+   "thumbnail": "https://marmelab.com/posters/beard-3.jpeg",
+   "image": "https://marmelab.com/posters/beard-3.jpeg",
+   "description": "Spoliatio pariatur virga centum compono adicio utique. Volaticus expedita eos vinculum. Quo desino cubitum in virtus terminatio aduro velum distinctio.",
+   "stock": 5,
+   "sales": 27
+  }
+ }
+]

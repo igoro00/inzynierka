@@ -1,0 +1,25 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "reviews[{'product_id': 116, 'status': 'pending', 'rating': 1}] ma {'status': 'rejected'}",
+   "sukces": false,
+   "oczekiwane": {
+    "status": "rejected"
+   },
+   "rzeczywiste": [
+    {
+     "id": 77,
+     "status": "pending"
+    },
+    {
+     "id": 187,
+     "status": "pending"
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

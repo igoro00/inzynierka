@@ -1,0 +1,23 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "orders[{'reference': 'VXW5F3PA'}] ma {'returned': True, 'status': 'delivered'}",
+   "sukces": false,
+   "oczekiwane": {
+    "returned": true,
+    "status": "delivered"
+   },
+   "rzeczywiste": [
+    {
+     "id": 381,
+     "returned": false,
+     "status": "delivered"
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

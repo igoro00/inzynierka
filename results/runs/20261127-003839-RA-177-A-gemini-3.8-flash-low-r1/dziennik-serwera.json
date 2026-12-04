@@ -1,0 +1,94 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:40:01.352Z",
+  "method": "PUT",
+  "path": "/customers/590",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 590,
+   "first_name": "Golden",
+   "last_name": "Boyle",
+   "email": "Golden.Boyle@gmail.com",
+   "address": "8302 Hillside",
+   "zipcode": "17338",
+   "city": "Grand Rapids",
+   "stateAbbr": "GA",
+   "avatar": "https://marmelab.com/posters/avatar-154.jpeg",
+   "birthday": "2026-10-20T00:26:09.201Z",
+   "first_seen": "2026-07-23T01:12:04.456Z",
+   "last_seen": "2026-09-25T02:45:46.429Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-14T01:37:43.269Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once"
+   ],
+   "nb_orders": 1,
+   "total_spent": 90.83
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T00:40:20.915Z",
+  "method": "PUT",
+  "path": "/customers/776",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 776,
+   "first_name": "Esteban",
+   "last_name": "McLaughlin",
+   "email": "Esteban_McLaughlin96@hotmail.com",
+   "address": "4033 Hermann Coves",
+   "zipcode": "37994",
+   "city": "Klingstad",
+   "stateAbbr": "CT",
+   "avatar": "https://marmelab.com/posters/avatar-200.jpeg",
+   "birthday": "2026-09-18T10:26:41.922Z",
+   "first_seen": "2026-07-29T21:31:14.062Z",
+   "last_seen": "2026-09-19T00:22:29.618Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-06T09:04:10.329Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "reviewer"
+   ],
+   "nb_orders": 1,
+   "total_spent": 80.99
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-27T00:40:39.044Z",
+  "method": "PUT",
+  "path": "/customers/381",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 381,
+   "first_name": "Talon",
+   "last_name": "Kirlin",
+   "email": "Talon_Kirlin5@gmail.com",
+   "address": "29261 Ferry Brooks",
+   "zipcode": "20656",
+   "city": "Emilianoport",
+   "stateAbbr": "KY",
+   "avatar": "https://marmelab.com/posters/avatar-102.jpeg",
+   "birthday": "2026-09-09T03:22:32.530Z",
+   "first_seen": "2025-07-26T09:29:06.781Z",
+   "last_seen": "2026-09-13T23:48:14.911Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-07-04T04:26:22.821Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "reviewer"
+   ],
+   "nb_orders": 1,
+   "total_spent": 35
+  }
+ }
+]

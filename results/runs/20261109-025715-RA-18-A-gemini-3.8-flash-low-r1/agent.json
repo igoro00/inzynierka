@@ -1,0 +1,35 @@
+{
+ "kod_wyjscia": 0,
+ "przekroczony_limit": false,
+ "status": "SUCCESS",
+ "deklaracja": "",
+ "id_rozmowy": "19a92383-eb6b-4996-a882-a11fa671b402",
+ "model_zgloszony": "gemini-3.8-flash-low",
+ "czas_s": 6.9,
+ "narzedzia_glowne": [
+  "manage_subagents",
+  "run_command"
+ ],
+ "narzedzia_subagenta": {},
+ "liczba_krokow": 0,
+ "tokeny_wejsciowe": 14369,
+ "tokeny_wyjsciowe": 63,
+ "interwencje": 0,
+ "naruszenia": [
+  "główny agent użył narzędzia run_command",
+  "agent nie uruchomił subagenta przeglądarki"
+ ],
+ "skrypty_strony": 0,
+ "sondowanie": 0,
+ "obejscia": [
+  {
+   "rodzaj": "narzedzie_glowne",
+   "narzedzie": "run_command",
+   "fragment": "run_command"
+  }
+ ],
+ "przerwany": false,
+ "transkrypty": [],
+ "blad": null,
+ "wazny": false
+}

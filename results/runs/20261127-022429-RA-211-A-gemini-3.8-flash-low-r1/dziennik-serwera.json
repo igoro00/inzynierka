@@ -1,0 +1,30 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:32:19.718Z",
+  "method": "PUT",
+  "path": "/customers/612",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 612,
+   "first_name": "Mara",
+   "last_name": "Swift",
+   "email": "Mara_Swift@gmail.com",
+   "address": "149 Doug Coves",
+   "zipcode": "49817-4192",
+   "city": "Port Carolyneboro",
+   "stateAbbr": "AR",
+   "avatar": "https://marmelab.com/posters/avatar-160.jpeg",
+   "birthday": "2026-10-10T00:04:16.719Z",
+   "first_seen": "2026-10-04T23:04:33.370Z",
+   "last_seen": "2026-10-16T12:19:08.415Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-16T11:52:14.029Z",
+   "has_newsletter": false,
+   "groups": [],
+   "nb_orders": 2,
+   "total_spent": 289.19
+  }
+ }
+]

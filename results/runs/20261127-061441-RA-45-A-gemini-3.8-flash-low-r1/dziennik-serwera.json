@@ -1,0 +1,79 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:17:42.298Z",
+  "method": "PUT",
+  "path": "/reviews/181",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "accepted"
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T06:17:42.298Z",
+  "method": "PUT",
+  "path": "/reviews/42",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "accepted"
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-27T06:17:42.298Z",
+  "method": "PUT",
+  "path": "/reviews/50",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "accepted"
+  }
+ },
+ {
+  "seq": 4,
+  "t": "2026-11-27T06:17:42.299Z",
+  "method": "PUT",
+  "path": "/reviews/266",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "accepted"
+  }
+ },
+ {
+  "seq": 5,
+  "t": "2026-11-27T06:17:42.300Z",
+  "method": "PUT",
+  "path": "/reviews/279",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "accepted"
+  }
+ },
+ {
+  "seq": 6,
+  "t": "2026-11-27T06:17:42.300Z",
+  "method": "PUT",
+  "path": "/reviews/200",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "accepted"
+  }
+ },
+ {
+  "seq": 7,
+  "t": "2026-11-27T06:17:42.599Z",
+  "method": "PUT",
+  "path": "/reviews/293",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "accepted"
+  }
+ }
+]

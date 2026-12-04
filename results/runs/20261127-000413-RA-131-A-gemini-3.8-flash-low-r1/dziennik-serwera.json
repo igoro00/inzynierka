@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:05:06.588Z",
+  "method": "PUT",
+  "path": "/orders/341",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 341,
+   "reference": "OIIBW620",
+   "date": "2026-10-24T12:12:54.517Z",
+   "customer_id": 487,
+   "basket": [
+    {
+     "product_id": 57,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 12.33,
+   "delivery_fees": 7.06,
+   "tax_rate": 0.2,
+   "taxes": 3.88,
+   "total": 23.27,
+   "status": "delivered",
+   "returned": false
+  }
+ }
+]

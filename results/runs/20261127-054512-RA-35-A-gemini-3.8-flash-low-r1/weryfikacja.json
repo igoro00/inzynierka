@@ -1,0 +1,42 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto reviews[{'id': 210}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 1,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 1 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 304,
+   "rzeczywiste": 304
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 210,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 210,
+    "date": "2026-04-03T09:50:40.514Z",
+    "status": "accepted",
+    "order_id": 394,
+    "product_id": 55,
+    "customer_id": 579,
+    "rating": 1,
+    "comment": "Adhuc averto ipsum perspiciatis utrum culpa vitiosus vinitor tutis. Absorbeo conspergo demitto minima. Cui spoliatio deleniti tandem talis traho. Dignissimos cavus benevolentia vomica. Altus cimentarius dolor vomito conatus.\n \rTunc apparatus comptus odio desparatus aspernatur patrocinor. Optio curatio cornu vito vapulus speciosus cruentus. Vinco cogo vesco dolores amiculum sponte ater pecco thesis vilicus. Vere comedo clarus minima recusandae ventus confero terror aegre dolores. Trans vester ars."
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis składa się wyłącznie z nowego tekstu",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*A\\ bold\\ statement\\ for\\ any\\ office\\ wall\\.\\ Frame\\ not\\ included\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 31,
+     "description": "<p>A bold statement for any office wall. Frame not included.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 31,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Cubo vero depopulo circumvenio comprehendo. Curtus eum cenaculum coadunatio. Nisi crebro unde tener enim textilis sumo attonbitus.",
+   "po": "<p>A bold statement for any office wall. Frame not included.</p>",
+   "dozwolona": true
+  }
+ ]
+}

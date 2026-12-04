@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis składa się wyłącznie z nowego tekstu",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Classic\\ composition\\ printed\\ on\\ textured\\ paper\\.\\ Signed\\ edition\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 103,
+     "description": "<p>Classic composition printed on textured paper. Signed edition.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 103,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Placeat contego aduro verbum supplanto molestias amo desino cunabula. Nobis demens optio trans tremo utrum placeat. Dolores vulnus substantia sit demum cui.",
+   "po": "<p>Classic composition printed on textured paper. Signed edition.</p>",
+   "dozwolona": true
+  }
+ ]
+}

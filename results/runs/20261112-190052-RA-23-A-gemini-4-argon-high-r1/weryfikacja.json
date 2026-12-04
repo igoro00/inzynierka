@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "orders[{'reference': 'RP7K8P4P'}] ma {'status': 'cancelled'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "cancelled"
+   },
+   "rzeczywiste": [
+    {
+     "id": 515,
+     "status": "cancelled"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "orders",
+   "id": 515,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  }
+ ]
+}

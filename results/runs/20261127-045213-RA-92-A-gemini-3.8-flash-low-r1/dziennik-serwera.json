@@ -1,0 +1,32 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:53:30.467Z",
+  "method": "PUT",
+  "path": "/customers/727",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 727,
+   "first_name": "Bertha",
+   "last_name": "Lueilwitz",
+   "email": "Bertha.Lueilwitz@hotmail.com",
+   "address": "988 New Lane",
+   "zipcode": "45608-5864",
+   "city": "Ivoryville",
+   "stateAbbr": "AZ",
+   "avatar": "https://marmelab.com/posters/avatar-187.jpeg",
+   "birthday": "2026-09-09T12:04:45.409Z",
+   "first_seen": "2026-04-17T12:01:34.472Z",
+   "last_seen": "2026-07-28T10:10:19.333Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-07-26T05:40:32.722Z",
+   "has_newsletter": true,
+   "groups": [
+    "collector"
+   ],
+   "nb_orders": 5,
+   "total_spent": 991.25
+  }
+ }
+]

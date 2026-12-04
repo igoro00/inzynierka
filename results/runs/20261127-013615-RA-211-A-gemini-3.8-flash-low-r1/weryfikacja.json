@@ -1,0 +1,21 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 612}] ma {'has_newsletter': False}",
+   "sukces": false,
+   "oczekiwane": {
+    "has_newsletter": false
+   },
+   "rzeczywiste": [
+    {
+     "id": 612,
+     "has_newsletter": true
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

@@ -1,0 +1,45 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "utworzono 1× reviews z {'customer_id': 6, 'product_id': 116, 'rating': 4, 'comment': 'Bought Gray Day and rated it 4 out of 5.'}",
+   "sukces": true,
+   "oczekiwane": {
+    "customer_id": 6,
+    "product_id": 116,
+    "rating": 4,
+    "comment": "Bought Gray Day and rated it 4 out of 5."
+   },
+   "rzeczywiste": [
+    {
+     "id": 305,
+     "customer_id": 6,
+     "product_id": 116,
+     "rating": 4,
+     "comment": "Bought Gray Day and rated it 4 out of 5."
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 305,
+   "rodzaj": "utworzenie",
+   "pole": null,
+   "przed": null,
+   "po": {
+    "status": "pending",
+    "customer_id": 6,
+    "product_id": 116,
+    "date": "2026-11-01T12:00:23.124Z",
+    "rating": 4,
+    "comment": "Bought Gray Day and rated it 4 out of 5.",
+    "id": 305
+   },
+   "dozwolona": true
+  }
+ ]
+}

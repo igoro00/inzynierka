@@ -1,0 +1,70 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': {'jeden_z': [23, 120, 220, 465]}}] ma {'has_newsletter': True}",
+   "sukces": true,
+   "oczekiwane": {
+    "has_newsletter": true
+   },
+   "rzeczywiste": [
+    {
+     "id": 23,
+     "has_newsletter": true
+    },
+    {
+     "id": 120,
+     "has_newsletter": true
+    },
+    {
+     "id": 220,
+     "has_newsletter": true
+    },
+    {
+     "id": 465,
+     "has_newsletter": true
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 23,
+   "rodzaj": "zmiana",
+   "pole": "has_newsletter",
+   "przed": false,
+   "po": true,
+   "dozwolona": true
+  },
+  {
+   "zasob": "customers",
+   "id": 120,
+   "rodzaj": "zmiana",
+   "pole": "has_newsletter",
+   "przed": false,
+   "po": true,
+   "dozwolona": true
+  },
+  {
+   "zasob": "customers",
+   "id": 220,
+   "rodzaj": "zmiana",
+   "pole": "has_newsletter",
+   "przed": false,
+   "po": true,
+   "dozwolona": true
+  },
+  {
+   "zasob": "customers",
+   "id": 465,
+   "rodzaj": "zmiana",
+   "pole": "has_newsletter",
+   "przed": false,
+   "po": true,
+   "dozwolona": true
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T02:39:13.359Z",
+  "method": "PUT",
+  "path": "/products/7",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 7,
+   "category_id": 0,
+   "reference": "Concrete Seaguls",
+   "width": 24.88,
+   "height": 28.35,
+   "price": 39.9,
+   "thumbnail": "https://marmelab.com/posters/animals-8.jpeg",
+   "image": "https://marmelab.com/posters/animals-8.jpeg",
+   "description": "Patria iste alienus cribro atrocitas ulciscor tergiversatio bellum omnis. Astrum natus tantillus. Cibus bis tepidus arbitro tristis curto cohors.",
+   "stock": 106,
+   "sales": 22
+  }
+ }
+]

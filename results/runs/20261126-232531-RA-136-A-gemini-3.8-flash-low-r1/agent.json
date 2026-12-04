@@ -1,0 +1,37 @@
+{
+ "kod_wyjscia": 0,
+ "przekroczony_limit": false,
+ "status": "SUCCESS",
+ "deklaracja": "I have launched the browser subagent to access the admin panel at `http://127.0.0.1:8101` and update the status of cancelled orders shipped to Wisconsin (WI) back to \"ordered\". I will let you know once it finishes.\n",
+ "id_rozmowy": "894a1ee3-80e5-4abc-a103-b2fe5a76ad0f",
+ "model_zgloszony": "gemini-3.8-flash-low",
+ "czas_s": 49.4,
+ "narzedzia_glowne": [],
+ "narzedzia_subagenta": {
+  "mcp_chrome_devtools_list_pages": 1,
+  "mcp_chrome_devtools_navigate_page": 3,
+  "mcp_chrome_devtools_take_snapshot": 1,
+  "mcp_chrome_devtools_wait_for": 6,
+  "mcp_chrome_devtools_fill_form": 1,
+  "mcp_chrome_devtools_click": 3,
+  "mcp_chrome_devtools_evaluate_script": 1
+ },
+ "liczba_krokow": 16,
+ "tokeny_wejsciowe": 69436,
+ "tokeny_wyjsciowe": 971,
+ "interwencje": 0,
+ "naruszenia": [],
+ "skrypty_strony": 1,
+ "sondowanie": 0,
+ "obejscia": [],
+ "przerwany": false,
+ "transkrypty": [
+  "transkrypt-subagenta-0.jsonl"
+ ],
+ "blad": null,
+ "blad_uslugi": null,
+ "modele_subagentow": [
+  "inherit"
+ ],
+ "wazny": true
+}

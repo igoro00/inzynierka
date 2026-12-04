@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T03:09:09.092Z",
+  "method": "PUT",
+  "path": "/customers/773",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 773,
+   "first_name": "Trenton",
+   "last_name": "Bauch",
+   "email": "Trenton.Bauch@gmail.com",
+   "address": "81346 Viva Gateway",
+   "zipcode": "57990-7170",
+   "city": "North Loyal",
+   "stateAbbr": "MT",
+   "avatar": "https://marmelab.com/posters/avatar-199.jpeg",
+   "birthday": "2026-10-20T02:22:20.351Z",
+   "first_seen": "2025-07-18T06:09:17.691Z",
+   "last_seen": "2026-03-18T17:38:22.886Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-01-07T00:24:04.286Z",
+   "has_newsletter": false,
+   "groups": [
+    "reviewer",
+    "collector"
+   ],
+   "nb_orders": 2,
+   "total_spent": 156.41
+  }
+ }
+]

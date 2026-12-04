@@ -1,0 +1,34 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:59:25.365Z",
+  "method": "PUT",
+  "path": "/customers/76",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 76,
+   "first_name": "Flo",
+   "last_name": "Turner",
+   "email": "Flo_Turner85@gmail.com",
+   "address": "889 Mertz Glen",
+   "zipcode": "83070-1057",
+   "city": "North Brayan",
+   "stateAbbr": "KY",
+   "avatar": "https://marmelab.com/posters/avatar-16.jpeg",
+   "birthday": "2026-09-29T14:14:01.275Z",
+   "first_seen": "2024-09-26T01:34:59.761Z",
+   "last_seen": "2026-05-31T10:40:12.896Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-05-22T03:32:51.096Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 6,
+   "total_spent": 1258.77
+  }
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:30:24.419Z",
+  "method": "PUT",
+  "path": "/products/76",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 76,
+   "category_id": 7,
+   "reference": "Drif Wood",
+   "width": 35.59,
+   "height": 11.09,
+   "price": 21.7,
+   "thumbnail": "https://marmelab.com/posters/nature-7.jpeg",
+   "image": "https://marmelab.com/posters/nature-7.jpeg",
+   "description": "<p>Vigilo cultellus depono reprehenderit accusator vesper capio spargo illo. Bellum torqueo conscendo capitulus statua. Velociter aptus nihil demoror comptus strenuus spargo. Inks stay fade resistant for 50 years.</p>",
+   "stock": 44,
+   "sales": 13
+  }
+ }
+]

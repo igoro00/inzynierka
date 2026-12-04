@@ -1,0 +1,21 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "orders[{'reference': 'YEZ6KD91'}] ma {'status': 'delivered'}",
+   "sukces": false,
+   "oczekiwane": {
+    "status": "delivered"
+   },
+   "rzeczywiste": [
+    {
+     "id": 15,
+     "status": "ordered"
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

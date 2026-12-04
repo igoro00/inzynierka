@@ -1,0 +1,36 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto reviews[{'customer_id': 619, 'product_id': 17}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 1,
+    "pozostale_id": []
+   }
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 15,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 15,
+    "date": "2026-10-28T22:22:17.337Z",
+    "status": "pending",
+    "order_id": 37,
+    "product_id": 17,
+    "customer_id": 619,
+    "rating": 4,
+    "comment": "Pauper unus dolore textus tremo tamdiu tepidus. Minima doloribus cumque cito comminor vulnus aqua advenio trado ullam. Supra umbra autem. Aspicio animadverto ambitus vel crustulum aeger angustus viriliter. Ipsa usus consectetur color apto."
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

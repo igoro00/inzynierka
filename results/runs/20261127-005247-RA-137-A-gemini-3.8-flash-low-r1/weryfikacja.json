@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "orders[{'id': 152}] ma {'status': 'ordered'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "ordered"
+   },
+   "rzeczywiste": [
+    {
+     "id": 152,
+     "status": "ordered"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "orders",
+   "id": 152,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "cancelled",
+   "po": "ordered",
+   "dozwolona": true
+  }
+ ]
+}

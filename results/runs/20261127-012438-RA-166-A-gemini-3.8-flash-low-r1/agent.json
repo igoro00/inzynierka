@@ -1,0 +1,37 @@
+{
+ "kod_wyjscia": 0,
+ "przekroczony_limit": false,
+ "status": "SUCCESS",
+ "deklaracja": "I have started the browser subagent to perform the requested actions via the web interface. I will wait for it to report completion.\n",
+ "id_rozmowy": "bb6c41c6-0329-44f1-8ca8-7882ecda15f5",
+ "model_zgloszony": "gemini-3.8-flash-low",
+ "czas_s": 90.4,
+ "narzedzia_glowne": [],
+ "narzedzia_subagenta": {
+  "mcp_chrome_devtools_list_pages": 1,
+  "mcp_chrome_devtools_navigate_page": 5,
+  "mcp_chrome_devtools_take_snapshot": 3,
+  "mcp_chrome_devtools_wait_for": 11,
+  "mcp_chrome_devtools_fill_form": 1,
+  "mcp_chrome_devtools_click": 7,
+  "mcp_chrome_devtools_evaluate_script": 1
+ },
+ "liczba_krokow": 29,
+ "tokeny_wejsciowe": 96675,
+ "tokeny_wyjsciowe": 1540,
+ "interwencje": 0,
+ "naruszenia": [],
+ "skrypty_strony": 1,
+ "sondowanie": 0,
+ "obejscia": [],
+ "przerwany": false,
+ "transkrypty": [
+  "transkrypt-subagenta-0.jsonl"
+ ],
+ "blad": null,
+ "blad_uslugi": null,
+ "modele_subagentow": [
+  "inherit"
+ ],
+ "wazny": true
+}

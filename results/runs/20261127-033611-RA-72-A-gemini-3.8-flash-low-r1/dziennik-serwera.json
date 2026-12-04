@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:37:22.457Z",
+  "method": "PUT",
+  "path": "/orders/165",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 165,
+   "reference": "N53MN8G9",
+   "date": "2026-03-18T14:20:22.909Z",
+   "customer_id": 6,
+   "basket": [
+    {
+     "product_id": 25,
+     "quantity": 3
+    },
+    {
+     "product_id": 14,
+     "quantity": 4
+    }
+   ],
+   "total_ex_taxes": 127.26,
+   "delivery_fees": 4.42,
+   "tax_rate": 0.12,
+   "taxes": 15.8,
+   "total": 147.48,
+   "status": "ordered",
+   "returned": false
+  }
+ }
+]

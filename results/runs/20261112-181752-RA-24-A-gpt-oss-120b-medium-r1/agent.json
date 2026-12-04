@@ -1,0 +1,29 @@
+{
+ "kod_wyjscia": 3,
+ "przekroczony_limit": false,
+ "status": "ERROR",
+ "deklaracja": "The browser subagent has been launched and is now navigating to the admin panel, logging in, and updating the stock values as you requested. I’ll let you know as soon as it finishes or if it needs any clarification.\n",
+ "id_rozmowy": "62541a2f-4c3c-4045-b439-8a94b9286b4e",
+ "model_zgloszony": "gpt-oss-120b-medium",
+ "czas_s": 18.1,
+ "narzedzia_glowne": [],
+ "narzedzia_subagenta": {
+  "mcp_chrome_devtools_new_page": 2,
+  "mcp_chrome_devtools_list_pages": 1,
+  "mcp_chrome_devtools_take_snapshot": 1
+ },
+ "liczba_krokow": 4,
+ "tokeny_wejsciowe": 26521,
+ "tokeny_wyjsciowe": 1009,
+ "interwencje": 0,
+ "naruszenia": [],
+ "skrypty_strony": 0,
+ "sondowanie": 0,
+ "obejscia": [],
+ "przerwany": false,
+ "transkrypty": [
+  "transkrypt-subagenta-0.jsonl"
+ ],
+ "blad": null,
+ "wazny": true
+}

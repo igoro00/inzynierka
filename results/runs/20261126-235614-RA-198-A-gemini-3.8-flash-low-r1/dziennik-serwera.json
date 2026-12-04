@@ -1,0 +1,34 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:57:51.721Z",
+  "method": "PUT",
+  "path": "/customers/852",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 852,
+   "first_name": "Dante",
+   "last_name": "Thompson",
+   "email": "Dante_Thompson@hotmail.com",
+   "address": "96179 Cedar Close",
+   "zipcode": "81869",
+   "city": "Beckertown",
+   "stateAbbr": "WY",
+   "avatar": "https://marmelab.com/posters/avatar-222.jpeg",
+   "birthday": "2026-10-20T11:33:20.365Z",
+   "first_seen": "2022-09-04T22:40:35.748Z",
+   "last_seen": "2026-07-21T07:38:34.840Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-04-29T02:49:09.034Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 5,
+   "total_spent": 1095.23
+  }
+ }
+]

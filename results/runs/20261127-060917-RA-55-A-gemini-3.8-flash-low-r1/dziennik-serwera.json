@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:11:14.040Z",
+  "method": "PUT",
+  "path": "/customers/543",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 543,
+   "first_name": "Kristopher",
+   "last_name": "Senger",
+   "email": "Kristopher.Senger@hotmail.com",
+   "address": "83319 River Street",
+   "zipcode": "51207",
+   "city": "Garlandboro",
+   "stateAbbr": "TN",
+   "avatar": "https://marmelab.com/posters/avatar-145.jpeg",
+   "birthday": "2026-09-17T14:31:55.162Z",
+   "first_seen": "2023-07-07T05:59:02.978Z",
+   "last_seen": "2024-12-24T10:20:22.970Z",
+   "has_ordered": true,
+   "latest_purchase": "2024-10-15T16:40:20.263Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "reviewer"
+   ],
+   "nb_orders": 1,
+   "total_spent": 1138.29
+  }
+ }
+]

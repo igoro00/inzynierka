@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:42:08.853Z",
+  "method": "PUT",
+  "path": "/customers/61",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 61,
+   "first_name": "Olen",
+   "last_name": "Crooks",
+   "email": "Olen_Crooks26@gmail.com",
+   "address": "376 Riley Throughway",
+   "zipcode": "93340",
+   "city": "Krajcikfurt",
+   "stateAbbr": "VA",
+   "avatar": "https://marmelab.com/posters/avatar-12.jpeg",
+   "birthday": "2026-09-17T01:48:40.857Z",
+   "first_seen": "2025-10-05T17:27:50.754Z",
+   "last_seen": "2026-07-22T18:17:10.290Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-07-10T11:40:29.779Z",
+   "has_newsletter": true,
+   "groups": [
+    "collector",
+    "compulsive"
+   ],
+   "nb_orders": 6,
+   "total_spent": 2149.35
+  }
+ }
+]

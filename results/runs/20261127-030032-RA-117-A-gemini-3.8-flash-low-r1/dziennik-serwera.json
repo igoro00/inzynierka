@@ -1,0 +1,18 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:02:56.800Z",
+  "method": "POST",
+  "path": "/reviews",
+  "collection": "reviews",
+  "status": 201,
+  "body": {
+   "status": "pending",
+   "customer_id": 23,
+   "product_id": 95,
+   "date": "2026-11-01T12:00:34.229Z",
+   "rating": 5,
+   "comment": "Bought Touch Line and rated it 5 out of 5."
+  }
+ }
+]

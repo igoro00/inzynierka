@@ -1,0 +1,57 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-07T22:00:06.894Z",
+  "method": "PUT",
+  "path": "/reviews/166",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "rejected"
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-07T22:00:06.894Z",
+  "method": "PUT",
+  "path": "/reviews/132",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "rejected"
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-07T22:00:06.894Z",
+  "method": "PUT",
+  "path": "/reviews/130",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "rejected"
+  }
+ },
+ {
+  "seq": 4,
+  "t": "2026-11-07T22:00:06.896Z",
+  "method": "PUT",
+  "path": "/reviews/41",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "rejected"
+  }
+ },
+ {
+  "seq": 5,
+  "t": "2026-11-07T22:00:06.896Z",
+  "method": "PUT",
+  "path": "/reviews/131",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "rejected"
+  }
+ }
+]

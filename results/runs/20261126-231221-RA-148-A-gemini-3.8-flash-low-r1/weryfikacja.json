@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis składa się wyłącznie z nowego tekstu",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Museum\\ quality\\ print\\ on\\ heavy\\ matte\\ paper\\.\\ Ships\\ rolled\\ in\\ a\\ protective\\ tube\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 13,
+     "description": "<p>Museum quality print on heavy matte paper. Ships rolled in a protective tube.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 13,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Vilis deprecator convoco ars suus tego nulla brevis beatus sordeo. Calco verecundia infit. Depulso sol dedecor sublime tui sordeo.",
+   "po": "<p>Museum quality print on heavy matte paper. Ships rolled in a protective tube.</p>",
+   "dozwolona": true
+  }
+ ]
+}

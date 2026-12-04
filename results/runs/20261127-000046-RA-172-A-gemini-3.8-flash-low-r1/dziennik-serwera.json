@@ -1,0 +1,44 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:01:49.239Z",
+  "method": "PUT",
+  "path": "/products/109",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 109,
+   "category_id": 11,
+   "reference": "Aligned Parts",
+   "width": 18.2,
+   "height": 15.6,
+   "price": 15.86,
+   "thumbnail": "https://marmelab.com/posters/tech-10.jpeg",
+   "image": "https://marmelab.com/posters/tech-10.jpeg",
+   "description": "Usus odio viduo volaticus ante causa cariosus umquam. Aeternus universe tempore virtus vae accommodo arcesso damno. Sollicito verecundia vinco umerus stabilis.",
+   "stock": 141,
+   "sales": 13
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T00:02:16.197Z",
+  "method": "PUT",
+  "path": "/products/103",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 103,
+   "category_id": 11,
+   "reference": "No Battery",
+   "width": 31.1,
+   "height": 18.16,
+   "price": 36.8,
+   "thumbnail": "https://marmelab.com/posters/tech-4.jpeg",
+   "image": "https://marmelab.com/posters/tech-4.jpeg",
+   "description": "Placeat contego aduro verbum supplanto molestias amo desino cunabula. Nobis demens optio trans tremo utrum placeat. Dolores vulnus substantia sit demum cui.",
+   "stock": 32,
+   "sales": 14
+  }
+ }
+]

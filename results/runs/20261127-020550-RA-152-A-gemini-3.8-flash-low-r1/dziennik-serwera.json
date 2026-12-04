@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:07:16.384Z",
+  "method": "PUT",
+  "path": "/products/49",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 49,
+   "category_id": 4,
+   "reference": "Rainy Glass",
+   "width": 19.38,
+   "height": 17.02,
+   "price": 18.57,
+   "thumbnail": "https://marmelab.com/posters/city-10.jpeg",
+   "image": "https://marmelab.com/posters/city-10.jpeg",
+   "description": "<p>Exclusive design printed with archival inks on 250 gsm paper.</p>",
+   "stock": 126,
+   "sales": 14
+  }
+ }
+]

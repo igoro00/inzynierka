@@ -1,0 +1,70 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "reviews[{'id': {'jeden_z': [67, 79, 144, 266]}}] ma {'status': 'accepted'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "accepted"
+   },
+   "rzeczywiste": [
+    {
+     "id": 67,
+     "status": "accepted"
+    },
+    {
+     "id": 79,
+     "status": "accepted"
+    },
+    {
+     "id": 144,
+     "status": "accepted"
+    },
+    {
+     "id": 266,
+     "status": "accepted"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 67,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 79,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 144,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 266,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  }
+ ]
+}

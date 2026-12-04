@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:09:56.613Z",
+  "method": "PUT",
+  "path": "/products/58",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 58,
+   "category_id": 5,
+   "reference": "California Poppy",
+   "width": 26.56,
+   "height": 26.47,
+   "price": 45.79,
+   "thumbnail": "https://marmelab.com/posters/flowers-9.jpeg",
+   "image": "https://marmelab.com/posters/flowers-9.jpeg",
+   "description": "<p>Adficio vito delego ultio surculus. Trepide deficio usque admitto quisquam praesentium umquam. Accendo totam voluptates utroque carpo caput odit. Frame sold separately.</p>",
+   "stock": 62,
+   "sales": 25
+  }
+ }
+]

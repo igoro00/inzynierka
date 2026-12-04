@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:04:33.828Z",
+  "method": "PUT",
+  "path": "/products/1",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 1,
+   "category_id": 0,
+   "reference": "Dog Grass",
+   "width": 27.13,
+   "height": 23.86,
+   "price": 40.83,
+   "thumbnail": "https://marmelab.com/posters/animals-2.jpeg",
+   "image": "https://marmelab.com/posters/animals-2.jpeg",
+   "description": "Cohaero currus amitto communis. Subnecto vergo angustus pecco tot alo. Torrens tempore conor cupressus verto vinculum corpus autem adulescens concido.",
+   "stock": 40,
+   "sales": 29
+  }
+ }
+]

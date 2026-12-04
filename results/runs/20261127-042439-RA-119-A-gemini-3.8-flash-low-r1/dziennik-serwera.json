@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:30:24.274Z",
+  "method": "PUT",
+  "path": "/customers/122",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 122,
+   "first_name": "Ethel",
+   "last_name": "O'Connell",
+   "email": "Ethel_OConnell40@gmail.com",
+   "address": "591 Grange Avenue",
+   "zipcode": "13772",
+   "city": "Levittown",
+   "stateAbbr": "WI",
+   "avatar": "https://marmelab.com/posters/avatar-36.jpeg",
+   "birthday": "2026-09-10T07:52:02.168Z",
+   "first_seen": "2023-07-04T18:32:48.044Z",
+   "last_seen": "2025-12-01T09:55:31.770Z",
+   "has_ordered": true,
+   "latest_purchase": "2025-10-19T07:07:26.298Z",
+   "has_newsletter": false,
+   "groups": [
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 4,
+   "total_spent": 598.7900000000001
+  }
+ }
+]

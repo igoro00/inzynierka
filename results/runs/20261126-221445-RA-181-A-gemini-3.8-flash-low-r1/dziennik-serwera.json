@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T22:16:03.006Z",
+  "method": "PUT",
+  "path": "/customers/849",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 849,
+   "first_name": "Maudie",
+   "last_name": "Klein",
+   "email": "Maudie_Klein@hotmail.com",
+   "address": "95327 13th Street",
+   "zipcode": "26421-6371",
+   "city": "Carolina",
+   "stateAbbr": "MA",
+   "avatar": "https://marmelab.com/posters/avatar-220.jpeg",
+   "birthday": "2026-09-17T03:11:02.086Z",
+   "first_seen": "2025-11-03T09:52:36.431Z",
+   "last_seen": "2026-08-25T19:06:00.454Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-05-20T09:35:02.278Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "returns"
+   ],
+   "nb_orders": 1,
+   "total_spent": 163.98
+  }
+ }
+]

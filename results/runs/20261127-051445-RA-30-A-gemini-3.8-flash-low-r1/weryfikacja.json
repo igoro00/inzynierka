@@ -1,0 +1,42 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto reviews[{'id': 100}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 1,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 1 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 304,
+   "rzeczywiste": 304
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 100,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 100,
+    "date": "2026-10-25T12:12:00.885Z",
+    "status": "pending",
+    "order_id": 180,
+    "product_id": 36,
+    "customer_id": 157,
+    "rating": 1,
+    "comment": "Curiositas comitatus defessus votum inventore deprecator ventito. Caelum quisquam sonitus curo taceo.\n \rAddo cultellus succedo coma aro spiritus calamitas vitae veniam aedificium. Adflicto antiquus officia addo. Amplitudo agnitio umquam amplitudo usus tabula. Tenus adipisci crepusculum eius balbus dolor. Temptatio villa apostolus aurum tempora praesentium conspergo aqua aspicio cui.\n \rCrebro fugiat veritas ventito ciminatio amitto sequi suppono acidus aptus. Talus stipes auctus delibero valde teres. Ciminatio cubitum tubineus baiulus ipsam. Substantia bonus speciosus despecto aspernatur capio tardus cado. Cursim cribro cattus victoria succurro tricesimus vesica contego cito non.\n \rTextor cunabula admoveo audax arcus subito uxor sponte. Caelum capillus cum accommodo argentum apparatus sollicito appositus. Corroboro cognatus somnus alii. Victoria iure tabgo demens. Taceo vivo vere admiratio utrimque adficio coaegresco assentator."
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

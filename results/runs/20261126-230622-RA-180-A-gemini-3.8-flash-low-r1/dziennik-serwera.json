@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:07:39.628Z",
+  "method": "PUT",
+  "path": "/customers/703",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 703,
+   "first_name": "Dena",
+   "last_name": "Huels",
+   "email": "Dena.Huels@yahoo.com",
+   "address": "584 W Front Street",
+   "zipcode": "51856-1683",
+   "city": "Port Queenie",
+   "stateAbbr": "AZ",
+   "avatar": "https://marmelab.com/posters/avatar-179.jpeg",
+   "birthday": "2026-10-05T23:52:24.808Z",
+   "first_seen": "2026-08-17T01:43:16.030Z",
+   "last_seen": "2026-08-28T20:08:32.646Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-26T02:57:33.218Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "regular"
+   ],
+   "nb_orders": 1,
+   "total_spent": 92.17
+  }
+ }
+]

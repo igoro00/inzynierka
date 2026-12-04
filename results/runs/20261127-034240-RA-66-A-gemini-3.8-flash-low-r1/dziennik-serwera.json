@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:44:23.158Z",
+  "method": "PUT",
+  "path": "/orders/578",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 578,
+   "reference": "VIKWD4VB",
+   "date": "2026-09-28T12:32:07.776Z",
+   "customer_id": 313,
+   "basket": [
+    {
+     "product_id": 86,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 15.01,
+   "delivery_fees": 4.26,
+   "tax_rate": 0.2,
+   "taxes": 3.85,
+   "total": 23.12,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

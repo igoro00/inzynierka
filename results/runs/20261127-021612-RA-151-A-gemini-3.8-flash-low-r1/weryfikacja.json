@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Maiores\\ aureus\\ eaque\\ animi\\ perferendis\\ a.*Limited\\ edition\\ of\\ 200\\ numbered\\ copies\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 40,
+     "description": "<p>Maiores aureus eaque animi perferendis acceptus vitiosus sed vergo sophismata. Iste vulgo aperio abeo soleo demulceo. Aeneus communis decumbo cunabula canis. Limited edition of 200 numbered copies.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 40,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Maiores aureus eaque animi perferendis acceptus vitiosus sed vergo sophismata. Iste vulgo aperio abeo soleo demulceo. Aeneus communis decumbo cunabula canis.",
+   "po": "<p>Maiores aureus eaque animi perferendis acceptus vitiosus sed vergo sophismata. Iste vulgo aperio abeo soleo demulceo. Aeneus communis decumbo cunabula canis. Limited edition of 200 numbered copies.</p>",
+   "dozwolona": true
+  }
+ ]
+}

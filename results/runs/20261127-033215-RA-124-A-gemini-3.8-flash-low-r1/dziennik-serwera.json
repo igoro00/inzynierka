@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:35:44.625Z",
+  "method": "PUT",
+  "path": "/customers/176",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 176,
+   "first_name": "Easter",
+   "last_name": "Glover",
+   "email": "Easter.Glover59@hotmail.com",
+   "address": "53651 Anahi Haven",
+   "zipcode": "67447",
+   "city": "East Providence",
+   "stateAbbr": "FL",
+   "avatar": "https://marmelab.com/posters/avatar-50.jpeg",
+   "birthday": "2026-09-13T01:22:04.218Z",
+   "first_seen": "2024-05-27T11:35:35.719Z",
+   "last_seen": "2026-09-05T15:07:27.647Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-01T16:34:51.602Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "compulsive"
+   ],
+   "nb_orders": 6,
+   "total_spent": 2117.7
+  }
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'first_name': 'Arely', 'last_name': 'Adams'}] ma {'birthday': {'data': '1990-03-14'}}",
+   "sukces": true,
+   "oczekiwane": {
+    "birthday": {
+     "data": "1990-03-14"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 197,
+     "birthday": "1990-03-14"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 197,
+   "rodzaj": "zmiana",
+   "pole": "birthday",
+   "przed": "2026-10-21T04:32:38.843Z",
+   "po": "1990-03-14",
+   "dozwolona": true
+  }
+ ]
+}

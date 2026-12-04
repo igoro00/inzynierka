@@ -1,0 +1,42 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto reviews[{'id': 272}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 1,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 1 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 304,
+   "rzeczywiste": 304
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 272,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 272,
+    "date": "2026-09-10T08:13:24.350Z",
+    "status": "accepted",
+    "order_id": 538,
+    "product_id": 113,
+    "customer_id": 118,
+    "rating": 1,
+    "comment": "Cogito atrocitas decipio illum acervus animus vomica abutor conicio. Ultra ago celebrer adficio. Thema veritatis thymbra. Spiritus coniuratio labore. Demitto provident tolero in vindico assumenda voro.\n \rSuadeo theatrum patria turpis. Cur vox adfero cubicularis aequus adsum truculenter turbo. Veritas canis auxilium. Decretum vulnus suffragium ventus adhaero amor.\n \rClementia ipsam candidus officiis amicitia angustus veniam. Quo quisquam desipio calamitas varietas coerceo. Sit tenus odio laboriosam usus argentum vestrum cum.\n \rTorrens conor voro chirographum delego sublime aequus attollo urbs. Aperte harum aequus. Compono itaque tremo rem iste depopulo. Testimonium articulus sto. Dicta assentator cauda video urbs ago pauper itaque validus spargo. Viridis autem conculco.\n \rArmarium audentia comminor advoco. Tamquam cubo demitto aspicio acquiro defendo surculus caute. Solium conservo abduco apparatus varietas bibo."
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

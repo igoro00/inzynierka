@@ -1,0 +1,32 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:46:25.945Z",
+  "method": "PUT",
+  "path": "/customers/57",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 57,
+   "first_name": "Justice",
+   "last_name": "Spinka",
+   "email": "Justice.Spinka@yahoo.com",
+   "address": "995 Shanel Fall",
+   "zipcode": "62216",
+   "city": "East Saigeworth",
+   "stateAbbr": "MA",
+   "avatar": "https://marmelab.com/posters/avatar-11.jpeg",
+   "birthday": "2026-10-07T22:23:36.056Z",
+   "first_seen": "2025-12-28T23:33:50.035Z",
+   "last_seen": "2026-09-03T17:26:08.101Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-29T06:45:24.046Z",
+   "has_newsletter": true,
+   "groups": [
+    "collector"
+   ],
+   "nb_orders": 5,
+   "total_spent": 1285.72
+  }
+ }
+]

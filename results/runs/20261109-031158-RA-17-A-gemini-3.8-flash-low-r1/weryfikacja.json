@@ -1,0 +1,44 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "reviews[{'product_id': 116, 'status': 'pending', 'rating': 1}] ma {'status': 'rejected'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "rejected"
+   },
+   "rzeczywiste": [
+    {
+     "id": 77,
+     "status": "rejected"
+    },
+    {
+     "id": 187,
+     "status": "rejected"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 77,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 187,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": true
+  }
+ ]
+}

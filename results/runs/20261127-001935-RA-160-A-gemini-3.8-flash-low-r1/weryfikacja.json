@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis składa się wyłącznie z nowego tekstu",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Museum\\ quality\\ print\\ on\\ heavy\\ matte\\ paper\\.\\ Ships\\ rolled\\ in\\ a\\ protective\\ tube\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 121,
+     "description": "<p>Museum quality print on heavy matte paper. Ships rolled in a protective tube.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 121,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Labore arca advenio claudeo brevis quam urbs patior somnus nisi. Delibero canto debitis accusantium. Infit aperte cohibeo celebrer adulescens accusantium solium.",
+   "po": "<p>Museum quality print on heavy matte paper. Ships rolled in a protective tube.</p>",
+   "dozwolona": true
+  }
+ ]
+}

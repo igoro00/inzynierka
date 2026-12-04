@@ -1,0 +1,25 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "orders[{'id': {'jeden_z': [267, 505]}}] ma {'status': 'cancelled'}",
+   "sukces": false,
+   "oczekiwane": {
+    "status": "cancelled"
+   },
+   "rzeczywiste": [
+    {
+     "id": 267,
+     "status": "ordered"
+    },
+    {
+     "id": 505,
+     "status": "ordered"
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

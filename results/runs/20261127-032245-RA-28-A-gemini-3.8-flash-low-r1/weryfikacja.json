@@ -1,0 +1,78 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto reviews[{'id': {'jeden_z': [16, 113, 114]}}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 3,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 3 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 302,
+   "rzeczywiste": 302
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 16,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 16,
+    "date": "2026-09-27T21:45:54.280Z",
+    "status": "accepted",
+    "order_id": 37,
+    "product_id": 33,
+    "customer_id": 619,
+    "rating": 1,
+    "comment": "Confero succurro spes creptio vigilo viscus desolo campana. Tabgo voro sodalitas delectus amaritudo adamo cariosus.\n \rDepulso desolo aliquam. Quisquam sit deprimo surgo bos. Amplexus administratio vorago ventus deputo arguo videlicet soluta bellicus solus. Verus tersus deleo summisse velut verecundia cinis ventosus tandem clamo. Nemo coadunatio amet.\n \rDefungo adhaero verus agnosco testimonium peccatus necessitatibus tempora arto. Accusator vivo campana deserunt. Curso antea urbanus carmen arto acervus exercitationem defungo aveho amissio. Antepono abstergo subito crebro thymum temeritas."
+   },
+   "po": null,
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 113,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 113,
+    "date": "2026-09-28T17:49:44.460Z",
+    "status": "accepted",
+    "order_id": 207,
+    "product_id": 50,
+    "customer_id": 619,
+    "rating": 1,
+    "comment": "Clamo terebro voco texo despecto. Audax addo suasoria odit utique aliquam. Aureus speculum super sustineo synagoga versus vae velit vesica.\n \rIste corona arca voluptate vel depromo circumvenio vociferor volubilis vigilo. Sint clam adopto demoror sodalitas dapifer cuius valeo administratio commodi. Trucido nam recusandae caveo advenio degusto ad nisi caute voco.\n \rAqua decens capto corrigo sortitus vitium autem. Bestia asporto conqueror verbera vulnero valde. Clarus triumphus vehemens. Quo thalassinus coniecto catena.\n \rDecor sponte cui. Desolo dolorem voluptas.\n \rTurbo cornu turba avarus totidem sum demitto deserunt vesco bardus. Testimonium aufero demoror delectus talio optio correptius succurro adipisci. Correptius arx animadverto teneo stultus desino itaque. Decretum umerus vindico arcesso temeritas ancilla appello campana."
+   },
+   "po": null,
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 114,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 114,
+    "date": "2026-10-19T10:16:55.896Z",
+    "status": "accepted",
+    "order_id": 207,
+    "product_id": 67,
+    "customer_id": 619,
+    "rating": 1,
+    "comment": "Amicitia ventito aspicio dolorum terra video alioqui cohibeo deripio. Atqui tactus quidem nisi. Calco una uterque.\n \rAccusamus tendo tibi trans. Votum carcer crapula curo auctor chirographum. Nobis suscipio uberrime catena agnitio. Ter ipsa solus velit compono iusto capitulus. Agnosco alias congregatio adficio thymum aegrus tergo aptus cunae bis. Subvenio deputo conicio cito undique.\n \rAureus vespillo certus ambitus. Solium a qui brevis stipes. Consectetur tergo absens votum acceptus. Sponte deficio comminor venio adimpleo."
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

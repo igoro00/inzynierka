@@ -1,0 +1,63 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T02:27:14.558Z",
+  "method": "PUT",
+  "path": "/customers/91",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 91,
+   "first_name": "Newton",
+   "last_name": "Luettgen",
+   "email": "Newton_Luettgen@gmail.com",
+   "address": "7 Harbour Road",
+   "zipcode": "10082-3694",
+   "city": "Portsmouth",
+   "stateAbbr": "IN",
+   "avatar": "https://marmelab.com/posters/avatar-24.jpeg",
+   "birthday": "2026-09-23T08:28:10.086Z",
+   "first_seen": "2026-09-19T05:50:12.971Z",
+   "last_seen": "2026-10-23T21:20:09.380Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-10T17:21:53.293Z",
+   "has_newsletter": true,
+   "groups": [
+    "collector"
+   ],
+   "nb_orders": 5,
+   "total_spent": 1027.76
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-09T02:27:49.326Z",
+  "method": "PUT",
+  "path": "/orders/556",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 556,
+   "reference": "EG6ELYQI",
+   "date": "2026-10-10T17:21:53.293Z",
+   "customer_id": 91,
+   "basket": [
+    {
+     "product_id": 79,
+     "quantity": 3
+    },
+    {
+     "product_id": 70,
+     "quantity": 4
+    }
+   ],
+   "total_ex_taxes": 161.07,
+   "delivery_fees": 7.47,
+   "tax_rate": 0.12,
+   "taxes": 20.22,
+   "total": 188.76,
+   "status": "delivered",
+   "returned": false
+  }
+ }
+]

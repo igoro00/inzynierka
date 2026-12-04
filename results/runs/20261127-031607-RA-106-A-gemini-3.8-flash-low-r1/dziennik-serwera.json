@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:17:46.499Z",
+  "method": "PUT",
+  "path": "/products/90",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 90,
+   "category_id": 9,
+   "reference": "Feather Ball",
+   "width": 14.12,
+   "height": 25.23,
+   "price": 21.32,
+   "thumbnail": "https://marmelab.com/posters/sports-1.jpeg",
+   "image": "https://marmelab.com/posters/sports-1.jpeg",
+   "description": "Vado civitas triumphus decimus vindico tener tamdiu. Accusantium depraedor sui angustus vilicus. Vae amoveo adeptio universe ab suscipio sollicito calcar vesco.",
+   "stock": 5,
+   "sales": 16
+  }
+ }
+]

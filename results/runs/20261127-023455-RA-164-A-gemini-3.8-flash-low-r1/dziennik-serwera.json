@@ -1,0 +1,65 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:36:13.158Z",
+  "method": "PUT",
+  "path": "/products/25",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 25,
+   "category_id": 2,
+   "reference": "Shake Hands",
+   "width": 32.62,
+   "height": 13.06,
+   "price": 25.94,
+   "thumbnail": "https://marmelab.com/posters/business-6.jpeg",
+   "image": "https://marmelab.com/posters/business-6.jpeg",
+   "description": "Creo coepi trepide aranea acer xiphias degero illo suscipit balbus. Altus ventosus verus audacia ullus solus ducimus uredo. Bardus consectetur minima aiunt crur.",
+   "stock": 25,
+   "sales": 31
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T02:36:39.190Z",
+  "method": "PUT",
+  "path": "/products/22",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 22,
+   "category_id": 2,
+   "reference": "White Clock",
+   "width": 10.18,
+   "height": 17.85,
+   "price": 11.34,
+   "thumbnail": "https://marmelab.com/posters/business-3.jpeg",
+   "image": "https://marmelab.com/posters/business-3.jpeg",
+   "description": "Vilitas credo cunabula arguo caveo contego velit eos. Canonicus hic vicissitudo denuncio curvo armarium. Vulnus spero ducimus subnecto.",
+   "stock": 25,
+   "sales": 22
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-27T02:37:12.582Z",
+  "method": "PUT",
+  "path": "/products/23",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 23,
+   "category_id": 2,
+   "reference": "Work Suit",
+   "width": 25.59,
+   "height": 29.47,
+   "price": 41.41,
+   "thumbnail": "https://marmelab.com/posters/business-4.jpeg",
+   "image": "https://marmelab.com/posters/business-4.jpeg",
+   "description": "Colo stillicidium patria vigor vulticulus adopto tricesimus quibusdam vesica video. Cubicularis venio patior ciminatio aperiam comedo triumphus alias. Quae angustus campana advenio adulatio titulus vomito ventosus cauda vespillo.",
+   "stock": 25,
+   "sales": 22
+  }
+ }
+]

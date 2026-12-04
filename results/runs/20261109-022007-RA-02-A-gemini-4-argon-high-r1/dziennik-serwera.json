@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T02:22:57.453Z",
+  "method": "PUT",
+  "path": "/products/5",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 5,
+   "category_id": 0,
+   "reference": "Pelican Pier",
+   "width": 12.09,
+   "height": 23.28,
+   "price": 16.89,
+   "thumbnail": "https://marmelab.com/posters/animals-6.jpeg",
+   "image": "https://marmelab.com/posters/animals-6.jpeg",
+   "description": "Ademptio umbra verus vorax utroque voluntarius desino. Quibusdam tibi ipsam ceno. Tabgo cruciamentum tripudio accusamus corporis.",
+   "stock": 25,
+   "sales": 14
+  }
+ }
+]

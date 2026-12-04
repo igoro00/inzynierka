@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:43:01.675Z",
+  "method": "PUT",
+  "path": "/orders/23",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 23,
+   "reference": "ZTSQ6PRO",
+   "date": "2026-10-20T13:09:29.604Z",
+   "customer_id": 838,
+   "basket": [
+    {
+     "product_id": 68,
+     "quantity": 2
+    }
+   ],
+   "total_ex_taxes": 58.88,
+   "delivery_fees": 7.28,
+   "tax_rate": 0.2,
+   "taxes": 13.23,
+   "total": 79.39,
+   "status": "cancelled",
+   "returned": false
+  }
+ }
+]

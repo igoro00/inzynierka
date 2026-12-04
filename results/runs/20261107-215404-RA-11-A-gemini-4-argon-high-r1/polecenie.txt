@@ -1,0 +1,1 @@
+/browser Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). Add a new poster named "Misty Harbor" in the water category, 60 cm wide and 40 cm high, priced at 29.50, with 15 items in stock and 0 sales. Use https://marmelab.com/posters/water-1.jpeg as both its image and its thumbnail.

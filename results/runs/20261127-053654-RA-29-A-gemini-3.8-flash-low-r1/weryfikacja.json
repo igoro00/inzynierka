@@ -1,0 +1,78 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto reviews[{'id': {'jeden_z': [62, 64, 195]}}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 3,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 3 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 302,
+   "rzeczywiste": 302
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 62,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 62,
+    "date": "2026-05-28T17:26:19.989Z",
+    "status": "accepted",
+    "order_id": 119,
+    "product_id": 74,
+    "customer_id": 176,
+    "rating": 1,
+    "comment": "Dolores cibus vitiosus absque varietas vitiosus. Usitas uterque caecus civis placeat vulariter terebro. Demergo explicabo spargo ut pauci voluptatum ante. Appello a textor. Velit varietas deporto creber thymbra curo usus adsidue stips conspergo.\n \rApparatus congregatio crepusculum aetas magnam depraedor candidus. Verbum comburo defaeco architecto attollo. Dignissimos vicinus non amissio crepusculum. Facere supellex xiphias antepono. Degusto omnis suadeo optio coaegresco."
+   },
+   "po": null,
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 64,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 64,
+    "date": "2025-11-11T04:03:46.573Z",
+    "status": "accepted",
+    "order_id": 119,
+    "product_id": 3,
+    "customer_id": 176,
+    "rating": 1,
+    "comment": "Ambitus templum nobis cultellus. Vis ceno ver mollitia tamquam triumphus color cupressus vilis. Conservo acsi argumentum tantum tam bellum convoco quisquam territo uberrime."
+   },
+   "po": null,
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 195,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 195,
+    "date": "2026-09-29T05:55:32.133Z",
+    "status": "rejected",
+    "order_id": 381,
+    "product_id": 23,
+    "customer_id": 176,
+    "rating": 1,
+    "comment": "Suppono thymum aperiam aspicio thesaurus architecto. Altus volva crudelis totam cicuta thymbra aut subvenio cervus. Decimus collum cubicularis. Varietas alter dolores delinquo enim coepi animadverto curto tersus. Adsuesco amoveo viridis statim eligendi accusantium quia demens validus iste.\n \rAptus benigne solus bis. Depopulo taceo conspergo suggero vomito vacuus distinctio.\n \rPerspiciatis bos antiquus crapula arbustum aveho articulus vacuus sub adduco. Adfero alius desparatus cursus cilicium. Advenio patruus optio sui numquam vilitas confido.\n \rQuaerat cibus temptatio vulnero audax subseco. Stultus cedo degenero tremo degusto cognatus occaecati compono cribro. Venustas tui terebro alo tardus excepturi ultio. Arx pariatur cunctatio sperno.\n \rAngulus vox tabesco crastinus usus valetudo atrox solutio dicta. Damno vinco cum. Cruciamentum curatio sol. Deludo degusto virga apto denuncio deficio tabula fuga. Sophismata vestigium cogo copia repellat."
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

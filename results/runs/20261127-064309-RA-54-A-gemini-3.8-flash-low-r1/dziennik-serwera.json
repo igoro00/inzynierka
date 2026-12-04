@@ -1,0 +1,32 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:44:49.642Z",
+  "method": "PUT",
+  "path": "/customers/593",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 593,
+   "first_name": "Derrick",
+   "last_name": "Smith",
+   "email": "Derrick.Smith5@yahoo.com",
+   "address": "9080 Crescent Road",
+   "zipcode": "82358",
+   "city": "Adanfurt",
+   "stateAbbr": "MS",
+   "avatar": "https://marmelab.com/posters/avatar-156.jpeg",
+   "birthday": "2026-10-24T00:45:30.996Z",
+   "first_seen": "2022-10-09T08:11:26.404Z",
+   "last_seen": "2023-10-13T12:23:43.254Z",
+   "has_ordered": true,
+   "latest_purchase": "2023-10-06T09:17:12.374Z",
+   "has_newsletter": true,
+   "groups": [
+    "collector"
+   ],
+   "nb_orders": 5,
+   "total_spent": 981.1999999999998
+  }
+ }
+]

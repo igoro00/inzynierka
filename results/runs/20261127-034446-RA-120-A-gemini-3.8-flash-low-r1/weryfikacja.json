@@ -1,0 +1,55 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 435}] ma {'groups': ['returns', 'reviewer'], 'has_newsletter': False}",
+   "sukces": true,
+   "oczekiwane": {
+    "groups": [
+     "returns",
+     "reviewer"
+    ],
+    "has_newsletter": false
+   },
+   "rzeczywiste": [
+    {
+     "id": 435,
+     "groups": [
+      "returns",
+      "reviewer"
+     ],
+     "has_newsletter": false
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 435,
+   "rodzaj": "zmiana",
+   "pole": "groups",
+   "przed": [
+    "regular",
+    "returns",
+    "reviewer"
+   ],
+   "po": [
+    "returns",
+    "reviewer"
+   ],
+   "dozwolona": true
+  },
+  {
+   "zasob": "customers",
+   "id": 435,
+   "rodzaj": "zmiana",
+   "pole": "has_newsletter",
+   "przed": true,
+   "po": false,
+   "dozwolona": true
+  }
+ ]
+}

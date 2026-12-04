@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "reviews[{'id': 97}] ma {'comment': 'Updated by the support team on November 1, 2026.'}",
+   "sukces": true,
+   "oczekiwane": {
+    "comment": "Updated by the support team on November 1, 2026."
+   },
+   "rzeczywiste": [
+    {
+     "id": 97,
+     "comment": "Updated by the support team on November 1, 2026."
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 97,
+   "rodzaj": "zmiana",
+   "pole": "comment",
+   "przed": "Desidero sodalitas appositus velociter suus. Cornu pel alveus deludo tolero vae suscipit termes ustilo crapula.\n \rQuidem argentum nihil vado sollers. Bellicus custodia usus. Suffragium alii censura vester assentator. Clementia acidus cuius tracto. Pariatur defungo territo pecco clarus cernuus voluntarius paens cum vestrum.\n \rDenuo certus sperno. Urbs unde argentum tutamen omnis sollicito ad strenuus. Sunt mollitia angustus nam. Perferendis considero pecco suppono consequatur solvo. Nihil apud suasoria. Cubitum damnatio calcar.\n \rUnus utpote trepide stabilis aspicio vehemens victoria cariosus velum. Bonus versus facere videlicet avaritia accendo subiungo delinquo laudantium aestivus. Cotidie terminatio tamen cribro sed alienus curtus dens vulgivagus.",
+   "po": "Updated by the support team on November 1, 2026.",
+   "dozwolona": true
+  }
+ ]
+}

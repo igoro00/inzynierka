@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:07:39.233Z",
+  "method": "PUT",
+  "path": "/orders/112",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 112,
+   "reference": "F3BZDOOM",
+   "date": "2025-11-12T16:33:35.726Z",
+   "customer_id": 76,
+   "basket": [
+    {
+     "product_id": 51,
+     "quantity": 2
+    },
+    {
+     "product_id": 1,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 127.31,
+   "delivery_fees": 6.94,
+   "tax_rate": 0.17,
+   "taxes": 22.82,
+   "total": 157.07,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:23:00.971Z",
+  "method": "PUT",
+  "path": "/customers/6",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 6,
+   "first_name": "Stan",
+   "last_name": "Flatley",
+   "email": "Stan_Flatley@gmail.com",
+   "address": "87441 Hawthorn Close",
+   "zipcode": "71653",
+   "city": "Boganfurt",
+   "stateAbbr": "MD",
+   "avatar": "https://marmelab.com/posters/avatar-1.jpeg",
+   "birthday": "2026-09-22T03:18:00.272Z",
+   "first_seen": "2025-07-11T10:32:59.602Z",
+   "last_seen": "2026-04-04T22:58:52.489Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-03-31T08:13:55.836Z",
+   "has_newsletter": false,
+   "groups": [
+    "reviewer",
+    "collector"
+   ],
+   "nb_orders": 5,
+   "total_spent": 680.33
+  }
+ }
+]

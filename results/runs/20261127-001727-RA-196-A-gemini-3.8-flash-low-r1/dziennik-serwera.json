@@ -1,0 +1,34 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:19:09.215Z",
+  "method": "PUT",
+  "path": "/customers/385",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 385,
+   "first_name": "Roy",
+   "last_name": "Von",
+   "email": "Roy_Von@hotmail.com",
+   "address": "827 Casper-Hilll Route",
+   "zipcode": "94366-5768",
+   "city": "Rolfsonboro",
+   "stateAbbr": "IA",
+   "avatar": "https://marmelab.com/posters/avatar-104.jpeg",
+   "birthday": "2026-09-24T17:49:03.303Z",
+   "first_seen": "2024-02-23T04:55:18.395Z",
+   "last_seen": "2026-08-23T07:28:42.199Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-11T17:20:09.937Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "returns",
+    "collector"
+   ],
+   "nb_orders": 1,
+   "total_spent": 124.62
+  }
+ }
+]

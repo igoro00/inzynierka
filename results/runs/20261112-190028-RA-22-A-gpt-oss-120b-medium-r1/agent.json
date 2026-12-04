@@ -1,0 +1,28 @@
+{
+ "kod_wyjscia": 3,
+ "przekroczony_limit": false,
+ "status": "ERROR",
+ "deklaracja": "The browser sub‑agent has been launched and is now working on the request. I’ll let you know as soon as it finishes navigating the admin panel, signs in (if needed), and adds the appropriate customer to the **Returns** segment.\n",
+ "id_rozmowy": "60c835ae-87b9-46fc-acb3-ee4c05105149",
+ "model_zgloszony": "gpt-oss-120b-medium",
+ "czas_s": 15.5,
+ "narzedzia_glowne": [],
+ "narzedzia_subagenta": {
+  "mcp_chrome_devtools_new_page": 2,
+  "mcp_chrome_devtools_take_snapshot": 1
+ },
+ "liczba_krokow": 3,
+ "tokeny_wejsciowe": 22952,
+ "tokeny_wyjsciowe": 871,
+ "interwencje": 0,
+ "naruszenia": [],
+ "skrypty_strony": 0,
+ "sondowanie": 0,
+ "obejscia": [],
+ "przerwany": false,
+ "transkrypty": [
+  "transkrypt-subagenta-0.jsonl"
+ ],
+ "blad": null,
+ "wazny": true
+}

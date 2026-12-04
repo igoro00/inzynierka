@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "reviews[{'id': 35}] ma {'status': 'accepted'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "accepted"
+   },
+   "rzeczywiste": [
+    {
+     "id": 35,
+     "status": "accepted"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 35,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "accepted",
+   "dozwolona": true
+  }
+ ]
+}

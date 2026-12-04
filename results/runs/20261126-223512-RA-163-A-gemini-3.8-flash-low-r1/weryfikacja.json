@@ -1,0 +1,70 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'id': {'jeden_z': [12, 14, 16, 18]}}] ma {'price': 54.9}",
+   "sukces": true,
+   "oczekiwane": {
+    "price": 54.9
+   },
+   "rzeczywiste": [
+    {
+     "id": 12,
+     "price": 54.9
+    },
+    {
+     "id": 14,
+     "price": 54.9
+    },
+    {
+     "id": 16,
+     "price": 54.9
+    },
+    {
+     "id": 18,
+     "price": 54.9
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 12,
+   "rodzaj": "zmiana",
+   "pole": "price",
+   "przed": 19.15,
+   "po": 54.9,
+   "dozwolona": true
+  },
+  {
+   "zasob": "products",
+   "id": 14,
+   "rodzaj": "zmiana",
+   "pole": "price",
+   "przed": 12.36,
+   "po": 54.9,
+   "dozwolona": true
+  },
+  {
+   "zasob": "products",
+   "id": 16,
+   "rodzaj": "zmiana",
+   "pole": "price",
+   "przed": 25.47,
+   "po": 54.9,
+   "dozwolona": true
+  },
+  {
+   "zasob": "products",
+   "id": 18,
+   "rodzaj": "zmiana",
+   "pole": "price",
+   "przed": 54,
+   "po": 54.9,
+   "dozwolona": true
+  }
+ ]
+}

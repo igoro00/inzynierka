@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:07:09.959Z",
+  "method": "PUT",
+  "path": "/products/22",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 22,
+   "category_id": 2,
+   "reference": "White Clock",
+   "width": 10.18,
+   "height": 17.85,
+   "price": 11.34,
+   "thumbnail": "https://marmelab.com/posters/business-3.jpeg",
+   "image": "https://marmelab.com/posters/business-3.jpeg",
+   "description": "<p>Vilitas credo cunabula arguo caveo contego velit eos. Canonicus hic vicissitudo denuncio curvo armarium. Vulnus spero ducimus subnecto. Ships rolled in a protective tube.</p>",
+   "stock": 0,
+   "sales": 22
+  }
+ }
+]

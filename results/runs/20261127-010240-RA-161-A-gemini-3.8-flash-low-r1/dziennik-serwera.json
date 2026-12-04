@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:03:42.314Z",
+  "method": "PUT",
+  "path": "/products/3",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 3,
+   "category_id": 0,
+   "reference": "Leopard Road",
+   "width": 20.16,
+   "height": 36.48,
+   "price": 40.42,
+   "thumbnail": "https://marmelab.com/posters/animals-4.jpeg",
+   "image": "https://marmelab.com/posters/animals-4.jpeg",
+   "description": "Crepusculum cerno campana. Cogito ullam utpote. Arto taedium valetudo correptius cunctatio apostolus solium ascit suffoco ipsa.",
+   "stock": 25,
+   "sales": 24
+  }
+ }
+]

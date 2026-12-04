@@ -1,0 +1,20 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:40:14.988Z",
+  "method": "PUT",
+  "path": "/reviews/83",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "id": 83,
+   "date": "2026-09-02T11:20:56.088Z",
+   "status": "accepted",
+   "order_id": 155,
+   "product_id": 36,
+   "customer_id": 833,
+   "rating": 2,
+   "comment": "Updated by the support team on November 1, 2026."
+  }
+ }
+]

@@ -1,0 +1,44 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 176}] ma {'groups': ['collector', 'compulsive']}",
+   "sukces": true,
+   "oczekiwane": {
+    "groups": [
+     "collector",
+     "compulsive"
+    ]
+   },
+   "rzeczywiste": [
+    {
+     "id": 176,
+     "groups": [
+      "collector",
+      "compulsive"
+     ]
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 176,
+   "rodzaj": "zmiana",
+   "pole": "groups",
+   "przed": [
+    "collector",
+    "compulsive",
+    "reviewer"
+   ],
+   "po": [
+    "collector",
+    "compulsive"
+   ],
+   "dozwolona": true
+  }
+ ]
+}

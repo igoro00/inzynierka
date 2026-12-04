@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:06:16.221Z",
+  "method": "PUT",
+  "path": "/products/103",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 103,
+   "category_id": 10,
+   "reference": "No Battery",
+   "width": 31.1,
+   "height": 18.16,
+   "price": 34.8,
+   "thumbnail": "https://marmelab.com/posters/tech-4.jpeg",
+   "image": "https://marmelab.com/posters/tech-4.jpeg",
+   "description": "Placeat contego aduro verbum supplanto molestias amo desino cunabula. Nobis demens optio trans tremo utrum placeat. Dolores vulnus substantia sit demum cui.",
+   "stock": 32,
+   "sales": 14
+  }
+ }
+]

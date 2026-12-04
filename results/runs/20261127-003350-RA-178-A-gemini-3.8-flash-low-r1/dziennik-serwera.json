@@ -1,0 +1,64 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:35:09.160Z",
+  "method": "PUT",
+  "path": "/customers/43",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 43,
+   "first_name": "Angeline",
+   "last_name": "Wiegand",
+   "email": "Angeline.Wiegand@gmail.com",
+   "address": "99566 River Street",
+   "zipcode": "97493-1523",
+   "city": "Webstershire",
+   "stateAbbr": "NY",
+   "avatar": "https://marmelab.com/posters/avatar-8.jpeg",
+   "birthday": "2026-09-25T10:21:14.392Z",
+   "first_seen": "2026-06-18T05:39:41.443Z",
+   "last_seen": "2026-09-29T10:20:12.671Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-01T23:34:29.662Z",
+   "has_newsletter": false,
+   "groups": [
+    "ordered_once",
+    "reviewer"
+   ],
+   "nb_orders": 1,
+   "total_spent": 480.55
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T00:35:52.999Z",
+  "method": "PUT",
+  "path": "/customers/322",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 322,
+   "first_name": "Cullen",
+   "last_name": "Friesen",
+   "email": "Cullen_Friesen21@gmail.com",
+   "address": "541 Kaya Mission",
+   "zipcode": "51780-8566",
+   "city": "Fort Vance",
+   "stateAbbr": "ME",
+   "avatar": "https://marmelab.com/posters/avatar-88.jpeg",
+   "birthday": "2026-10-17T16:45:51.951Z",
+   "first_seen": "2026-02-16T11:29:41.860Z",
+   "last_seen": "2026-09-03T14:09:09.540Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-03T07:05:09.671Z",
+   "has_newsletter": false,
+   "groups": [
+    "ordered_once",
+    "reviewer"
+   ],
+   "nb_orders": 1,
+   "total_spent": 565.25
+  }
+ }
+]

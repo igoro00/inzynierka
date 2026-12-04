@@ -1,0 +1,65 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:48:11.642Z",
+  "method": "PUT",
+  "path": "/products/56",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 56,
+   "category_id": 5,
+   "reference": "Blue Flax",
+   "width": 29.74,
+   "height": 31.79,
+   "price": 44.9,
+   "thumbnail": "https://marmelab.com/posters/flowers-7.jpeg",
+   "image": "https://marmelab.com/posters/flowers-7.jpeg",
+   "description": "Bos deporto deludo cedo error trans tamisium clamo. Voluptatem adnuo aegre vestigium claustrum. Currus debitis comes conculco vetus consuasor caecus sol perferendis ara.",
+   "stock": 39,
+   "sales": 27
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T01:48:37.044Z",
+  "method": "PUT",
+  "path": "/products/59",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 59,
+   "category_id": 5,
+   "reference": "Dalhia Colors",
+   "width": 38.88,
+   "height": 39.41,
+   "price": 44.9,
+   "thumbnail": "https://marmelab.com/posters/flowers-10.jpeg",
+   "image": "https://marmelab.com/posters/flowers-10.jpeg",
+   "description": "Sustineo valens calculus veritas arbitro. Admitto tandem accusamus numquam cultellus caute theca centum volaticus. Tenuis deporto argumentum angulus amplitudo debeo sophismata civitas angelus.",
+   "stock": 150,
+   "sales": 34
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-27T01:49:06.077Z",
+  "method": "PUT",
+  "path": "/products/55",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 55,
+   "category_id": 5,
+   "reference": "Poppy Field",
+   "width": 20.31,
+   "height": 14.05,
+   "price": 44.9,
+   "thumbnail": "https://marmelab.com/posters/flowers-6.jpeg",
+   "image": "https://marmelab.com/posters/flowers-6.jpeg",
+   "description": "Curto voluptate vilis. Custodia cotidie amo. Vetus cubo volutabrum suus nisi.",
+   "stock": 0,
+   "sales": 27
+  }
+ }
+]

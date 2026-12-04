@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T02:01:13.447Z",
+  "method": "PUT",
+  "path": "/customers/197",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 197,
+   "first_name": "Arely",
+   "last_name": "Adams",
+   "email": "Arely_Adams@hotmail.com",
+   "address": "4846 Cleo Meadow",
+   "zipcode": "02913-3756",
+   "city": "Fort Addison",
+   "stateAbbr": "OK",
+   "avatar": "https://marmelab.com/posters/avatar-59.jpeg",
+   "birthday": "1990-03-14",
+   "first_seen": "2026-03-28T07:01:54.287Z",
+   "last_seen": "2026-09-14T22:36:30.828Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-07-08T01:08:37.879Z",
+   "has_newsletter": true,
+   "groups": [
+    "regular",
+    "reviewer"
+   ],
+   "nb_orders": 2,
+   "total_spent": 60.09
+  }
+ }
+]

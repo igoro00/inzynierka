@@ -1,0 +1,41 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:44:46.047Z",
+  "method": "PUT",
+  "path": "/orders/487",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 487,
+   "reference": "QKIQZHHC",
+   "date": "2026-03-20T08:50:00.394Z",
+   "customer_id": 61,
+   "basket": [
+    {
+     "product_id": 81,
+     "quantity": 3
+    },
+    {
+     "product_id": 16,
+     "quantity": 1
+    },
+    {
+     "product_id": 109,
+     "quantity": 3
+    },
+    {
+     "product_id": 61,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 340.48,
+   "delivery_fees": 5.5,
+   "tax_rate": 0.17,
+   "taxes": 58.82,
+   "total": 404.8,
+   "status": "ordered",
+   "returned": false
+  }
+ }
+]

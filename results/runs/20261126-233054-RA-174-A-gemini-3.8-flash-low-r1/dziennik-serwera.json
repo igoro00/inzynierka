@@ -1,0 +1,125 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:31:51.384Z",
+  "method": "PUT",
+  "path": "/customers/575",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 575,
+   "first_name": "Isidro",
+   "last_name": "Gusikowski-Farrell",
+   "email": "Isidro_Gusikowski-Farrell@yahoo.com",
+   "address": "9197 Romaine Court",
+   "zipcode": "76598",
+   "city": "West Shannastad",
+   "stateAbbr": "KY",
+   "avatar": "https://marmelab.com/posters/avatar-149.jpeg",
+   "birthday": "2026-10-21T19:30:00.272Z",
+   "first_seen": "2026-10-30T00:39:04.771Z",
+   "last_seen": "2026-10-31T09:36:24.480Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-31T08:44:01.547Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector"
+   ],
+   "nb_orders": 8,
+   "total_spent": 932.8599999999999
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-26T23:32:15.220Z",
+  "method": "PUT",
+  "path": "/customers/91",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 91,
+   "first_name": "Newton",
+   "last_name": "Luettgen",
+   "email": "Newton_Luettgen@gmail.com",
+   "address": "58338 Madyson Neck",
+   "zipcode": "10082-3694",
+   "city": "Fort Hipolito",
+   "stateAbbr": "IN",
+   "avatar": "https://marmelab.com/posters/avatar-24.jpeg",
+   "birthday": "2026-09-23T08:28:10.086Z",
+   "first_seen": "2026-09-19T05:50:12.971Z",
+   "last_seen": "2026-10-23T21:20:09.380Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-10T17:21:53.293Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector"
+   ],
+   "nb_orders": 5,
+   "total_spent": 1027.76
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-26T23:32:48.053Z",
+  "method": "PUT",
+  "path": "/customers/53",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 53,
+   "first_name": "Vincent",
+   "last_name": "Luettgen",
+   "email": "Vincent_Luettgen52@hotmail.com",
+   "address": "91198 Ida Islands",
+   "zipcode": "28296",
+   "city": "Boyerstad",
+   "stateAbbr": "CO",
+   "avatar": "https://marmelab.com/posters/avatar-10.jpeg",
+   "birthday": "2026-10-26T07:15:53.730Z",
+   "first_seen": "2025-06-07T12:13:14.500Z",
+   "last_seen": "2026-10-10T15:09:52.128Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-28T16:31:47.852Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "reviewer"
+   ],
+   "nb_orders": 4,
+   "total_spent": 808.1700000000001
+  }
+ },
+ {
+  "seq": 4,
+  "t": "2026-11-26T23:33:06.763Z",
+  "method": "PUT",
+  "path": "/customers/174",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 174,
+   "first_name": "Bridget",
+   "last_name": "Schmeler",
+   "email": "Bridget_Schmeler29@hotmail.com",
+   "address": "1479 Dino Harbors",
+   "zipcode": "55244-6534",
+   "city": "Monserratfield",
+   "stateAbbr": "IA",
+   "avatar": "https://marmelab.com/posters/avatar-49.jpeg",
+   "birthday": "2026-09-04T18:52:38.665Z",
+   "first_seen": "2026-02-22T07:29:12.267Z",
+   "last_seen": "2026-10-08T09:29:48.425Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-05T16:00:37.076Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 3,
+   "total_spent": 842.94
+  }
+ }
+]

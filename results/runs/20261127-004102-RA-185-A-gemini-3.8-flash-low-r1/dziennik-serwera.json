@@ -1,0 +1,99 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:42:24.061Z",
+  "method": "PUT",
+  "path": "/customers/852",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 852,
+   "first_name": "Dante",
+   "last_name": "Thompson",
+   "email": "Dante_Thompson@hotmail.com",
+   "address": "96179 Cedar Close",
+   "zipcode": "81869",
+   "city": "Beckertown",
+   "stateAbbr": "WY",
+   "avatar": "https://marmelab.com/posters/avatar-222.jpeg",
+   "birthday": "2026-10-20T11:33:20.365Z",
+   "first_seen": "2022-09-04T22:40:35.748Z",
+   "last_seen": "2026-07-21T07:38:34.840Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-04-29T02:49:09.034Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 5,
+   "total_spent": 1095.23
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T00:42:40.882Z",
+  "method": "PUT",
+  "path": "/customers/833",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 833,
+   "first_name": "Caden",
+   "last_name": "Kulas",
+   "email": "Caden.Kulas@yahoo.com",
+   "address": "466 Bartoletti Landing",
+   "zipcode": "17832",
+   "city": "Lake Emilie",
+   "stateAbbr": "WI",
+   "avatar": "https://marmelab.com/posters/avatar-214.jpeg",
+   "birthday": "2026-10-09T16:05:36.537Z",
+   "first_seen": "2023-11-03T08:52:31.164Z",
+   "last_seen": "2026-07-15T09:38:42.107Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-04-03T14:49:22.184Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "compulsive",
+    "regular",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 4,
+   "total_spent": 1931.16
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-27T00:43:06.469Z",
+  "method": "PUT",
+  "path": "/customers/238",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 238,
+   "first_name": "Judith",
+   "last_name": "Pollich",
+   "email": "Judith.Pollich@hotmail.com",
+   "address": "20397 Predovic Views",
+   "zipcode": "00613-2787",
+   "city": "Einoton",
+   "stateAbbr": "TN",
+   "avatar": "https://marmelab.com/posters/avatar-67.jpeg",
+   "birthday": "2026-11-01T08:24:42.791Z",
+   "first_seen": "2026-01-22T16:21:00.140Z",
+   "last_seen": "2026-07-11T07:37:31.295Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-05-24T09:29:02.851Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "reviewer"
+   ],
+   "nb_orders": 5,
+   "total_spent": 1199.9300000000003
+  }
+ }
+]

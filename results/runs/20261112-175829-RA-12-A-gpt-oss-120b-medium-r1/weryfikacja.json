@@ -1,0 +1,245 @@
+{
+ "sukces": false,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 21,
+ "warunki": [
+  {
+   "opis": "reviews[{'customer_id': 637}] ma {'status': 'rejected'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "rejected"
+   },
+   "rzeczywiste": [
+    {
+     "id": 41,
+     "status": "rejected"
+    },
+    {
+     "id": 130,
+     "status": "rejected"
+    },
+    {
+     "id": 131,
+     "status": "rejected"
+    },
+    {
+     "id": 132,
+     "status": "rejected"
+    },
+    {
+     "id": 166,
+     "status": "rejected"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 0,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 15,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 23,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 38,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 41,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 42,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 50,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 60,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 130,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": true
+  },
+  {
+   "zasob": "reviews",
+   "id": 144,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 147,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 167,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 181,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 226,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 240,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 262,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 267,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 271,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 273,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "pending",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 277,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 280,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 291,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": false
+  },
+  {
+   "zasob": "reviews",
+   "id": 292,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "accepted",
+   "po": "rejected",
+   "dozwolona": false
+  }
+ ]
+}

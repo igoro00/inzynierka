@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:08:45.823Z",
+  "method": "PUT",
+  "path": "/orders/3",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 3,
+   "reference": "NSUOFGRK",
+   "date": "2025-07-20T01:20:14.855Z",
+   "customer_id": 474,
+   "basket": [
+    {
+     "product_id": 40,
+     "quantity": 2
+    }
+   ],
+   "total_ex_taxes": 50.42,
+   "delivery_fees": 7.49,
+   "tax_rate": 0.17,
+   "taxes": 9.84,
+   "total": 67.75,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

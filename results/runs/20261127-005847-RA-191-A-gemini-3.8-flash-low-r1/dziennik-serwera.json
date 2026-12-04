@@ -1,0 +1,34 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:00:23.198Z",
+  "method": "PUT",
+  "path": "/customers/101",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 101,
+   "first_name": "Dasia",
+   "last_name": "Gorczany",
+   "email": "Dasia.Gorczany29@yahoo.com",
+   "address": "205 E Washington Avenue",
+   "zipcode": "17730",
+   "city": "West Dallinport",
+   "stateAbbr": "ND",
+   "avatar": "https://marmelab.com/posters/avatar-27.jpeg",
+   "birthday": "2026-10-28T01:31:12.545Z",
+   "first_seen": "2026-02-07T16:05:43.253Z",
+   "last_seen": "2026-10-18T13:11:57.781Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-03-02T07:57:37.558Z",
+   "has_newsletter": false,
+   "groups": [
+    "ordered_once",
+    "regular",
+    "collector"
+   ],
+   "nb_orders": 1,
+   "total_spent": 99.37
+  }
+ }
+]

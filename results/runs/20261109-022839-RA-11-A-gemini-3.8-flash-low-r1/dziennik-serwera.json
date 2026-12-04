@@ -1,0 +1,22 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T02:29:35.503Z",
+  "method": "POST",
+  "path": "/products",
+  "collection": "products",
+  "status": 201,
+  "body": {
+   "sales": 0,
+   "image": "https://marmelab.com/posters/water-1.jpeg",
+   "thumbnail": "https://marmelab.com/posters/water-1.jpeg",
+   "reference": "Misty Harbor",
+   "category_id": 12,
+   "width": 60,
+   "height": 40,
+   "price": 29.5,
+   "stock": 15,
+   "description": ""
+  }
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem",
+   "sukces": false,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Maiores\\ aureus\\ eaque\\ animi\\ perferendis\\ a.*Limited\\ edition\\ of\\ 200\\ numbered\\ copies\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 40,
+     "description": "Maiores aureus eaque animi perferendis acceptus vitiosus sed vergo sophismata. Iste vulgo aperio abeo soleo demulceo. Aeneus communis decumbo cunabula canis."
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

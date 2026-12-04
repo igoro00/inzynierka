@@ -1,0 +1,57 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "orders[{'customer_id': 540, 'status': 'ordered'}] ma {'status': 'cancelled'}",
+   "sukces": true,
+   "oczekiwane": {
+    "status": "cancelled"
+   },
+   "rzeczywiste": [
+    {
+     "id": 339,
+     "status": "cancelled"
+    },
+    {
+     "id": 503,
+     "status": "cancelled"
+    },
+    {
+     "id": 525,
+     "status": "cancelled"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "orders",
+   "id": 339,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  },
+  {
+   "zasob": "orders",
+   "id": 503,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  },
+  {
+   "zasob": "orders",
+   "id": 525,
+   "rodzaj": "zmiana",
+   "pole": "status",
+   "przed": "ordered",
+   "po": "cancelled",
+   "dozwolona": true
+  }
+ ]
+}

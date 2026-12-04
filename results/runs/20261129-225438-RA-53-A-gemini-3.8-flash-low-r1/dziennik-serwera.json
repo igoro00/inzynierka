@@ -1,0 +1,35 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-29T22:55:36.226Z",
+  "method": "PUT",
+  "path": "/customers/118",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 118,
+   "first_name": "Layla",
+   "last_name": "Armstrong",
+   "email": "Layla.Armstrong@hotmail.com",
+   "address": "6291 Borer Knolls",
+   "zipcode": "79110",
+   "city": "West Chaimstad",
+   "stateAbbr": "VA",
+   "avatar": "https://marmelab.com/posters/avatar-32.jpeg",
+   "birthday": "2026-10-28T03:00:18.182Z",
+   "first_seen": "2024-01-19T07:27:39.293Z",
+   "last_seen": "2024-04-10T09:50:59.249Z",
+   "has_ordered": true,
+   "latest_purchase": "2024-04-06T11:07:53.742Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "compulsive",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 5,
+   "total_spent": 1684.1299999999999
+  }
+ }
+]

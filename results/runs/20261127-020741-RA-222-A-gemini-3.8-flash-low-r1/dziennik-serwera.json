@@ -1,0 +1,61 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:10:53.126Z",
+  "method": "PUT",
+  "path": "/orders/261",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 261,
+   "reference": "ANZCLPDB",
+   "date": "2026-05-24T09:29:02.851Z",
+   "customer_id": 238,
+   "basket": [
+    {
+     "product_id": 59,
+     "quantity": 1
+    },
+    {
+     "product_id": 19,
+     "quantity": 2
+    },
+    {
+     "product_id": 127,
+     "quantity": 1
+    },
+    {
+     "product_id": 38,
+     "quantity": 1
+    },
+    {
+     "product_id": 72,
+     "quantity": 1
+    },
+    {
+     "product_id": 58,
+     "quantity": 3
+    },
+    {
+     "product_id": 42,
+     "quantity": 2
+    },
+    {
+     "product_id": 118,
+     "quantity": 2
+    },
+    {
+     "product_id": 114,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 527.0899999999999,
+   "delivery_fees": 7.12,
+   "tax_rate": 0.12,
+   "taxes": 64.11,
+   "total": 598.32,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

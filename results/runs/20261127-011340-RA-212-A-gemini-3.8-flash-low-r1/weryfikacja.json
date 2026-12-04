@@ -1,0 +1,25 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto invoices[{'id': 37}]",
+   "sukces": false,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 1,
+    "pozostale_id": [
+     37
+    ]
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 1 rekord(y)",
+   "sukces": false,
+   "oczekiwane": 81,
+   "rzeczywiste": 82
+  }
+ ],
+ "zmiany": []
+}

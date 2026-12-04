@@ -1,0 +1,26 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 727}] ma {'groups': ['collector', 'returns']}",
+   "sukces": false,
+   "oczekiwane": {
+    "groups": [
+     "collector",
+     "returns"
+    ]
+   },
+   "rzeczywiste": [
+    {
+     "id": 727,
+     "groups": [
+      "collector"
+     ]
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

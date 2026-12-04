@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Contabesco\\ tollo\\ decor\\ tum\\ casso\\ adaugeo.*Hand\\ signed\\ by\\ the\\ artist\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 94,
+     "description": "<p>Contabesco tollo decor tum casso adaugeo summa clam tunc coniecto. Caste comitatus defetiscor quibusdam laboriosam vulnus voluptate aestivus. Aeger vulnus optio laboriosam desolo commodi coerceo benevolentia. Hand signed by the artist.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 94,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Contabesco tollo decor tum casso adaugeo summa clam tunc coniecto. Caste comitatus defetiscor quibusdam laboriosam vulnus voluptate aestivus. Aeger vulnus optio laboriosam desolo commodi coerceo benevolentia.",
+   "po": "<p>Contabesco tollo decor tum casso adaugeo summa clam tunc coniecto. Caste comitatus defetiscor quibusdam laboriosam vulnus voluptate aestivus. Aeger vulnus optio laboriosam desolo commodi coerceo benevolentia. Hand signed by the artist.</p>",
+   "dozwolona": true
+  }
+ ]
+}

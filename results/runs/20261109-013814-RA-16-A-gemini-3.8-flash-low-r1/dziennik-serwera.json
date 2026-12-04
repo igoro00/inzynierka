@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T01:39:11.681Z",
+  "method": "PUT",
+  "path": "/products/85",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 85,
+   "category_id": 8,
+   "reference": "Meeting Bench",
+   "width": 22.76,
+   "height": 33.75,
+   "price": 48.69,
+   "thumbnail": "https://marmelab.com/posters/people-6.jpeg",
+   "image": "https://marmelab.com/posters/people-6.jpeg",
+   "description": "Comedo uxor saepe solum subnecto voluptatum suffoco aeternus colligo sopor. Toties commodi uterque abeo vulgivagus vulpes. Demoror debitis admoveo surculus dolorum currus.",
+   "stock": 30,
+   "sales": 19
+  }
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:42:54.580Z",
+  "method": "PUT",
+  "path": "/orders/397",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 397,
+   "reference": "U8WBO1AJ",
+   "date": "2026-07-08T01:08:37.879Z",
+   "customer_id": 197,
+   "basket": [
+    {
+     "product_id": 118,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 19.69,
+   "delivery_fees": 5.93,
+   "tax_rate": 0.12,
+   "taxes": 3.07,
+   "total": 28.69,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

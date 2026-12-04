@@ -1,0 +1,10 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T22:25:15.312Z",
+  "method": "DELETE",
+  "path": "/invoices/38",
+  "collection": "invoices",
+  "status": 200
+ }
+]

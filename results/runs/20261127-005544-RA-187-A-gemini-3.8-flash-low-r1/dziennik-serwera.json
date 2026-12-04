@@ -1,0 +1,64 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:57:09.703Z",
+  "method": "PUT",
+  "path": "/customers/4",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 4,
+   "first_name": "Romaine",
+   "last_name": "Hilll",
+   "email": "Romaine.Hilll33@gmail.com",
+   "address": "579 Poplar Street",
+   "zipcode": "26275-3368",
+   "city": "North Lukasburgh",
+   "stateAbbr": "ID",
+   "avatar": "https://marmelab.com/posters/avatar-0.jpeg",
+   "birthday": "2026-09-25T02:12:38.714Z",
+   "first_seen": "2025-05-03T06:12:08.442Z",
+   "last_seen": "2026-07-29T05:29:37.801Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-06-29T18:00:42.294Z",
+   "has_newsletter": true,
+   "groups": [
+    "returns"
+   ],
+   "nb_orders": 4,
+   "total_spent": 270.03
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T00:57:43.347Z",
+  "method": "PUT",
+  "path": "/customers/120",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 120,
+   "first_name": "Donny",
+   "last_name": "Krajcik",
+   "email": "Donny.Krajcik@yahoo.com",
+   "address": "941 S 5th Street",
+   "zipcode": "07308-4524",
+   "city": "Oxnard",
+   "stateAbbr": "LA",
+   "avatar": "https://marmelab.com/posters/avatar-34.jpeg",
+   "birthday": "2026-10-25T10:20:56.894Z",
+   "first_seen": "2026-01-11T03:04:58.423Z",
+   "last_seen": "2026-07-28T22:51:13.950Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-07-22T19:27:57.505Z",
+   "has_newsletter": true,
+   "groups": [
+    "regular",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 5,
+   "total_spent": 418.84
+  }
+ }
+]

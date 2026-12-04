@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:15:34.481Z",
+  "method": "PUT",
+  "path": "/products/103",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 103,
+   "category_id": 10,
+   "reference": "No Battery",
+   "width": 31.1,
+   "height": 18.16,
+   "price": 36.8,
+   "thumbnail": "https://marmelab.com/posters/tech-4.jpeg",
+   "image": "https://marmelab.com/posters/tech-4.jpeg",
+   "description": "<p>Classic composition printed on textured paper. Signed edition.</p>",
+   "stock": 32,
+   "sales": 14
+  }
+ }
+]

@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T03:15:36.008Z",
+  "method": "PUT",
+  "path": "/orders/437",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 437,
+   "reference": "TVTIRMEV",
+   "date": "2025-10-11T07:30:28.279Z",
+   "customer_id": 69,
+   "basket": [
+    {
+     "product_id": 113,
+     "quantity": 2
+    },
+    {
+     "product_id": 10,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 88.93,
+   "delivery_fees": 7.16,
+   "tax_rate": 0.12,
+   "taxes": 11.53,
+   "total": 107.62,
+   "status": "ordered",
+   "returned": false
+  }
+ }
+]

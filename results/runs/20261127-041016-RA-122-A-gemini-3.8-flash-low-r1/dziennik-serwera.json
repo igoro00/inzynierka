@@ -1,0 +1,35 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:11:33.079Z",
+  "method": "PUT",
+  "path": "/customers/833",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 833,
+   "first_name": "Caden",
+   "last_name": "Kulas",
+   "email": "Caden.Kulas@yahoo.com",
+   "address": "466 Bartoletti Landing",
+   "zipcode": "17832",
+   "city": "Lake Emilie",
+   "stateAbbr": "WI",
+   "avatar": "https://marmelab.com/posters/avatar-214.jpeg",
+   "birthday": "2026-10-09T16:05:36.537Z",
+   "first_seen": "2023-11-03T08:52:31.164Z",
+   "last_seen": "2026-07-15T09:38:42.107Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-04-03T14:49:22.184Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "compulsive",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 4,
+   "total_spent": 1931.16
+  }
+ }
+]

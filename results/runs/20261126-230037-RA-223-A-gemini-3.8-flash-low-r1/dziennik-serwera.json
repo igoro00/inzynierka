@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:02:33.396Z",
+  "method": "PUT",
+  "path": "/orders/276",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 276,
+   "reference": "ZHJ0NZPT",
+   "date": "2026-09-08T13:12:16.053Z",
+   "customer_id": 578,
+   "basket": [
+    {
+     "product_id": 11,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 18.11,
+   "delivery_fees": 3.11,
+   "tax_rate": 0.17,
+   "taxes": 3.61,
+   "total": 24.83,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

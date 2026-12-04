@@ -1,0 +1,44 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:13:22.343Z",
+  "method": "PUT",
+  "path": "/products/41",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 41,
+   "category_id": 4,
+   "reference": "Color Dots",
+   "width": 35.4,
+   "height": 34.39,
+   "price": 44.9,
+   "thumbnail": "https://marmelab.com/posters/city-2.jpeg",
+   "image": "https://marmelab.com/posters/city-2.jpeg",
+   "description": "Sollers averto corrupti. Deleniti atrox ara. Adsidue trepide depulso aliquam caute utique clibanus celo sollers.",
+   "stock": 103,
+   "sales": 30
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T02:13:52.914Z",
+  "method": "PUT",
+  "path": "/products/43",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 43,
+   "category_id": 4,
+   "reference": "Paved Street",
+   "width": 14.44,
+   "height": 20.56,
+   "price": 44.9,
+   "thumbnail": "https://marmelab.com/posters/city-4.jpeg",
+   "image": "https://marmelab.com/posters/city-4.jpeg",
+   "description": "Constans teneo caries placeat approbo thalassinus spiritus vis. Debilito ceno conturbo. Cuius coma velociter.",
+   "stock": 130,
+   "sales": 29
+  }
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Cubo\\ itaque\\ repudiandae\\ theologus\\ tergo\\ .*Printed\\ on\\ archival\\ matte\\ paper\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 112,
+     "description": "<p>Cubo itaque repudiandae theologus tergo ancilla alo acies cruentus ullus. Apostolus unus pauci sulum odio volva arbustum turbo commemoro pel. Artificiose aetas pel tricesimus atrox. Printed on archival matte paper.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 112,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Cubo itaque repudiandae theologus tergo ancilla alo acies cruentus ullus. Apostolus unus pauci sulum odio volva arbustum turbo commemoro pel. Artificiose aetas pel tricesimus atrox.",
+   "po": "<p>Cubo itaque repudiandae theologus tergo ancilla alo acies cruentus ullus. Apostolus unus pauci sulum odio volva arbustum turbo commemoro pel. Artificiose aetas pel tricesimus atrox. Printed on archival matte paper.</p>",
+   "dozwolona": true
+  }
+ ]
+}

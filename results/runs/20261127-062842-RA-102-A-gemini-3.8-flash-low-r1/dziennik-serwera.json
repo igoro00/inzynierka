@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:30:13.284Z",
+  "method": "PUT",
+  "path": "/products/48",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 48,
+   "category_id": 4,
+   "reference": "Fort Point",
+   "width": 19.98,
+   "height": 35.69,
+   "price": 38.85,
+   "thumbnail": "https://marmelab.com/posters/city-9.jpeg",
+   "image": "https://marmelab.com/posters/city-9.jpeg",
+   "description": "Totus vulgus cauda spargo quo doloribus sequi acquiro vestrum. Charisma una aufero adipisci cotidie provident. Amiculum taceo ambulo accusantium comparo vereor vindico advenio demum.",
+   "stock": 5,
+   "sales": 18
+  }
+ }
+]

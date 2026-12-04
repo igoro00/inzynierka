@@ -1,0 +1,55 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "utworzono 1× customers z {'first_name': 'Ewa', 'last_name': 'Zielinska', 'email': 'ewa.zielinska@example.com', 'address': '12 Long Street', 'city': 'Springfield'}",
+   "sukces": true,
+   "oczekiwane": {
+    "first_name": "Ewa",
+    "last_name": "Zielinska",
+    "email": "ewa.zielinska@example.com",
+    "address": "12 Long Street",
+    "city": "Springfield"
+   },
+   "rzeczywiste": [
+    {
+     "id": 900,
+     "first_name": "Ewa",
+     "last_name": "Zielinska",
+     "email": "ewa.zielinska@example.com",
+     "address": "12 Long Street",
+     "city": "Springfield"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 900,
+   "rodzaj": "utworzenie",
+   "pole": null,
+   "przed": null,
+   "po": {
+    "birthday": "2026-11-01T12:02:04.935Z",
+    "first_seen": "2026-11-01T12:02:04.935Z",
+    "last_seen": "2026-11-01T12:02:04.935Z",
+    "has_ordered": false,
+    "latest_purchase": "2026-11-01T12:02:04.935Z",
+    "has_newsletter": false,
+    "groups": [],
+    "nb_orders": 0,
+    "total_spent": 0,
+    "first_name": "Ewa",
+    "last_name": "Zielinska",
+    "email": "ewa.zielinska@example.com",
+    "address": "12 Long Street",
+    "city": "Springfield",
+    "id": 900
+   },
+   "dozwolona": true
+  }
+ ]
+}

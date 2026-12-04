@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:14:25.434Z",
+  "method": "PUT",
+  "path": "/products/25",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 25,
+   "category_id": 2,
+   "reference": "Shake Hands",
+   "width": 32.62,
+   "height": 13.06,
+   "price": 30.94,
+   "thumbnail": "https://marmelab.com/posters/business-6.jpeg",
+   "image": "https://marmelab.com/posters/business-6.jpeg",
+   "description": "Creo coepi trepide aranea acer xiphias degero illo suscipit balbus. Altus ventosus verus audacia ullus solus ducimus uredo. Bardus consectetur minima aiunt crur.",
+   "stock": 0,
+   "sales": 31
+  }
+ }
+]

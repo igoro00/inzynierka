@@ -1,0 +1,66 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:24:42.622Z",
+  "method": "PUT",
+  "path": "/customers/823",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 823,
+   "first_name": "Amparo",
+   "last_name": "Hodkiewicz",
+   "email": "Amparo_Hodkiewicz94@yahoo.com",
+   "address": "49748 Chapel Road",
+   "zipcode": "73363",
+   "city": "Claytontown",
+   "stateAbbr": "WA",
+   "avatar": "https://marmelab.com/posters/avatar-210.jpeg",
+   "birthday": "2026-10-09T08:01:53.681Z",
+   "first_seen": "2026-07-03T13:29:31.197Z",
+   "last_seen": "2026-08-30T17:30:18.953Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-17T03:53:08.107Z",
+   "has_newsletter": false,
+   "groups": [
+    "ordered_once",
+    "reviewer"
+   ],
+   "nb_orders": 1,
+   "total_spent": 27.27
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-26T23:25:07.804Z",
+  "method": "PUT",
+  "path": "/customers/640",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 640,
+   "first_name": "Dominique",
+   "last_name": "Harvey",
+   "email": "Dominique.Harvey4@gmail.com",
+   "address": "83996 Bartell Circle",
+   "zipcode": "58276",
+   "city": "West Kailey",
+   "stateAbbr": "WA",
+   "avatar": "https://marmelab.com/posters/avatar-167.jpeg",
+   "birthday": "2026-09-12T01:58:29.362Z",
+   "first_seen": "2025-12-01T22:05:39.652Z",
+   "last_seen": "2026-08-30T15:14:06.049Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-26T16:10:19.153Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "regular",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 2,
+   "total_spent": 910.87
+  }
+ }
+]

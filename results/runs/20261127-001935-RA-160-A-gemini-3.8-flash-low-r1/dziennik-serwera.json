@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:20:40.112Z",
+  "method": "PUT",
+  "path": "/products/121",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 121,
+   "category_id": 12,
+   "reference": "Reed Line",
+   "width": 21.13,
+   "height": 28.12,
+   "price": 34.75,
+   "thumbnail": "https://marmelab.com/posters/water-2.jpeg",
+   "image": "https://marmelab.com/posters/water-2.jpeg",
+   "description": "<p>Museum quality print on heavy matte paper. Ships rolled in a protective tube.</p>",
+   "stock": 0,
+   "sales": 20
+  }
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:03:39.949Z",
+  "method": "PUT",
+  "path": "/products/70",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 70,
+   "category_id": 7,
+   "reference": "Distant Mountains",
+   "width": 23.77,
+   "height": 14.98,
+   "price": 44.9,
+   "thumbnail": "https://marmelab.com/posters/nature-1.jpeg",
+   "image": "https://marmelab.com/posters/nature-1.jpeg",
+   "description": "Coruscus ascisco suscipio uxor conforto sub quibusdam. Saepe celebrer clibanus soluta quisquam repellat illum. Alius teneo candidus caute illum defungo contego succedo tenax adaugeo.",
+   "stock": 51,
+   "sales": 53
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T02:04:44.337Z",
+  "method": "PUT",
+  "path": "/products/78",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 78,
+   "category_id": 7,
+   "reference": "Green Grass",
+   "width": 36.52,
+   "height": 21.47,
+   "price": 44.9,
+   "thumbnail": "https://marmelab.com/posters/nature-9.jpeg",
+   "image": "https://marmelab.com/posters/nature-9.jpeg",
+   "description": "Catena cumque suffoco expedita crur condico est super communis. Quia abeo vorax eveniet auditor adhuc sunt terga alienus curvo. Censura sollers asporto ambulo capio colo.",
+   "stock": 119,
+   "sales": 32
+  }
+ }
+]

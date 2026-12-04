@@ -1,0 +1,24 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T02:11:07.918Z",
+  "method": "PUT",
+  "path": "/reviews/187",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "rejected"
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-09T02:11:27.535Z",
+  "method": "PUT",
+  "path": "/reviews/77",
+  "collection": "reviews",
+  "status": 200,
+  "body": {
+   "status": "rejected"
+  }
+ }
+]

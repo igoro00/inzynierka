@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T02:51:35.911Z",
+  "method": "PUT",
+  "path": "/customers/242",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 242,
+   "first_name": "Carl",
+   "last_name": "Bartell",
+   "email": "carl.bartell@example.com",
+   "address": "7208 Hirthe Run",
+   "zipcode": "50386",
+   "city": "Gulgowskiland",
+   "stateAbbr": "OR",
+   "avatar": "https://marmelab.com/posters/avatar-68.jpeg",
+   "birthday": "2026-09-26T17:29:28.851Z",
+   "first_seen": "2024-12-05T07:19:29.189Z",
+   "last_seen": "2026-06-15T06:25:05.998Z",
+   "has_ordered": true,
+   "latest_purchase": "2025-12-05T02:42:47.264Z",
+   "has_newsletter": false,
+   "groups": [
+    "ordered_once",
+    "regular"
+   ],
+   "nb_orders": 1,
+   "total_spent": 125.87
+  }
+ }
+]

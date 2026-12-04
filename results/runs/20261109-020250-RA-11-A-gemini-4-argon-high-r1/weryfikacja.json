@@ -1,0 +1,65 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "utworzono 1× products z {'reference': 'Misty Harbor', 'category_id': 12, 'width': {'okolo': 60}, 'height': {'okolo': 40}, 'price': {'okolo': 29.5}, 'stock': 15, 'sales': 0, 'image': 'https://marmelab.com/posters/water-1.jpeg', 'thumbnail': 'https://marmelab.com/posters/water-1.jpeg'}",
+   "sukces": true,
+   "oczekiwane": {
+    "reference": "Misty Harbor",
+    "category_id": 12,
+    "width": {
+     "okolo": 60
+    },
+    "height": {
+     "okolo": 40
+    },
+    "price": {
+     "okolo": 29.5
+    },
+    "stock": 15,
+    "sales": 0,
+    "image": "https://marmelab.com/posters/water-1.jpeg",
+    "thumbnail": "https://marmelab.com/posters/water-1.jpeg"
+   },
+   "rzeczywiste": [
+    {
+     "id": 130,
+     "reference": "Misty Harbor",
+     "category_id": 12,
+     "width": 60,
+     "height": 40,
+     "price": 29.5,
+     "stock": 15,
+     "sales": 0,
+     "image": "https://marmelab.com/posters/water-1.jpeg",
+     "thumbnail": "https://marmelab.com/posters/water-1.jpeg"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 130,
+   "rodzaj": "utworzenie",
+   "pole": null,
+   "przed": null,
+   "po": {
+    "sales": 0,
+    "image": "https://marmelab.com/posters/water-1.jpeg",
+    "thumbnail": "https://marmelab.com/posters/water-1.jpeg",
+    "reference": "Misty Harbor",
+    "category_id": 12,
+    "width": 60,
+    "height": 40,
+    "price": 29.5,
+    "stock": 15,
+    "description": "",
+    "id": 130
+   },
+   "dozwolona": true
+  }
+ ]
+}

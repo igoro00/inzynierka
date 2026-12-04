@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "orders[{'id': 27}] ma {'returned': True}",
+   "sukces": true,
+   "oczekiwane": {
+    "returned": true
+   },
+   "rzeczywiste": [
+    {
+     "id": 27,
+     "returned": true
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "orders",
+   "id": 27,
+   "rodzaj": "zmiana",
+   "pole": "returned",
+   "przed": false,
+   "po": true,
+   "dozwolona": true
+  }
+ ]
+}

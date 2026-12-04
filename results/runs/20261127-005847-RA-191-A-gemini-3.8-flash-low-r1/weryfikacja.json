@@ -1,0 +1,46 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 101}] ma {'groups': ['collector', 'ordered_once', 'regular']}",
+   "sukces": true,
+   "oczekiwane": {
+    "groups": [
+     "collector",
+     "ordered_once",
+     "regular"
+    ]
+   },
+   "rzeczywiste": [
+    {
+     "id": 101,
+     "groups": [
+      "ordered_once",
+      "regular",
+      "collector"
+     ]
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 101,
+   "rodzaj": "zmiana",
+   "pole": "groups",
+   "przed": [
+    "ordered_once",
+    "regular"
+   ],
+   "po": [
+    "ordered_once",
+    "regular",
+    "collector"
+   ],
+   "dozwolona": true
+  }
+ ]
+}

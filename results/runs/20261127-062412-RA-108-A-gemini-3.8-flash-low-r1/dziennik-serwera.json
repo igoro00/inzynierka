@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:28:15.838Z",
+  "method": "PUT",
+  "path": "/products/113",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 113,
+   "category_id": 11,
+   "reference": "Mysterious Cloud",
+   "width": 38.77,
+   "height": 14.44,
+   "price": 32.92,
+   "thumbnail": "https://marmelab.com/posters/travel-4.jpeg",
+   "image": "https://marmelab.com/posters/travel-4.jpeg",
+   "description": "Sulum tibi antea dolor blanditiis officiis validus cunae vito sponte. Debitis tempus esse artificiose depopulo casso distinctio vobis. Cruciamentum umerus advoco urbanus desolo absconditus adsum adsidue.",
+   "stock": 45,
+   "sales": 13
+  }
+ }
+]

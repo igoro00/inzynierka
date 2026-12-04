@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T22:52:27.661Z",
+  "method": "PUT",
+  "path": "/orders/516",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 516,
+   "reference": "VQJVWJIB",
+   "date": "2026-08-27T16:28:40.663Z",
+   "customer_id": 830,
+   "basket": [
+    {
+     "product_id": 55,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 16.85,
+   "delivery_fees": 3.63,
+   "tax_rate": 0.17,
+   "taxes": 3.48,
+   "total": 23.96,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

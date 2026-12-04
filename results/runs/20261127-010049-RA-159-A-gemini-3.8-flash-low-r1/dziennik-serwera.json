@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:02:13.244Z",
+  "method": "PUT",
+  "path": "/products/112",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 112,
+   "category_id": 11,
+   "reference": "White Lime",
+   "width": 23.96,
+   "height": 20.58,
+   "price": 31.8,
+   "thumbnail": "https://marmelab.com/posters/travel-3.jpeg",
+   "image": "https://marmelab.com/posters/travel-3.jpeg",
+   "description": "<p>Cubo itaque repudiandae theologus tergo ancilla alo acies cruentus ullus. Apostolus unus pauci sulum odio volva arbustum turbo commemoro pel. Artificiose aetas pel tricesimus atrox. Printed on archival matte paper.</p>",
+   "stock": 116,
+   "sales": 11
+  }
+ }
+]

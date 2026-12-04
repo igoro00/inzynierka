@@ -1,0 +1,104 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:02:31.925Z",
+  "method": "PUT",
+  "path": "/orders/173",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 173,
+   "reference": "8JW9ADFR",
+   "date": "2025-11-07T12:26:39.169Z",
+   "customer_id": 407,
+   "basket": [
+    {
+     "product_id": 40,
+     "quantity": 1
+    },
+    {
+     "product_id": 30,
+     "quantity": 2
+    },
+    {
+     "product_id": 60,
+     "quantity": 1
+    },
+    {
+     "product_id": 108,
+     "quantity": 1
+    },
+    {
+     "product_id": 83,
+     "quantity": 2
+    },
+    {
+     "product_id": 42,
+     "quantity": 3
+    },
+    {
+     "product_id": 26,
+     "quantity": 1
+    },
+    {
+     "product_id": 77,
+     "quantity": 2
+    },
+    {
+     "product_id": 18,
+     "quantity": 2
+    },
+    {
+     "product_id": 98,
+     "quantity": 5
+    }
+   ],
+   "total_ex_taxes": 947.4699999999999,
+   "delivery_fees": 6.95,
+   "tax_rate": 0.17,
+   "taxes": 162.25,
+   "total": 1116.67,
+   "status": "delivered",
+   "returned": true
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T05:02:45.909Z",
+  "method": "PUT",
+  "path": "/orders/120",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 120,
+   "reference": "MN3GYZPZ",
+   "date": "2025-10-30T18:02:01.127Z",
+   "customer_id": 407,
+   "basket": [
+    {
+     "product_id": 102,
+     "quantity": 1
+    },
+    {
+     "product_id": 70,
+     "quantity": 1
+    },
+    {
+     "product_id": 105,
+     "quantity": 3
+    },
+    {
+     "product_id": 83,
+     "quantity": 2
+    }
+   ],
+   "total_ex_taxes": 290.49,
+   "delivery_fees": 6.83,
+   "tax_rate": 0.17,
+   "taxes": 50.54,
+   "total": 347.86,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

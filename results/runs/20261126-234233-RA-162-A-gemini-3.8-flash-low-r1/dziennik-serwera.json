@@ -1,0 +1,44 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:43:45.536Z",
+  "method": "PUT",
+  "path": "/products/17",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 17,
+   "category_id": 1,
+   "reference": "Braid Beard",
+   "width": 15.04,
+   "height": 10.89,
+   "price": 10.26,
+   "thumbnail": "https://marmelab.com/posters/beard-8.jpeg",
+   "image": "https://marmelab.com/posters/beard-8.jpeg",
+   "description": "Una auctor videlicet absorbeo crudelis deorsum ultio cariosus debitis. Theatrum tempora strues voluptate quam victus. Crur damno aliquid adsuesco delinquo valeo depraedor.",
+   "stock": 25,
+   "sales": 21
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-26T23:44:08.457Z",
+  "method": "PUT",
+  "path": "/products/16",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 16,
+   "category_id": 1,
+   "reference": "Yeard Phone",
+   "width": 34.43,
+   "height": 13.29,
+   "price": 25.47,
+   "thumbnail": "https://marmelab.com/posters/beard-7.jpeg",
+   "image": "https://marmelab.com/posters/beard-7.jpeg",
+   "description": "Celebrer arx arbor audentia civitas solutio facere. Curriculum verbera iure quas degenero aperiam vir tempore cumque. Tersus ultra sed.",
+   "stock": 25,
+   "sales": 29
+  }
+ }
+]

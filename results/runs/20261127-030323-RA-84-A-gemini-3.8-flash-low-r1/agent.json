@@ -1,0 +1,36 @@
+{
+ "kod_wyjscia": null,
+ "przekroczony_limit": false,
+ "status": null,
+ "deklaracja": null,
+ "id_rozmowy": "2bdac836-b7f8-4f36-b3d2-4baf487078d8",
+ "model_zgloszony": "gemini-3.8-flash-low",
+ "czas_s": 0.0,
+ "narzedzia_glowne": [
+  "update_steps"
+ ],
+ "narzedzia_subagenta": {
+  "mcp_chrome_devtools_list_pages": 1,
+  "mcp_chrome_devtools_navigate_page": 1
+ },
+ "liczba_krokow": 2,
+ "tokeny_wejsciowe": 26898,
+ "tokeny_wyjsciowe": 306,
+ "interwencje": 0,
+ "naruszenia": [
+  "przebieg ucięty: subagent nie zakończył pracy"
+ ],
+ "skrypty_strony": 0,
+ "sondowanie": 0,
+ "obejscia": [],
+ "przerwany": true,
+ "transkrypty": [
+  "transkrypt-subagenta-0.jsonl"
+ ],
+ "blad": "przebieg przerwany przez badacza",
+ "blad_uslugi": null,
+ "modele_subagentow": [
+  "inherit"
+ ],
+ "wazny": false
+}

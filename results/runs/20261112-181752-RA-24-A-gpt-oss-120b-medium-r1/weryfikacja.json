@@ -1,0 +1,33 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'reference': {'jeden_z': ['Old Combi', 'Pedestrian Crossing', 'Farmer Boy', 'Desert Jeep']}}] ma {'stock': 20}",
+   "sukces": false,
+   "oczekiwane": {
+    "stock": 20
+   },
+   "rzeczywiste": [
+    {
+     "id": 30,
+     "stock": 0
+    },
+    {
+     "id": 32,
+     "stock": 0
+    },
+    {
+     "id": 33,
+     "stock": 0
+    },
+    {
+     "id": 36,
+     "stock": 5
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

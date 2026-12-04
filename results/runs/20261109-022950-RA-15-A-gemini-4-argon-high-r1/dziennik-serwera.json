@@ -1,0 +1,95 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-09T02:32:03.976Z",
+  "method": "PUT",
+  "path": "/orders/339",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 339,
+   "reference": "7NEEBSOM",
+   "date": "2026-11-01T10:16:59.801Z",
+   "customer_id": 540,
+   "basket": [
+    {
+     "product_id": 88,
+     "quantity": 1
+    },
+    {
+     "product_id": 37,
+     "quantity": 4
+    }
+   ],
+   "total_ex_taxes": 221.13,
+   "delivery_fees": 7.01,
+   "tax_rate": 0.17,
+   "taxes": 38.78,
+   "total": 266.92,
+   "status": "cancelled",
+   "returned": false
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-09T02:32:47.441Z",
+  "method": "PUT",
+  "path": "/orders/503",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 503,
+   "reference": "YCFO6M1Q",
+   "date": "2026-11-01T00:30:32.173Z",
+   "customer_id": 540,
+   "basket": [
+    {
+     "product_id": 61,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 56.11,
+   "delivery_fees": 3.06,
+   "tax_rate": 0.12,
+   "taxes": 7.1,
+   "total": 66.27,
+   "status": "cancelled",
+   "returned": false
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-09T02:33:18.751Z",
+  "method": "PUT",
+  "path": "/orders/525",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 525,
+   "reference": "VAZAZASG",
+   "date": "2026-10-31T16:23:01.428Z",
+   "customer_id": 540,
+   "basket": [
+    {
+     "product_id": 123,
+     "quantity": 2
+    },
+    {
+     "product_id": 78,
+     "quantity": 1
+    },
+    {
+     "product_id": 101,
+     "quantity": 5
+    }
+   ],
+   "total_ex_taxes": 136.65,
+   "delivery_fees": 3.12,
+   "tax_rate": 0.12,
+   "taxes": 16.77,
+   "total": 156.54,
+   "status": "cancelled",
+   "returned": false
+  }
+ }
+]

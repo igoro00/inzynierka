@@ -1,0 +1,86 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T22:36:49.009Z",
+  "method": "PUT",
+  "path": "/products/12",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 12,
+   "category_id": 1,
+   "reference": "Handlebar Moustache",
+   "width": 32.48,
+   "height": 11.03,
+   "price": 54.9,
+   "thumbnail": "https://marmelab.com/posters/beard-3.jpeg",
+   "image": "https://marmelab.com/posters/beard-3.jpeg",
+   "description": "Spoliatio pariatur virga centum compono adicio utique. Volaticus expedita eos vinculum. Quo desino cubitum in virtus terminatio aduro velum distinctio.",
+   "stock": 142,
+   "sales": 27
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-26T22:37:23.501Z",
+  "method": "PUT",
+  "path": "/products/14",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 14,
+   "category_id": 1,
+   "reference": "Sailor Man",
+   "width": 18.81,
+   "height": 12.56,
+   "price": 54.9,
+   "thumbnail": "https://marmelab.com/posters/beard-5.jpeg",
+   "image": "https://marmelab.com/posters/beard-5.jpeg",
+   "description": "Comminor aro solio tam conduco voluptatum cito ancilla cinis ipsam. Astrum aestus alius patrocinor utroque conor sonitus tres. Stillicidium enim delibero.",
+   "stock": 36,
+   "sales": 32
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-26T22:37:58.550Z",
+  "method": "PUT",
+  "path": "/products/18",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 18,
+   "category_id": 1,
+   "reference": "Terminal Black",
+   "width": 21.19,
+   "height": 39.99,
+   "price": 54.9,
+   "thumbnail": "https://marmelab.com/posters/beard-9.jpeg",
+   "image": "https://marmelab.com/posters/beard-9.jpeg",
+   "description": "Aptus comes averto cotidie ratione usitas solvo. Vae absconditus cupio sulum. Quas aegrotatio vulnero consequuntur admiratio deludo succurro textus sumo creta.",
+   "stock": 90,
+   "sales": 27
+  }
+ },
+ {
+  "seq": 4,
+  "t": "2026-11-26T22:38:32.976Z",
+  "method": "PUT",
+  "path": "/products/16",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 16,
+   "category_id": 1,
+   "reference": "Yeard Phone",
+   "width": 34.43,
+   "height": 13.29,
+   "price": 54.9,
+   "thumbnail": "https://marmelab.com/posters/beard-7.jpeg",
+   "image": "https://marmelab.com/posters/beard-7.jpeg",
+   "description": "Celebrer arx arbor audentia civitas solutio facere. Curriculum verbera iure quas degenero aperiam vir tempore cumque. Tersus ultra sed.",
+   "stock": 0,
+   "sales": 29
+  }
+ }
+]

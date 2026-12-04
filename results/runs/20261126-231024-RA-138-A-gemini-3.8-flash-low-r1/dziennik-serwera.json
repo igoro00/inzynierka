@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:11:55.059Z",
+  "method": "PUT",
+  "path": "/orders/588",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 588,
+   "reference": "SKLZDTA3",
+   "date": "2025-03-12T16:37:49.839Z",
+   "customer_id": 323,
+   "basket": [
+    {
+     "product_id": 26,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 17.72,
+   "delivery_fees": 6.5,
+   "tax_rate": 0.17,
+   "taxes": 4.12,
+   "total": 28.34,
+   "status": "ordered",
+   "returned": false
+  }
+ }
+]

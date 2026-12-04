@@ -1,0 +1,1 @@
+/browser Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). In the "city" category, find the poster with the most items in stock and set its stock to 5. Do not change any other poster. Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.

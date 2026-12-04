@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-29T22:57:46.008Z",
+  "method": "PUT",
+  "path": "/orders/107",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 107,
+   "reference": "TCALD9HM",
+   "date": "2026-05-13T21:16:53.542Z",
+   "customer_id": 517,
+   "basket": [
+    {
+     "product_id": 5,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 16.89,
+   "delivery_fees": 6.44,
+   "tax_rate": 0.12,
+   "taxes": 2.8,
+   "total": 26.13,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

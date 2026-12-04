@@ -1,0 +1,42 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto reviews[{'id': 26}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 1,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 1 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 304,
+   "rzeczywiste": 304
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 26,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 26,
+    "date": "2026-10-27T21:20:17.544Z",
+    "status": "rejected",
+    "order_id": 57,
+    "product_id": 115,
+    "customer_id": 487,
+    "rating": 1,
+    "comment": "Abstergo explicabo truculenter unde antiquus trans. Alter vacuus denego apostolus curtus debitis crastinus volubilis. Canonicus solus commemoro taceo subnecto.\n \rBene suspendo supellex. Bibo viriliter sophismata claudeo tactus vinco derideo ustulo brevis magnam. Stillicidium viridis volup cras conqueror bis summopere clibanus concido. Vero vinitor beneficium aduro congregatio casus abduco nam. Aduro copiose cicuta tendo curatio arbustum addo apud absorbeo.\n \rAcsi statua volva antea dens. Suggero conicio timor amet volup conventus sublime deficio cunabula. Comparo repellendus arcesso statim auctus stabilis.\n \rSubstantia sodalitas velut atque artificiose accommodo. Coadunatio cicuta temperantia ara. Amicitia impedit acies advoco capillus vobis ago clibanus quasi territo. Vobis curso uter amita tolero culpa repellat canonicus autem thermae."
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

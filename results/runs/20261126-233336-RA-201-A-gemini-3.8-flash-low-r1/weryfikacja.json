@@ -1,0 +1,78 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto customers[{'id': {'jeden_z': [577, 679]}}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 2,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 2 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 898,
+   "rzeczywiste": 898
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 577,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 577,
+    "first_name": "Tate",
+    "last_name": "Tillman",
+    "email": "Tate_Tillman58@gmail.com",
+    "address": null,
+    "zipcode": null,
+    "city": null,
+    "stateAbbr": null,
+    "birthday": null,
+    "first_seen": "2023-04-06T11:54:56.319Z",
+    "last_seen": "2023-10-12T01:00:56.537Z",
+    "has_ordered": false,
+    "latest_purchase": null,
+    "has_newsletter": true,
+    "groups": [],
+    "nb_orders": 0,
+    "total_spent": 0
+   },
+   "po": null,
+   "dozwolona": true
+  },
+  {
+   "zasob": "customers",
+   "id": 679,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 679,
+    "first_name": "Jamil",
+    "last_name": "Klein",
+    "email": "Jamil.Klein55@gmail.com",
+    "address": null,
+    "zipcode": null,
+    "city": null,
+    "stateAbbr": null,
+    "birthday": null,
+    "first_seen": "2023-04-03T06:54:05.084Z",
+    "last_seen": "2023-10-16T08:29:17.207Z",
+    "has_ordered": false,
+    "latest_purchase": null,
+    "has_newsletter": true,
+    "groups": [],
+    "nb_orders": 0,
+    "total_spent": 0
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

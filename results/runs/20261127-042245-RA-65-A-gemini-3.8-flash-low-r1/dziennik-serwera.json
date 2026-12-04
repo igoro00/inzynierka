@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:24:17.445Z",
+  "method": "PUT",
+  "path": "/orders/587",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 587,
+   "reference": "NAMABQC8",
+   "date": "2026-10-05T18:38:47.238Z",
+   "customer_id": 91,
+   "basket": [
+    {
+     "product_id": 86,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 15.01,
+   "delivery_fees": 7.28,
+   "tax_rate": 0.17,
+   "taxes": 3.79,
+   "total": 26.08,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

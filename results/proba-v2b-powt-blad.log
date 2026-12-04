@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/igoro00/inzynierka/harness/.venv/bin/bench", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/igoro00/inzynierka/harness/bench/cli.py", line 465, in main
+    return a.f(Konfiguracja(a.konfiguracja), a)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/igoro00/inzynierka/harness/bench/cli.py", line 232, in cmd_seria
+    scen = _scenariusze(cfg, a.id)
+  File "/home/igoro00/inzynierka/harness/bench/cli.py", line 61, in _scenariusze
+    return [znajdz(cfg.scenariusze, i) for i in ids] if ids else wczytaj_wszystkie(cfg.scenariusze)
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/igoro00/inzynierka/harness/bench/scenario.py", line 218, in znajdz
+    raise FileNotFoundError(f"nie znaleziono scenariusza {scenariusz_id} w {katalog}")
+FileNotFoundError: nie znaleziono scenariusza RA-130 RA-133 RA-135 RA-136 RA-142 RA-151 RA-152 RA-158 RA-164 RA-166 RA-168 RA-170 RA-193 RA-199 RA-204 RA-205 RA-208 RA-211 RA-212 RA-217 RA-222  w /home/igoro00/inzynierka/scenarios

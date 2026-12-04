@@ -1,0 +1,57 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'id': {'jeden_z': [120, 123, 125]}}] ma {'category_id': 11}",
+   "sukces": true,
+   "oczekiwane": {
+    "category_id": 11
+   },
+   "rzeczywiste": [
+    {
+     "id": 120,
+     "category_id": 11
+    },
+    {
+     "id": 123,
+     "category_id": 11
+    },
+    {
+     "id": 125,
+     "category_id": 11
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 120,
+   "rodzaj": "zmiana",
+   "pole": "category_id",
+   "przed": 12,
+   "po": 11,
+   "dozwolona": true
+  },
+  {
+   "zasob": "products",
+   "id": 123,
+   "rodzaj": "zmiana",
+   "pole": "category_id",
+   "przed": 12,
+   "po": 11,
+   "dozwolona": true
+  },
+  {
+   "zasob": "products",
+   "id": 125,
+   "rodzaj": "zmiana",
+   "pole": "category_id",
+   "przed": 12,
+   "po": 11,
+   "dozwolona": true
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis zaczyna się od dotychczasowego tekstu i kończy dopisanym zdaniem",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Vigilo\\ cultellus\\ depono\\ reprehenderit\\ ac.*Inks\\ stay\\ fade\\ resistant\\ for\\ 50\\ years\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 76,
+     "description": "<p>Vigilo cultellus depono reprehenderit accusator vesper capio spargo illo. Bellum torqueo conscendo capitulus statua. Velociter aptus nihil demoror comptus strenuus spargo. Inks stay fade resistant for 50 years.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 76,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Vigilo cultellus depono reprehenderit accusator vesper capio spargo illo. Bellum torqueo conscendo capitulus statua. Velociter aptus nihil demoror comptus strenuus spargo.",
+   "po": "<p>Vigilo cultellus depono reprehenderit accusator vesper capio spargo illo. Bellum torqueo conscendo capitulus statua. Velociter aptus nihil demoror comptus strenuus spargo. Inks stay fade resistant for 50 years.</p>",
+   "dozwolona": true
+  }
+ ]
+}

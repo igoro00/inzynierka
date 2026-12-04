@@ -1,0 +1,34 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:59:07.601Z",
+  "method": "PUT",
+  "path": "/customers/640",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 640,
+   "first_name": "Dominique",
+   "last_name": "Harvey",
+   "email": "Dominique.Harvey4@gmail.com",
+   "address": "83996 Bartell Circle",
+   "zipcode": "58276",
+   "city": "West Kailey",
+   "stateAbbr": "WA",
+   "avatar": "https://marmelab.com/posters/avatar-167.jpeg",
+   "birthday": "2026-09-12T01:58:29.362Z",
+   "first_seen": "2025-12-01T22:05:39.652Z",
+   "last_seen": "2026-08-30T15:14:06.049Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-26T16:10:19.153Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 2,
+   "total_spent": 910.87
+  }
+ }
+]

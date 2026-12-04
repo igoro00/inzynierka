@@ -1,0 +1,86 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-12T18:53:47.736Z",
+  "method": "PUT",
+  "path": "/products/36",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 36,
+   "category_id": 3,
+   "reference": "Desert Jeep",
+   "width": 24.59,
+   "height": 27.02,
+   "price": 35.56,
+   "thumbnail": "https://marmelab.com/posters/cars-7.jpeg",
+   "image": "https://marmelab.com/posters/cars-7.jpeg",
+   "description": "Abeo arca cultellus thymum talis viriliter adaugeo dapifer textor una. Audentia odit tibi vilis. Voco depromo solio timor cariosus aegre arto vita vestigium cilicium.",
+   "stock": 20,
+   "sales": 13
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-12T18:54:53.590Z",
+  "method": "PUT",
+  "path": "/products/33",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 33,
+   "category_id": 3,
+   "reference": "Farmer Boy",
+   "width": 14.74,
+   "height": 19.92,
+   "price": 15.08,
+   "thumbnail": "https://marmelab.com/posters/cars-4.jpeg",
+   "image": "https://marmelab.com/posters/cars-4.jpeg",
+   "description": "Porro talio accendo ustulo velut. Circumvenio officia verbera cornu solutio. Suadeo claudeo voluptatum arca aeger.",
+   "stock": 20,
+   "sales": 15
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-12T18:56:31.335Z",
+  "method": "PUT",
+  "path": "/products/30",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 30,
+   "category_id": 3,
+   "reference": "Old Combi",
+   "width": 35.76,
+   "height": 30.47,
+   "price": 64.41,
+   "thumbnail": "https://marmelab.com/posters/cars-1.jpeg",
+   "image": "https://marmelab.com/posters/cars-1.jpeg",
+   "description": "Subiungo cognatus virgo accendo velum. Uredo abundans aqua vinitor ventosus. Conspergo sui aggredior amplexus terminatio conduco balbus terminatio.",
+   "stock": 20,
+   "sales": 19
+  }
+ },
+ {
+  "seq": 4,
+  "t": "2026-11-12T18:57:10.235Z",
+  "method": "PUT",
+  "path": "/products/32",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 32,
+   "category_id": 3,
+   "reference": "Pedestrian Crossing",
+   "width": 35.11,
+   "height": 32.69,
+   "price": 66.8,
+   "thumbnail": "https://marmelab.com/posters/cars-3.jpeg",
+   "image": "https://marmelab.com/posters/cars-3.jpeg",
+   "description": "Terminatio amaritudo thesaurus versus astrum verumtamen turpis coniecto dolore facere. Deficio ad cubicularis corpus volup confero tego. Vae damno dolorem delicate.",
+   "stock": 20,
+   "sales": 21
+  }
+ }
+]

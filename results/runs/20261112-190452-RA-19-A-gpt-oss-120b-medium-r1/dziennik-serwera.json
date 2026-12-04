@@ -1,0 +1,13 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-12T19:06:02.578Z",
+  "method": "PATCH",
+  "path": "/orders/381",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "returned": true
+  }
+ }
+]

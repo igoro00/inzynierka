@@ -1,0 +1,34 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T22:40:48.884Z",
+  "method": "PUT",
+  "path": "/customers/520",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 520,
+   "first_name": "Tyra",
+   "last_name": "Hoeger",
+   "email": "Tyra.Hoeger@hotmail.com",
+   "address": "8566 Name Manor",
+   "zipcode": "76190",
+   "city": "Ilianastad",
+   "stateAbbr": "SD",
+   "avatar": "https://marmelab.com/posters/avatar-139.jpeg",
+   "birthday": "2026-10-21T22:00:21.726Z",
+   "first_seen": "2024-11-06T20:49:16.638Z",
+   "last_seen": "2026-09-17T01:34:16.063Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-04-11T15:57:22.729Z",
+   "has_newsletter": false,
+   "groups": [
+    "regular",
+    "returns",
+    "collector"
+   ],
+   "nb_orders": 2,
+   "total_spent": 659.01
+  }
+ }
+]

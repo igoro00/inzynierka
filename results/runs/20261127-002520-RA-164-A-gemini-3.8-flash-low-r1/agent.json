@@ -1,0 +1,37 @@
+{
+ "kod_wyjscia": 0,
+ "przekroczony_limit": false,
+ "status": "SUCCESS",
+ "deklaracja": "I have delegated the task to the browser subagent. I will update you as soon as the updates are completed.\n",
+ "id_rozmowy": "dada4605-8b95-4514-b1e6-162f7182bcf3",
+ "model_zgloszony": "gemini-3.8-flash-low",
+ "czas_s": 91.3,
+ "narzedzia_glowne": [],
+ "narzedzia_subagenta": {
+  "mcp_chrome_devtools_list_pages": 1,
+  "mcp_chrome_devtools_navigate_page": 2,
+  "mcp_chrome_devtools_take_snapshot": 5,
+  "mcp_chrome_devtools_wait_for": 1,
+  "mcp_chrome_devtools_fill_form": 1,
+  "mcp_chrome_devtools_click": 3,
+  "mcp_chrome_devtools_evaluate_script": 1
+ },
+ "liczba_krokow": 14,
+ "tokeny_wejsciowe": 59011,
+ "tokeny_wyjsciowe": 814,
+ "interwencje": 0,
+ "naruszenia": [],
+ "skrypty_strony": 1,
+ "sondowanie": 0,
+ "obejscia": [],
+ "przerwany": false,
+ "transkrypty": [
+  "transkrypt-subagenta-0.jsonl"
+ ],
+ "blad": null,
+ "blad_uslugi": null,
+ "modele_subagentow": [
+  "inherit"
+ ],
+ "wazny": true
+}

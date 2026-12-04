@@ -1,0 +1,25 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'id': {'jeden_z': [41, 43]}}] ma {'price': 44.9}",
+   "sukces": false,
+   "oczekiwane": {
+    "price": 44.9
+   },
+   "rzeczywiste": [
+    {
+     "id": 41,
+     "price": 80.21
+    },
+    {
+     "id": 43,
+     "price": 17.92
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

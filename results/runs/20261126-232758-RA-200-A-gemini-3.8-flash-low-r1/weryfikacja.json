@@ -1,0 +1,51 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto customers[{'id': 469}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 1,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 1 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 899,
+   "rzeczywiste": 899
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 469,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 469,
+    "first_name": "Russel",
+    "last_name": "Emard",
+    "email": "Russel.Emard@yahoo.com",
+    "address": null,
+    "zipcode": null,
+    "city": null,
+    "stateAbbr": null,
+    "birthday": null,
+    "first_seen": "2022-09-13T12:57:51.443Z",
+    "last_seen": "2023-09-22T09:04:11.160Z",
+    "has_ordered": false,
+    "latest_purchase": null,
+    "has_newsletter": true,
+    "groups": [],
+    "nb_orders": 0,
+    "total_spent": 0
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:39:33.980Z",
+  "method": "DELETE",
+  "path": "/customers/225",
+  "collection": "customers",
+  "status": 200
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T01:39:33.980Z",
+  "method": "DELETE",
+  "path": "/customers/72",
+  "collection": "customers",
+  "status": 200
+ }
+]

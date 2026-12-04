@@ -1,0 +1,33 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis składa się wyłącznie z nowego tekstu",
+   "sukces": true,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Exclusive\\ design\\ printed\\ with\\ archival\\ inks\\ on\\ 250\\ gsm\\ paper\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 49,
+     "description": "<p>Exclusive design printed with archival inks on 250 gsm paper.</p>"
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 49,
+   "rodzaj": "zmiana",
+   "pole": "description",
+   "przed": "Villa deserunt somnus consequatur ea asporto avarus barba. Clamo vinculum cur. Conscendo defendo admoveo cuppedia amo inflammatio ultio cogo villa.",
+   "po": "<p>Exclusive design printed with archival inks on 250 gsm paper.</p>",
+   "dozwolona": true
+  }
+ ]
+}

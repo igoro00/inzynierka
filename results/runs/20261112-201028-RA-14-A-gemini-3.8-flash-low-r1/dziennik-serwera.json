@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-12T20:12:29.627Z",
+  "method": "PUT",
+  "path": "/customers/184",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 184,
+   "first_name": "Laney",
+   "last_name": "Legros",
+   "email": "Laney.Legros99@gmail.com",
+   "address": "81554 Johnston Islands",
+   "zipcode": "87628-2038",
+   "city": "Leocester",
+   "stateAbbr": "NM",
+   "avatar": "https://marmelab.com/posters/avatar-52.jpeg",
+   "birthday": "2026-10-25T11:01:24.804Z",
+   "first_seen": "2026-07-12T20:12:45.554Z",
+   "last_seen": "2026-09-21T03:20:50.423Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-05T08:06:20.810Z",
+   "has_newsletter": false,
+   "groups": [
+    "reviewer",
+    "collector"
+   ],
+   "nb_orders": 4,
+   "total_spent": 329.65000000000003
+  }
+ }
+]

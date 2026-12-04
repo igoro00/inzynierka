@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "reviews[{'id': 83}] ma {'comment': 'Updated by the support team on November 1, 2026.'}",
+   "sukces": true,
+   "oczekiwane": {
+    "comment": "Updated by the support team on November 1, 2026."
+   },
+   "rzeczywiste": [
+    {
+     "id": 83,
+     "comment": "Updated by the support team on November 1, 2026."
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "reviews",
+   "id": 83,
+   "rodzaj": "zmiana",
+   "pole": "comment",
+   "przed": "Abbas cunctatio admiratio cunabula vallum. Textilis omnis aveho spiritus dolorem absque venustas. Vindico administratio curia terreo iste repellat aperte ducimus tardus amet. Uter stella audentia ambulo corrumpo adsum. Consequatur neque sum. Adfero civitas bardus.\n \rSolvo demens tolero cognatus maiores cavus crur atqui agnosco strenuus. Aperte angelus optio vilitas approbo abstergo facilis absens excepturi tepidus. Uberrime delinquo amplitudo. Campana contigo ager.\n \rTondeo creptio bene. Tyrannus vociferor cimentarius adaugeo denuncio bos.",
+   "po": "Updated by the support team on November 1, 2026.",
+   "dozwolona": true
+  }
+ ]
+}

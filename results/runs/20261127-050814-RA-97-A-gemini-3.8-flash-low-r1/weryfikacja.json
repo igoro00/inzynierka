@@ -1,0 +1,62 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "usunięto invoices[{'id': {'jeden_z': [73, 74]}}]",
+   "sukces": true,
+   "oczekiwane": "brak rekordów w S1",
+   "rzeczywiste": {
+    "w_s0": 2,
+    "pozostale_id": []
+   }
+  },
+  {
+   "opis": "usunięto dokładnie 2 rekord(y)",
+   "sukces": true,
+   "oczekiwane": 80,
+   "rzeczywiste": 80
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "invoices",
+   "id": 73,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 73,
+    "date": "2026-10-30T16:14:25.909Z",
+    "order_id": 32,
+    "customer_id": 575,
+    "total_ex_taxes": 61.58,
+    "delivery_fees": 3.72,
+    "tax_rate": 0.12,
+    "taxes": 7.84,
+    "total": 73.14
+   },
+   "po": null,
+   "dozwolona": true
+  },
+  {
+   "zasob": "invoices",
+   "id": 74,
+   "rodzaj": "usuniecie",
+   "pole": null,
+   "przed": {
+    "id": 74,
+    "date": "2026-10-30T18:39:13.540Z",
+    "order_id": 568,
+    "customer_id": 575,
+    "total_ex_taxes": 143.44,
+    "delivery_fees": 4.46,
+    "tax_rate": 0.12,
+    "taxes": 17.75,
+    "total": 165.65
+   },
+   "po": null,
+   "dozwolona": true
+  }
+ ]
+}

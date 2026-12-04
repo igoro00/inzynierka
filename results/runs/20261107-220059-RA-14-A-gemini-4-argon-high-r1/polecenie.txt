@@ -1,0 +1,1 @@
+/browser Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). Find the customer who placed the most orders in August 2026 (from August 1 to August 31, 2026) and add that customer to the "Collector" segment, keeping the segments they already belong to.

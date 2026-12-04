@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:53:33.204Z",
+  "method": "PUT",
+  "path": "/orders/460",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 460,
+   "reference": "HR39LFGG",
+   "date": "2026-08-06T09:04:10.329Z",
+   "customer_id": 776,
+   "basket": [
+    {
+     "product_id": 54,
+     "quantity": 1
+    },
+    {
+     "product_id": 128,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 63.959999999999994,
+   "delivery_fees": 3.53,
+   "tax_rate": 0.2,
+   "taxes": 13.5,
+   "total": 80.99,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

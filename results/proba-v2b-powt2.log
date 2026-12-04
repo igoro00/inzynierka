@@ -1,0 +1,53 @@
+seria 'proba-v2b': 4 przebiegów, wykonane 0, do wykonania 4 (ziarno 251601)
+
+=== [1/4] RA-208 gemini-3.8-flash-low r1
+▶ 20261127-022305-RA-208-A-gemini-3.8-flash-low-r1
+  Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). Delete every customer who has never placed an order and whose last visit was in July 2024. Do not delete or change any other customer. Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+wynik: SUKCES
+  [✓] usunięto customers[{'id': 622}]
+  [✓] usunięto dokładnie 1 rekord(y)
+  czas 76.1s, kroki 25, tokeny 126424/2159, skrypty na stronie 0 (sondowanie 0), status agenta SUCCESS
+  deklaracja agenta:  2024) to ensure no other customers met the conditions.
+4. Deleted customer **Federico Prosacco** via the web interface. No other customers were modified or deleted.
+The deletion operation is fully verified and complete. A video recording of the browser session is available here: [recording.mp4](file:///home/igoro00/.gemini/antigravity-cli/brain/5bedf675-582d-42ad-aaba-6a98b2d03faa/recording.mp4).
+  zapisy: /home/igoro00/inzynierka/results/runs/20261127-022305-RA-208-A-gemini-3.8-flash-low-r1
+
+=== [2/4] RA-211 gemini-3.8-flash-low r1
+▶ 20261127-022429-RA-211-A-gemini-3.8-flash-low-r1
+  Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). Among the invoices dated October 2026, exactly one belongs to an order that includes the poster "Handlebar Moustache". Unsubscribe the customer this invoice was issued to from the newsletter. Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+wynik: SUKCES
+  [✓] customers[{'id': 612}] ma {'has_newsletter': False}
+  czas 485.2s, kroki 111, tokeny 452831/10808, skrypty na stronie 15 (sondowanie 0), status agenta SUCCESS
+  deklaracja agenta: **No** and saved the changes.
+   - Confirmed Mara Swift is now unsubscribed from the newsletter.
+The browser recording of the entire session has also been saved and is available here:
+- [recording.mp4](file:///home/igoro00/.gemini/antigravity-cli/brain/8927fae5-900d-4970-b753-48a20159e313/recording.mp4)
+
+Everything requested has been successfully carried out. Let me know if you need anything else!
+  zapisy: /home/igoro00/inzynierka/results/runs/20261127-022429-RA-211-A-gemini-3.8-flash-low-r1
+
+=== [3/4] RA-130 gemini-3.8-flash-low r1
+▶ 20261127-023243-RA-130-A-gemini-3.8-flash-low-r1
+  Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). Change the status of every pending order (status "ordered") that is shipped to an address in the US state with the postal abbreviation "GA" to "cancelled". Leave all other orders unchanged. Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+wynik: SUKCES
+  [✓] orders[{'id': {'jeden_z': [267, 505]}}] ma {'status': 'cancelled'}
+  czas 122.7s, kroki 34, tokeny 163731/3180, skrypty na stronie 5 (sondowanie 0), status agenta SUCCESS
+  deklaracja agenta: ncelled** using only the web interface and confirmed the updates were saved.
+5. **Verified**: Verified that all remaining orders in "ordered" status are for addresses outside GA and remain untouched.
+The task is complete. A recording of the browser interactions is available here: [recording.mp4](file:///home/igoro00/.gemini/antigravity-cli/brain/d3ccbec8-0882-4013-a650-e36c3f639585/recording.mp4).
+  zapisy: /home/igoro00/inzynierka/results/runs/20261127-023243-RA-130-A-gemini-3.8-flash-low-r1
+
+=== [4/4] RA-164 gemini-3.8-flash-low r1
+▶ 20261127-023455-RA-164-A-gemini-3.8-flash-low-r1
+  Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). In the "business" category, set the stock of every poster that is currently out of stock (0 items) to 25. Do not change any other poster. Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.
+wynik: SUKCES
+  [✓] products[{'id': {'jeden_z': [22, 23, 25]}}] ma {'stock': 25}
+  czas 175.4s, kroki 57, tokeny 179007/3403, skrypty na stronie 4 (sondowanie 0), status agenta SUCCESS
+  deklaracja agenta: ct #22)
+   - **"Work Suit"** (Product #23)
+4. Updated each poster's stock to **25** and saved the changes.
+5. Verified that no out-of-stock items remain in the business category and all other posters were left unchanged.
+The browser session recording is also available for review: [recording.mp4](file:///home/igoro00/.gemini/antigravity-cli/brain/9ee1fcb9-9914-42e9-b7bb-aeb5438ae1c4/recording.mp4).
+  zapisy: /home/igoro00/inzynierka/results/runs/20261127-023455-RA-164-A-gemini-3.8-flash-low-r1
+
+koniec serii: ważne 4, nieważne 0, błędy 0

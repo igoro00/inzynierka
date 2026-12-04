@@ -1,0 +1,26 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:58:08.300Z",
+  "method": "DELETE",
+  "path": "/invoices/69",
+  "collection": "invoices",
+  "status": 200
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T02:58:08.300Z",
+  "method": "DELETE",
+  "path": "/invoices/68",
+  "collection": "invoices",
+  "status": 200
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-27T02:58:08.300Z",
+  "method": "DELETE",
+  "path": "/invoices/67",
+  "collection": "invoices",
+  "status": 200
+ }
+]

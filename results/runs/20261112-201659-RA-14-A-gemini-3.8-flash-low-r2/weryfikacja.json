@@ -1,0 +1,43 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 1,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 184}] ma {'groups': ['reviewer', 'collector']}",
+   "sukces": false,
+   "oczekiwane": {
+    "groups": [
+     "reviewer",
+     "collector"
+    ]
+   },
+   "rzeczywiste": [
+    {
+     "id": 184,
+     "groups": [
+      "reviewer"
+     ]
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 614,
+   "rodzaj": "zmiana",
+   "pole": "groups",
+   "przed": [
+    "regular",
+    "reviewer"
+   ],
+   "po": [
+    "regular",
+    "reviewer",
+    "collector"
+   ],
+   "dozwolona": false
+  }
+ ]
+}

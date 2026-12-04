@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-29T23:00:20.899Z",
+  "method": "PUT",
+  "path": "/orders/47",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 47,
+   "reference": "PDGCDKKV",
+   "date": "2026-10-08T01:22:49.136Z",
+   "customer_id": 421,
+   "basket": [
+    {
+     "product_id": 78,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 51.25,
+   "delivery_fees": 7.53,
+   "tax_rate": 0.17,
+   "taxes": 9.99,
+   "total": 68.77,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

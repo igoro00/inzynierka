@@ -1,0 +1,93 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:44:25.264Z",
+  "method": "PUT",
+  "path": "/customers/101",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 101,
+   "first_name": "Dasia",
+   "last_name": "Gorczany",
+   "email": "Dasia.Gorczany29@yahoo.com",
+   "address": "205 E Washington Avenue",
+   "zipcode": "17730",
+   "city": "West Dallinport",
+   "stateAbbr": "ND",
+   "avatar": "https://marmelab.com/posters/avatar-27.jpeg",
+   "birthday": "2026-10-28T01:31:12.545Z",
+   "first_seen": "2026-02-07T16:05:43.253Z",
+   "last_seen": "2026-10-18T13:11:57.781Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-03-02T07:57:37.558Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once",
+    "regular"
+   ],
+   "nb_orders": 1,
+   "total_spent": 99.37
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T00:44:45.007Z",
+  "method": "PUT",
+  "path": "/customers/522",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 522,
+   "first_name": "Mylene",
+   "last_name": "Runte",
+   "email": "Mylene_Runte44@hotmail.com",
+   "address": "99193 Hills-Collier Corner",
+   "zipcode": "27573",
+   "city": "Kieracester",
+   "stateAbbr": "TN",
+   "avatar": "https://marmelab.com/posters/avatar-140.jpeg",
+   "birthday": "2026-10-02T04:21:16.243Z",
+   "first_seen": "2026-09-27T08:52:42.767Z",
+   "last_seen": "2026-10-12T04:36:45.653Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-05T09:44:13.361Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once"
+   ],
+   "nb_orders": 1,
+   "total_spent": 136.74
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-27T00:45:04.659Z",
+  "method": "PUT",
+  "path": "/customers/232",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 232,
+   "first_name": "Ansley",
+   "last_name": "Bogan",
+   "email": "Ansley.Bogan@gmail.com",
+   "address": "75116 Martin Luther King Boulevard",
+   "zipcode": "29484-7720",
+   "city": "South Rosaleetown",
+   "stateAbbr": "OK",
+   "avatar": "https://marmelab.com/posters/avatar-64.jpeg",
+   "birthday": "2026-09-22T08:20:44.284Z",
+   "first_seen": "2026-09-10T05:37:26.584Z",
+   "last_seen": "2026-10-01T05:43:55.164Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-30T10:17:27.824Z",
+   "has_newsletter": true,
+   "groups": [
+    "ordered_once"
+   ],
+   "nb_orders": 1,
+   "total_spent": 146.88
+  }
+ }
+]

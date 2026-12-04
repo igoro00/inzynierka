@@ -1,0 +1,37 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:32:13.633Z",
+  "method": "PUT",
+  "path": "/orders/528",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 528,
+   "reference": "MSLC7PBJ",
+   "date": "2026-10-05T18:20:15.159Z",
+   "customer_id": 321,
+   "basket": [
+    {
+     "product_id": 10,
+     "quantity": 2
+    },
+    {
+     "product_id": 126,
+     "quantity": 2
+    },
+    {
+     "product_id": 100,
+     "quantity": 4
+    }
+   ],
+   "total_ex_taxes": 278.78,
+   "delivery_fees": 6.05,
+   "tax_rate": 0.2,
+   "taxes": 56.97,
+   "total": 341.8,
+   "status": "delivered",
+   "returned": false
+  }
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:13:13.377Z",
+  "method": "PUT",
+  "path": "/products/67",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 67,
+   "category_id": 6,
+   "reference": "Brewing Tea",
+   "width": 17.64,
+   "height": 29.49,
+   "price": 30.74,
+   "thumbnail": "https://marmelab.com/posters/food-8.jpeg",
+   "image": "https://marmelab.com/posters/food-8.jpeg",
+   "description": "<p>Bright colours and a timeless look. Each print is checked by hand.</p>",
+   "stock": 94,
+   "sales": 20
+  }
+ }
+]

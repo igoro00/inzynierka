@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T02:17:10.162Z",
+  "method": "PUT",
+  "path": "/products/40",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 40,
+   "category_id": 4,
+   "reference": "Bridge Lights",
+   "width": 11.76,
+   "height": 37.49,
+   "price": 25.21,
+   "thumbnail": "https://marmelab.com/posters/city-1.jpeg",
+   "image": "https://marmelab.com/posters/city-1.jpeg",
+   "description": "<p>Maiores aureus eaque animi perferendis acceptus vitiosus sed vergo sophismata. Iste vulgo aperio abeo soleo demulceo. Aeneus communis decumbo cunabula canis. Limited edition of 200 numbered copies.</p>",
+   "stock": 86,
+   "sales": 18
+  }
+ }
+]

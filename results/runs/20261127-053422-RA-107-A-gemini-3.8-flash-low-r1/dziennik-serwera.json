@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:35:44.863Z",
+  "method": "PUT",
+  "path": "/products/125",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 125,
+   "category_id": 12,
+   "reference": "Early Bath",
+   "width": 39.92,
+   "height": 35.79,
+   "price": 82.41,
+   "thumbnail": "https://marmelab.com/posters/water-6.jpeg",
+   "image": "https://marmelab.com/posters/water-6.jpeg",
+   "description": "Argumentum tamdiu quos tergo. Pariatur numquam rerum ciminatio vix subnecto theatrum cur. Cornu studio tepidus ante thorax excepturi supellex.",
+   "stock": 105,
+   "sales": 32
+  }
+ }
+]

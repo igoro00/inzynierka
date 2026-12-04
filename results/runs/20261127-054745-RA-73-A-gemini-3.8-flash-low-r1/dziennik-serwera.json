@@ -1,0 +1,41 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:49:09.315Z",
+  "method": "PUT",
+  "path": "/orders/25",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 25,
+   "reference": "W264RB19",
+   "date": "2026-04-06T06:25:43.722Z",
+   "customer_id": 57,
+   "basket": [
+    {
+     "product_id": 15,
+     "quantity": 1
+    },
+    {
+     "product_id": 66,
+     "quantity": 1
+    },
+    {
+     "product_id": 53,
+     "quantity": 2
+    },
+    {
+     "product_id": 93,
+     "quantity": 3
+    }
+   ],
+   "total_ex_taxes": 245.14,
+   "delivery_fees": 6.5,
+   "tax_rate": 0.2,
+   "taxes": 50.33,
+   "total": 301.97,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

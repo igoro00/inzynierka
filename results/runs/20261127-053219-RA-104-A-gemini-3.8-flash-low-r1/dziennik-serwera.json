@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:33:46.189Z",
+  "method": "PUT",
+  "path": "/products/61",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 61,
+   "category_id": 6,
+   "reference": "Stamp Mug",
+   "width": 34.96,
+   "height": 30.7,
+   "price": 56.11,
+   "thumbnail": "https://marmelab.com/posters/food-2.jpeg",
+   "image": "https://marmelab.com/posters/food-2.jpeg",
+   "description": "Abstergo aperio universe. Non clibanus umerus dolor. Blandior volutabrum vulgaris.",
+   "stock": 5,
+   "sales": 16
+  }
+ }
+]

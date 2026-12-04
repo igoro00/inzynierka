@@ -1,0 +1,30 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T00:49:18.985Z",
+  "method": "PUT",
+  "path": "/customers/753",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 753,
+   "first_name": "Madelyn",
+   "last_name": "Rice",
+   "email": "Madelyn.Rice33@hotmail.com",
+   "address": "9076 Guy Pike",
+   "zipcode": "09722-9503",
+   "city": "South Mariam",
+   "stateAbbr": "OK",
+   "avatar": "https://marmelab.com/posters/avatar-191.jpeg",
+   "birthday": "2026-10-24T11:39:08.130Z",
+   "first_seen": "2025-06-07T05:20:12.487Z",
+   "last_seen": "2026-07-26T00:59:31.493Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-05-22T13:11:23.609Z",
+   "has_newsletter": true,
+   "groups": [],
+   "nb_orders": 2,
+   "total_spent": 300.43
+  }
+ }
+]

@@ -1,0 +1,60 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:35:30.350Z",
+  "method": "PUT",
+  "path": "/orders/556",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 556,
+   "reference": "EG6ELYQI",
+   "date": "2026-10-10T17:21:53.293Z",
+   "customer_id": 91,
+   "basket": [
+    {
+     "product_id": 79,
+     "quantity": 3
+    },
+    {
+     "product_id": 70,
+     "quantity": 4
+    }
+   ],
+   "total_ex_taxes": 161.07,
+   "delivery_fees": 7.47,
+   "tax_rate": 0.12,
+   "taxes": 20.22,
+   "total": 188.76,
+   "status": "delivered",
+   "returned": false
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-27T01:35:50.914Z",
+  "method": "PUT",
+  "path": "/orders/290",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 290,
+   "reference": "9LJL7MIZ",
+   "date": "2026-10-06T02:52:25.346Z",
+   "customer_id": 91,
+   "basket": [
+    {
+     "product_id": 32,
+     "quantity": 2
+    }
+   ],
+   "total_ex_taxes": 133.6,
+   "delivery_fees": 4.27,
+   "tax_rate": 0.2,
+   "taxes": 27.57,
+   "total": 165.44,
+   "status": "delivered",
+   "returned": false
+  }
+ }
+]

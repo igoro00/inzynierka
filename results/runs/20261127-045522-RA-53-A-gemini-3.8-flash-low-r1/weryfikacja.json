@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "customers[{'id': 118}] ma {'has_newsletter': False}",
+   "sukces": true,
+   "oczekiwane": {
+    "has_newsletter": false
+   },
+   "rzeczywiste": [
+    {
+     "id": 118,
+     "has_newsletter": false
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "customers",
+   "id": 118,
+   "rodzaj": "zmiana",
+   "pole": "has_newsletter",
+   "przed": true,
+   "po": false,
+   "dozwolona": true
+  }
+ ]
+}

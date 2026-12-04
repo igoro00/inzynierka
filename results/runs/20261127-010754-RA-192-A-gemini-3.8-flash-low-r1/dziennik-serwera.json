@@ -1,0 +1,33 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T01:10:02.604Z",
+  "method": "PUT",
+  "path": "/customers/766",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 766,
+   "first_name": "Rhea",
+   "last_name": "Ledner",
+   "email": "Rhea.Ledner30@yahoo.com",
+   "address": "9196 Lincoln Avenue",
+   "zipcode": "53688-4546",
+   "city": "Alysastad",
+   "stateAbbr": "MO",
+   "avatar": "https://marmelab.com/posters/avatar-195.jpeg",
+   "birthday": "2026-10-02T08:08:53.049Z",
+   "first_seen": "2024-06-09T09:49:04.033Z",
+   "last_seen": "2026-10-14T03:52:06.264Z",
+   "has_ordered": true,
+   "latest_purchase": "2025-06-26T07:15:47.429Z",
+   "has_newsletter": false,
+   "groups": [
+    "returns",
+    "collector"
+   ],
+   "nb_orders": 3,
+   "total_spent": 426.83
+  }
+ }
+]

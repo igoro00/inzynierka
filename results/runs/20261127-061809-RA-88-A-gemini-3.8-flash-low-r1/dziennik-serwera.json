@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:19:41.407Z",
+  "method": "PUT",
+  "path": "/orders/279",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 279,
+   "reference": "UOODTRFS",
+   "date": "2026-10-03T01:19:37.417Z",
+   "customer_id": 359,
+   "basket": [
+    {
+     "product_id": 112,
+     "quantity": 1
+    }
+   ],
+   "total_ex_taxes": 31.8,
+   "delivery_fees": 5.71,
+   "tax_rate": 0.17,
+   "taxes": 6.38,
+   "total": 43.89,
+   "status": "cancelled",
+   "returned": false
+  }
+ }
+]

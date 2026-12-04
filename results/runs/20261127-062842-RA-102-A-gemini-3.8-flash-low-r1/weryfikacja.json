@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'id': 48}] ma {'stock': 5}",
+   "sukces": true,
+   "oczekiwane": {
+    "stock": 5
+   },
+   "rzeczywiste": [
+    {
+     "id": 48,
+     "stock": 5
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 48,
+   "rodzaj": "zmiana",
+   "pole": "stock",
+   "przed": 131,
+   "po": 5,
+   "dozwolona": true
+  }
+ ]
+}

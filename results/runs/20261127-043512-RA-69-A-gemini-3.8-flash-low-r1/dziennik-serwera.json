@@ -1,0 +1,65 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T04:36:23.144Z",
+  "method": "PUT",
+  "path": "/orders/299",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 299,
+   "reference": "AHLIQZG2",
+   "date": "2026-07-28T01:03:51.535Z",
+   "customer_id": 57,
+   "basket": [
+    {
+     "product_id": 43,
+     "quantity": 4
+    },
+    {
+     "product_id": 59,
+     "quantity": 1
+    },
+    {
+     "product_id": 18,
+     "quantity": 1
+    },
+    {
+     "product_id": 66,
+     "quantity": 1
+    },
+    {
+     "product_id": 91,
+     "quantity": 1
+    },
+    {
+     "product_id": 23,
+     "quantity": 1
+    },
+    {
+     "product_id": 108,
+     "quantity": 2
+    },
+    {
+     "product_id": 113,
+     "quantity": 2
+    },
+    {
+     "product_id": 36,
+     "quantity": 1
+    },
+    {
+     "product_id": 47,
+     "quantity": 4
+    }
+   ],
+   "total_ex_taxes": 525.95,
+   "delivery_fees": 5.42,
+   "tax_rate": 0.17,
+   "taxes": 90.33,
+   "total": 621.7,
+   "status": "ordered",
+   "returned": false
+  }
+ }
+]

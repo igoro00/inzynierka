@@ -1,0 +1,23 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:12:02.006Z",
+  "method": "PUT",
+  "path": "/products/99",
+  "collection": "products",
+  "status": 200,
+  "body": {
+   "id": 99,
+   "category_id": 9,
+   "reference": "Metal Cycle",
+   "width": 36.88,
+   "height": 37.8,
+   "price": 67.89,
+   "thumbnail": "https://marmelab.com/posters/sports-10.jpeg",
+   "image": "https://marmelab.com/posters/sports-10.jpeg",
+   "description": "Illo turba voluptas sponte tyrannus sub aptus tamdiu video virgo. Anser tempus deputo. Sopor cursus inventore vitium.",
+   "stock": 0,
+   "sales": 30
+  }
+ }
+]

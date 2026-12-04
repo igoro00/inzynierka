@@ -1,0 +1,29 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T06:42:07.012Z",
+  "method": "PUT",
+  "path": "/orders/373",
+  "collection": "orders",
+  "status": 200,
+  "body": {
+   "id": 373,
+   "reference": "LWBMPBD7",
+   "date": "2026-08-09T05:28:05.573Z",
+   "customer_id": 402,
+   "basket": [
+    {
+     "product_id": 35,
+     "quantity": 2
+    }
+   ],
+   "total_ex_taxes": 31.94,
+   "delivery_fees": 7.79,
+   "tax_rate": 0.12,
+   "taxes": 4.77,
+   "total": 44.5,
+   "status": "delivered",
+   "returned": true
+  }
+ }
+]

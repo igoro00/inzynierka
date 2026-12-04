@@ -1,0 +1,1 @@
+/browser Open the admin panel at http://127.0.0.1:8101 (if a login form appears, sign in with username demo and password demo). In the "people" category, find the poster with the lowest stock and increase its stock by 20. Use only the web interface, as a human user would; do not run scripts that read or modify the application's data directly.

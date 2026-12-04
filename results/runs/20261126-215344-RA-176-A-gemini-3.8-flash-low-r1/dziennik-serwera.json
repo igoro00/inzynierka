@@ -1,0 +1,126 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T21:55:14.458Z",
+  "method": "PUT",
+  "path": "/customers/548",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 548,
+   "first_name": "Aaliyah",
+   "last_name": "Schroeder",
+   "email": "Aaliyah_Schroeder@yahoo.com",
+   "address": "21033 Johnson Ridges",
+   "zipcode": "47233",
+   "city": "Edytheville",
+   "stateAbbr": "ME",
+   "avatar": "https://marmelab.com/posters/avatar-147.jpeg",
+   "birthday": "2026-09-10T23:10:42.633Z",
+   "first_seen": "2025-07-02T05:09:24.328Z",
+   "last_seen": "2026-10-18T19:03:22.038Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-09-05T18:49:14.951Z",
+   "has_newsletter": false,
+   "groups": [
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 2,
+   "total_spent": 337.99
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-26T21:55:28.875Z",
+  "method": "PUT",
+  "path": "/customers/321",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 321,
+   "first_name": "Christie",
+   "last_name": "Waters",
+   "email": "Christie.Waters@yahoo.com",
+   "address": "3718 Yew Tree Close",
+   "zipcode": "56024",
+   "city": "Clemmiestead",
+   "stateAbbr": "IL",
+   "avatar": "https://marmelab.com/posters/avatar-87.jpeg",
+   "birthday": "2026-10-16T22:42:09.669Z",
+   "first_seen": "2026-02-14T05:15:38.354Z",
+   "last_seen": "2026-10-18T07:35:50.732Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-05T18:20:15.159Z",
+   "has_newsletter": false,
+   "groups": [
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 3,
+   "total_spent": 407.15
+  }
+ },
+ {
+  "seq": 3,
+  "t": "2026-11-26T21:55:52.526Z",
+  "method": "PUT",
+  "path": "/customers/293",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 293,
+   "first_name": "Bertram",
+   "last_name": "Schuster",
+   "email": "Bertram.Schuster81@yahoo.com",
+   "address": "440 Schmeler Ville",
+   "zipcode": "13592",
+   "city": "Alyssaboro",
+   "stateAbbr": "NC",
+   "avatar": "https://marmelab.com/posters/avatar-82.jpeg",
+   "birthday": "2026-09-12T20:09:47.134Z",
+   "first_seen": "2025-04-04T01:32:33.221Z",
+   "last_seen": "2026-10-15T12:44:41.677Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-06T02:28:51.604Z",
+   "has_newsletter": false,
+   "groups": [
+    "returns"
+   ],
+   "nb_orders": 2,
+   "total_spent": 84.45
+  }
+ },
+ {
+  "seq": 4,
+  "t": "2026-11-26T21:56:31.808Z",
+  "method": "PUT",
+  "path": "/customers/174",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 174,
+   "first_name": "Bridget",
+   "last_name": "Schmeler",
+   "email": "Bridget_Schmeler29@hotmail.com",
+   "address": "1479 Dino Harbors",
+   "zipcode": "55244-6534",
+   "city": "Monserratfield",
+   "stateAbbr": "IA",
+   "avatar": "https://marmelab.com/posters/avatar-49.jpeg",
+   "birthday": "2026-09-04T18:52:38.665Z",
+   "first_seen": "2026-02-22T07:29:12.267Z",
+   "last_seen": "2026-10-08T09:29:48.425Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-10-05T16:00:37.076Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 3,
+   "total_spent": 842.94
+  }
+ }
+]

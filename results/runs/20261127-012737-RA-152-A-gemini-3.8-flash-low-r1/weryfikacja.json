@@ -1,0 +1,23 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "opis składa się wyłącznie z nowego tekstu",
+   "sukces": false,
+   "oczekiwane": {
+    "description": {
+     "regex": "(?s)\\s*(<p>)?\\s*Exclusive\\ design\\ printed\\ with\\ archival\\ inks\\ on\\ 250\\ gsm\\ paper\\.\\s*(</p>)?\\s*"
+    }
+   },
+   "rzeczywiste": [
+    {
+     "id": 49,
+     "description": "Villa deserunt somnus consequatur ea asporto avarus barba. Clamo vinculum cur. Conscendo defendo admoveo cuppedia amo inflammatio ultio cogo villa."
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

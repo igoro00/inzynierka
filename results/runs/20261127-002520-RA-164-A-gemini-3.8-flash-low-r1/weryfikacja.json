@@ -1,0 +1,29 @@
+{
+ "sukces": false,
+ "warunki_spelnione": false,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'id': {'jeden_z': [22, 23, 25]}}] ma {'stock': 25}",
+   "sukces": false,
+   "oczekiwane": {
+    "stock": 25
+   },
+   "rzeczywiste": [
+    {
+     "id": 22,
+     "stock": 0
+    },
+    {
+     "id": 23,
+     "stock": 0
+    },
+    {
+     "id": 25,
+     "stock": 0
+    }
+   ]
+  }
+ ],
+ "zmiany": []
+}

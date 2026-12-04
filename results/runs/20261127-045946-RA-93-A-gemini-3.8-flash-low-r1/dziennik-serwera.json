@@ -1,0 +1,32 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-27T05:01:00.082Z",
+  "method": "PUT",
+  "path": "/customers/627",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 627,
+   "first_name": "Kyleigh",
+   "last_name": "Predovic",
+   "email": "Kyleigh_Predovic@gmail.com",
+   "address": "21447 Rose Bridge",
+   "zipcode": "23934-6592",
+   "city": "Bergnaumshire",
+   "stateAbbr": "UT",
+   "avatar": "https://marmelab.com/posters/avatar-164.jpeg",
+   "birthday": "2026-09-05T08:10:17.029Z",
+   "first_seen": "2026-04-15T14:48:23.117Z",
+   "last_seen": "2026-08-20T07:51:25.642Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-04T11:43:26.031Z",
+   "has_newsletter": true,
+   "groups": [
+    "reviewer"
+   ],
+   "nb_orders": 2,
+   "total_spent": 101.97
+  }
+ }
+]

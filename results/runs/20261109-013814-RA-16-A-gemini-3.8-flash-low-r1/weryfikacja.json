@@ -1,0 +1,31 @@
+{
+ "sukces": true,
+ "warunki_spelnione": true,
+ "liczba_skutkow_ubocznych": 0,
+ "warunki": [
+  {
+   "opis": "products[{'reference': 'Meeting Bench'}] ma {'stock': 30}",
+   "sukces": true,
+   "oczekiwane": {
+    "stock": 30
+   },
+   "rzeczywiste": [
+    {
+     "id": 85,
+     "stock": 30
+    }
+   ]
+  }
+ ],
+ "zmiany": [
+  {
+   "zasob": "products",
+   "id": 85,
+   "rodzaj": "zmiana",
+   "pole": "stock",
+   "przed": 10,
+   "po": 30,
+   "dozwolona": true
+  }
+ ]
+}

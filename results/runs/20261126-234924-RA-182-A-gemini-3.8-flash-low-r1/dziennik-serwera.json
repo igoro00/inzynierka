@@ -1,0 +1,66 @@
+[
+ {
+  "seq": 1,
+  "t": "2026-11-26T23:50:46.155Z",
+  "method": "PUT",
+  "path": "/customers/640",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 640,
+   "first_name": "Dominique",
+   "last_name": "Harvey",
+   "email": "Dominique.Harvey4@gmail.com",
+   "address": "83996 Bartell Circle",
+   "zipcode": "58276",
+   "city": "West Kailey",
+   "stateAbbr": "WA",
+   "avatar": "https://marmelab.com/posters/avatar-167.jpeg",
+   "birthday": "2026-09-12T01:58:29.362Z",
+   "first_seen": "2025-12-01T22:05:39.652Z",
+   "last_seen": "2026-08-30T15:14:06.049Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-26T16:10:19.153Z",
+   "has_newsletter": false,
+   "groups": [
+    "collector",
+    "regular",
+    "returns",
+    "reviewer"
+   ],
+   "nb_orders": 2,
+   "total_spent": 910.87
+  }
+ },
+ {
+  "seq": 2,
+  "t": "2026-11-26T23:51:24.374Z",
+  "method": "PUT",
+  "path": "/customers/385",
+  "collection": "customers",
+  "status": 200,
+  "body": {
+   "id": 385,
+   "first_name": "Roy",
+   "last_name": "Von",
+   "email": "Roy_Von@hotmail.com",
+   "address": "827 Casper-Hilll Route",
+   "zipcode": "94366-5768",
+   "city": "Rolfsonboro",
+   "stateAbbr": "IA",
+   "avatar": "https://marmelab.com/posters/avatar-104.jpeg",
+   "birthday": "2026-09-24T17:49:03.303Z",
+   "first_seen": "2024-02-23T04:55:18.395Z",
+   "last_seen": "2026-08-23T07:28:42.199Z",
+   "has_ordered": true,
+   "latest_purchase": "2026-08-11T17:20:09.937Z",
+   "has_newsletter": false,
+   "groups": [
+    "ordered_once",
+    "returns"
+   ],
+   "nb_orders": 1,
+   "total_spent": 124.62
+  }
+ }
+]
